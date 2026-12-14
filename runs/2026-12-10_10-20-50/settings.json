@@ -1,0 +1,7 @@
+{
+  "endpoint": "https://data.nobelprize.org/store/sparql",
+  "memory_mb": 1024,
+  "graphs": [
+    "https://data.nobelprize.org/store/6"
+  ]
+}

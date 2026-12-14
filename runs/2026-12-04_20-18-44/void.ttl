@@ -1,0 +1,79 @@
+@prefix myvoid: <http://example.org/void-extensions#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix void: <http://rdfs.org/ns/void#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://example.org/dataset> a void:Dataset ;
+    myvoid:blankNodeCount 0 ;
+    myvoid:classHierarchyDepth 0 ;
+    myvoid:conceptHierarchyDepth 0 ;
+    myvoid:distinctVocabularies 3 ;
+    myvoid:externalLinks 28 ;
+    myvoid:internalLinks 65 ;
+    myvoid:literals 61 ;
+    myvoid:propertyHierarchyDepth 0 ;
+    myvoid:totalInDegree 124 ;
+    myvoid:totalOutDegree 185 ;
+    myvoid:vocabularyCentralityObservation [ a myvoid:VocabularyCentrality ;
+            myvoid:betweennessCentrality 0.000000 ;
+            myvoid:closenessCentrality 0.333333 ;
+            myvoid:vocabulary owl: ],
+        [ a myvoid:VocabularyCentrality ;
+            myvoid:betweennessCentrality 0.000000 ;
+            myvoid:closenessCentrality 0.250000 ;
+            myvoid:vocabulary <https://triplydb.com/academy/pokemon/vocab/> ],
+        [ a myvoid:VocabularyCentrality ;
+            myvoid:betweennessCentrality 0.083333 ;
+            myvoid:closenessCentrality 0.250000 ;
+            myvoid:vocabulary rdf: ],
+        [ a myvoid:VocabularyCentrality ;
+            myvoid:betweennessCentrality 0.000000 ;
+            myvoid:closenessCentrality 0.000000 ;
+            myvoid:vocabulary rdfs: ],
+        [ a myvoid:VocabularyCentrality ;
+            myvoid:betweennessCentrality 0.000000 ;
+            myvoid:closenessCentrality 0.250000 ;
+            myvoid:vocabulary xsd: ] ;
+    void:classPartition [ a void:Dataset ;
+            myvoid:classUsageCount 3 ;
+            void:class owl:ObjectProperty ],
+        [ a void:Dataset ;
+            myvoid:classUsageCount 28 ;
+            void:class owl:DatatypeProperty ] ;
+    void:classes 2 ;
+    void:distinctObjects 73 ;
+    void:distinctSubjects 31 ;
+    void:properties 6 ;
+    void:propertyPartition [ a void:Dataset ;
+            void:property rdfs:isDefinedBy ;
+            void:triples 31 ],
+        [ a void:Dataset ;
+            void:property rdfs:domain ;
+            void:triples 31 ],
+        [ a void:Dataset ;
+            void:property rdfs:comment ;
+            void:triples 29 ],
+        [ a void:Dataset ;
+            void:property rdf:type ;
+            void:triples 31 ],
+        [ a void:Dataset ;
+            void:property rdfs:range ;
+            void:triples 31 ],
+        [ a void:Dataset ;
+            void:property rdfs:label ;
+            void:triples 32 ] ;
+    void:subset <https://triplydb.com/academy/pokemon/graphs/vocab> ;
+    void:triples 185 ;
+    void:vocabulary rdf:,
+        rdfs:,
+        owl: .
+
+<https://triplydb.com/academy/pokemon/graphs/vocab> a void:Dataset ;
+    myvoid:literals 61 ;
+    void:distinctObjects 73 ;
+    void:distinctSubjects 31 ;
+    void:properties 6 ;
+    void:triples 185 .
+

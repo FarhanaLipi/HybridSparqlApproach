@@ -1,0 +1,433 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix ns1: <http://example.org/data_cube/dimension/> .
+@prefix ns2: <http://example.org/data_cube/measure/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix qb: <http://purl.org/linked-data/cube#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://example.org/data_cube/observation/1> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/totalTriples> ;
+    ns2:count 185 ;
+    qb:dataSet <http://example.org/data_cube/dataset/structural> .
+
+<http://example.org/data_cube/observation/10> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/internalLinks> ;
+    ns2:count 65 ;
+    qb:dataSet <http://example.org/data_cube/dataset/structural> .
+
+<http://example.org/data_cube/observation/11> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/externalLinks> ;
+    ns2:count 28 ;
+    qb:dataSet <http://example.org/data_cube/dataset/structural> .
+
+<http://example.org/data_cube/observation/12> a qb:Observation ;
+    ns1:graph <https://triplydb.com/academy/pokemon/graphs/vocab> ;
+    ns1:metricType <http://example.org/data_cube/metricType/graphTriples> ;
+    ns2:count 185 ;
+    qb:dataSet <http://example.org/data_cube/dataset/perGraph> .
+
+<http://example.org/data_cube/observation/13> a qb:Observation ;
+    ns1:graph <https://triplydb.com/academy/pokemon/graphs/vocab> ;
+    ns1:metricType <http://example.org/data_cube/metricType/graphSubjects> ;
+    ns2:count 31 ;
+    qb:dataSet <http://example.org/data_cube/dataset/perGraph> .
+
+<http://example.org/data_cube/observation/14> a qb:Observation ;
+    ns1:graph <https://triplydb.com/academy/pokemon/graphs/vocab> ;
+    ns1:metricType <http://example.org/data_cube/metricType/graphPredicates> ;
+    ns2:count 6 ;
+    qb:dataSet <http://example.org/data_cube/dataset/perGraph> .
+
+<http://example.org/data_cube/observation/15> a qb:Observation ;
+    ns1:graph <https://triplydb.com/academy/pokemon/graphs/vocab> ;
+    ns1:metricType <http://example.org/data_cube/metricType/graphObjects> ;
+    ns2:count 73 ;
+    qb:dataSet <http://example.org/data_cube/dataset/perGraph> .
+
+<http://example.org/data_cube/observation/16> a qb:Observation ;
+    ns1:graph <https://triplydb.com/academy/pokemon/graphs/vocab> ;
+    ns1:metricType <http://example.org/data_cube/metricType/graphLiterals> ;
+    ns2:count 61 ;
+    qb:dataSet <http://example.org/data_cube/dataset/perGraph> .
+
+<http://example.org/data_cube/observation/17> a qb:Observation ;
+    ns1:class owl:DatatypeProperty ;
+    ns1:metricType <http://example.org/data_cube/metricType/classUsage> ;
+    ns1:vocabulary owl: ;
+    ns2:count 28 ;
+    qb:dataSet <http://example.org/data_cube/dataset/classUsage> .
+
+<http://example.org/data_cube/observation/18> a qb:Observation ;
+    ns1:class owl:ObjectProperty ;
+    ns1:metricType <http://example.org/data_cube/metricType/classUsage> ;
+    ns1:vocabulary owl: ;
+    ns2:count 3 ;
+    qb:dataSet <http://example.org/data_cube/dataset/classUsage> .
+
+<http://example.org/data_cube/observation/19> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/propertyUsage> ;
+    ns1:property rdfs:label ;
+    ns1:vocabulary rdfs: ;
+    ns2:count 32 ;
+    qb:dataSet <http://example.org/data_cube/dataset/propertyUsage> .
+
+<http://example.org/data_cube/observation/2> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/distinctSubjects> ;
+    ns2:count 31 ;
+    qb:dataSet <http://example.org/data_cube/dataset/structural> .
+
+<http://example.org/data_cube/observation/20> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/propertyUsage> ;
+    ns1:property rdf:type ;
+    ns1:vocabulary rdf: ;
+    ns2:count 31 ;
+    qb:dataSet <http://example.org/data_cube/dataset/propertyUsage> .
+
+<http://example.org/data_cube/observation/21> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/propertyUsage> ;
+    ns1:property rdfs:domain ;
+    ns1:vocabulary rdfs: ;
+    ns2:count 31 ;
+    qb:dataSet <http://example.org/data_cube/dataset/propertyUsage> .
+
+<http://example.org/data_cube/observation/22> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/propertyUsage> ;
+    ns1:property rdfs:range ;
+    ns1:vocabulary rdfs: ;
+    ns2:count 31 ;
+    qb:dataSet <http://example.org/data_cube/dataset/propertyUsage> .
+
+<http://example.org/data_cube/observation/23> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/propertyUsage> ;
+    ns1:property rdfs:isDefinedBy ;
+    ns1:vocabulary rdfs: ;
+    ns2:count 31 ;
+    qb:dataSet <http://example.org/data_cube/dataset/propertyUsage> .
+
+<http://example.org/data_cube/observation/24> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/propertyUsage> ;
+    ns1:property rdfs:comment ;
+    ns1:vocabulary rdfs: ;
+    ns2:count 29 ;
+    qb:dataSet <http://example.org/data_cube/dataset/propertyUsage> .
+
+<http://example.org/data_cube/observation/25> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/classHierarchyDepth> ;
+    ns2:count 0 ;
+    qb:dataSet <http://example.org/data_cube/dataset/hierarchy> .
+
+<http://example.org/data_cube/observation/26> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/propertyHierarchyDepth> ;
+    ns2:count 0 ;
+    qb:dataSet <http://example.org/data_cube/dataset/hierarchy> .
+
+<http://example.org/data_cube/observation/27> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/conceptHierarchyDepth> ;
+    ns2:count 0 ;
+    qb:dataSet <http://example.org/data_cube/dataset/hierarchy> .
+
+<http://example.org/data_cube/observation/28> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/distinctVocabularies> ;
+    ns2:count 3 ;
+    qb:dataSet <http://example.org/data_cube/dataset/hierarchy> .
+
+<http://example.org/data_cube/observation/29> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/closenessCentrality> ;
+    ns1:vocabulary rdf: ;
+    ns2:value 0.250000 ;
+    qb:dataSet <http://example.org/data_cube/dataset/vocabularyNetwork> .
+
+<http://example.org/data_cube/observation/3> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/distinctPredicates> ;
+    ns2:count 6 ;
+    qb:dataSet <http://example.org/data_cube/dataset/structural> .
+
+<http://example.org/data_cube/observation/30> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/betweennessCentrality> ;
+    ns1:vocabulary rdf: ;
+    ns2:value 0.083333 ;
+    qb:dataSet <http://example.org/data_cube/dataset/vocabularyNetwork> .
+
+<http://example.org/data_cube/observation/31> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/closenessCentrality> ;
+    ns1:vocabulary rdfs: ;
+    ns2:value 0.000000 ;
+    qb:dataSet <http://example.org/data_cube/dataset/vocabularyNetwork> .
+
+<http://example.org/data_cube/observation/32> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/betweennessCentrality> ;
+    ns1:vocabulary rdfs: ;
+    ns2:value 0.000000 ;
+    qb:dataSet <http://example.org/data_cube/dataset/vocabularyNetwork> .
+
+<http://example.org/data_cube/observation/33> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/closenessCentrality> ;
+    ns1:vocabulary xsd: ;
+    ns2:value 0.250000 ;
+    qb:dataSet <http://example.org/data_cube/dataset/vocabularyNetwork> .
+
+<http://example.org/data_cube/observation/34> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/betweennessCentrality> ;
+    ns1:vocabulary xsd: ;
+    ns2:value 0.000000 ;
+    qb:dataSet <http://example.org/data_cube/dataset/vocabularyNetwork> .
+
+<http://example.org/data_cube/observation/35> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/closenessCentrality> ;
+    ns1:vocabulary owl: ;
+    ns2:value 0.333333 ;
+    qb:dataSet <http://example.org/data_cube/dataset/vocabularyNetwork> .
+
+<http://example.org/data_cube/observation/36> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/betweennessCentrality> ;
+    ns1:vocabulary owl: ;
+    ns2:value 0.000000 ;
+    qb:dataSet <http://example.org/data_cube/dataset/vocabularyNetwork> .
+
+<http://example.org/data_cube/observation/37> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/closenessCentrality> ;
+    ns1:vocabulary <https://triplydb.com/academy/pokemon/vocab/> ;
+    ns2:value 0.250000 ;
+    qb:dataSet <http://example.org/data_cube/dataset/vocabularyNetwork> .
+
+<http://example.org/data_cube/observation/38> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/betweennessCentrality> ;
+    ns1:vocabulary <https://triplydb.com/academy/pokemon/vocab/> ;
+    ns2:value 0.000000 ;
+    qb:dataSet <http://example.org/data_cube/dataset/vocabularyNetwork> .
+
+<http://example.org/data_cube/observation/4> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/distinctObjects> ;
+    ns2:count 73 ;
+    qb:dataSet <http://example.org/data_cube/dataset/structural> .
+
+<http://example.org/data_cube/observation/5> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/totalLiterals> ;
+    ns2:count 61 ;
+    qb:dataSet <http://example.org/data_cube/dataset/structural> .
+
+<http://example.org/data_cube/observation/6> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/distinctClasses> ;
+    ns2:count 2 ;
+    qb:dataSet <http://example.org/data_cube/dataset/structural> .
+
+<http://example.org/data_cube/observation/7> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/blankNodes> ;
+    ns2:count 0 ;
+    qb:dataSet <http://example.org/data_cube/dataset/structural> .
+
+<http://example.org/data_cube/observation/8> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/totalOutDegree> ;
+    ns2:count 185 ;
+    qb:dataSet <http://example.org/data_cube/dataset/structural> .
+
+<http://example.org/data_cube/observation/9> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/totalInDegree> ;
+    ns2:count 124 ;
+    qb:dataSet <http://example.org/data_cube/dataset/structural> .
+
+ns1:class a qb:DimensionProperty,
+        rdf:Property ;
+    rdfs:label "Class" ;
+    rdfs:range rdfs:Resource .
+
+ns1:graph a qb:DimensionProperty,
+        rdf:Property ;
+    rdfs:label "Graph" ;
+    rdfs:range rdfs:Resource .
+
+ns1:property a qb:DimensionProperty,
+        rdf:Property ;
+    rdfs:label "Property" ;
+    rdfs:range rdfs:Resource .
+
+<http://example.org/data_cube/dsd/classUsage> a qb:DataStructureDefinition ;
+    qb:component [ a qb:ComponentSpecification ;
+            qb:dimension ns1:metricType ;
+            qb:order 3 ],
+        [ a qb:ComponentSpecification ;
+            qb:dimension ns1:class ;
+            qb:order 2 ],
+        [ a qb:ComponentSpecification ;
+            qb:dimension ns1:vocabulary ;
+            qb:order 1 ],
+        [ a qb:ComponentSpecification ;
+            qb:measure ns2:count ] .
+
+<http://example.org/data_cube/dsd/hierarchy> a qb:DataStructureDefinition ;
+    qb:component [ a qb:ComponentSpecification ;
+            qb:measure ns2:count ],
+        [ a qb:ComponentSpecification ;
+            qb:dimension ns1:metricType ;
+            qb:order 1 ] .
+
+<http://example.org/data_cube/dsd/perGraph> a qb:DataStructureDefinition ;
+    qb:component [ a qb:ComponentSpecification ;
+            qb:dimension ns1:metricType ;
+            qb:order 2 ],
+        [ a qb:ComponentSpecification ;
+            qb:measure ns2:count ],
+        [ a qb:ComponentSpecification ;
+            qb:dimension ns1:graph ;
+            qb:order 1 ] .
+
+<http://example.org/data_cube/dsd/propertyUsage> a qb:DataStructureDefinition ;
+    qb:component [ a qb:ComponentSpecification ;
+            qb:dimension ns1:vocabulary ;
+            qb:order 1 ],
+        [ a qb:ComponentSpecification ;
+            qb:dimension ns1:property ;
+            qb:order 2 ],
+        [ a qb:ComponentSpecification ;
+            qb:measure ns2:count ],
+        [ a qb:ComponentSpecification ;
+            qb:dimension ns1:metricType ;
+            qb:order 3 ] .
+
+<http://example.org/data_cube/dsd/structural> a qb:DataStructureDefinition ;
+    qb:component [ a qb:ComponentSpecification ;
+            qb:measure ns2:count ],
+        [ a qb:ComponentSpecification ;
+            qb:dimension ns1:metricType ;
+            qb:order 1 ] .
+
+<http://example.org/data_cube/dsd/vocabularyNetwork> a qb:DataStructureDefinition ;
+    qb:component [ a qb:ComponentSpecification ;
+            qb:dimension ns1:metricType ;
+            qb:order 2 ],
+        [ a qb:ComponentSpecification ;
+            qb:measure ns2:value ],
+        [ a qb:ComponentSpecification ;
+            qb:dimension ns1:vocabulary ;
+            qb:order 1 ] .
+
+ns2:value a qb:MeasureProperty,
+        rdf:Property ;
+    rdfs:label "Value" ;
+    rdfs:range xsd:decimal .
+
+<http://example.org/data_cube/metricType/blankNodes> a rdfs:Resource ;
+    rdfs:label "blankNodes" .
+
+<http://example.org/data_cube/metricType/classHierarchyDepth> a rdfs:Resource ;
+    rdfs:label "classHierarchyDepth" .
+
+<http://example.org/data_cube/metricType/conceptHierarchyDepth> a rdfs:Resource ;
+    rdfs:label "conceptHierarchyDepth" .
+
+<http://example.org/data_cube/metricType/distinctClasses> a rdfs:Resource ;
+    rdfs:label "distinctClasses" .
+
+<http://example.org/data_cube/metricType/distinctObjects> a rdfs:Resource ;
+    rdfs:label "distinctObjects" .
+
+<http://example.org/data_cube/metricType/distinctPredicates> a rdfs:Resource ;
+    rdfs:label "distinctPredicates" .
+
+<http://example.org/data_cube/metricType/distinctSubjects> a rdfs:Resource ;
+    rdfs:label "distinctSubjects" .
+
+<http://example.org/data_cube/metricType/distinctVocabularies> a rdfs:Resource ;
+    rdfs:label "distinctVocabularies" .
+
+<http://example.org/data_cube/metricType/externalLinks> a rdfs:Resource ;
+    rdfs:label "externalLinks" .
+
+<http://example.org/data_cube/metricType/graphLiterals> a rdfs:Resource ;
+    rdfs:label "graphLiterals" .
+
+<http://example.org/data_cube/metricType/graphObjects> a rdfs:Resource ;
+    rdfs:label "graphObjects" .
+
+<http://example.org/data_cube/metricType/graphPredicates> a rdfs:Resource ;
+    rdfs:label "graphPredicates" .
+
+<http://example.org/data_cube/metricType/graphSubjects> a rdfs:Resource ;
+    rdfs:label "graphSubjects" .
+
+<http://example.org/data_cube/metricType/graphTriples> a rdfs:Resource ;
+    rdfs:label "graphTriples" .
+
+<http://example.org/data_cube/metricType/internalLinks> a rdfs:Resource ;
+    rdfs:label "internalLinks" .
+
+<http://example.org/data_cube/metricType/propertyHierarchyDepth> a rdfs:Resource ;
+    rdfs:label "propertyHierarchyDepth" .
+
+<http://example.org/data_cube/metricType/totalInDegree> a rdfs:Resource ;
+    rdfs:label "totalInDegree" .
+
+<http://example.org/data_cube/metricType/totalLiterals> a rdfs:Resource ;
+    rdfs:label "totalLiterals" .
+
+<http://example.org/data_cube/metricType/totalOutDegree> a rdfs:Resource ;
+    rdfs:label "totalOutDegree" .
+
+<http://example.org/data_cube/metricType/totalTriples> a rdfs:Resource ;
+    rdfs:label "totalTriples" .
+
+<http://example.org/data_cube/dataset/classUsage> a qb:DataSet ;
+    rdfs:label "Class Usage Counts" ;
+    dcterms:created "2026-12-04T20:18:52.224208"^^xsd:dateTime ;
+    dcterms:source <http://example.org/dataset> ;
+    qb:structure <http://example.org/data_cube/dsd/classUsage> .
+
+<http://example.org/data_cube/metricType/classUsage> a rdfs:Resource ;
+    rdfs:label "classUsage" .
+
+ns1:vocabulary a qb:DimensionProperty,
+        rdf:Property ;
+    rdfs:label "Vocabulary" ;
+    rdfs:range rdfs:Resource .
+
+<http://example.org/data_cube/dataset/hierarchy> a qb:DataSet ;
+    rdfs:label "Hierarchy and Vocabulary Metrics" ;
+    dcterms:created "2026-12-04T20:18:52.224208"^^xsd:dateTime ;
+    dcterms:source <http://example.org/dataset> ;
+    qb:structure <http://example.org/data_cube/dsd/hierarchy> .
+
+<http://example.org/data_cube/dataset/perGraph> a qb:DataSet ;
+    rdfs:label "Per-Graph Analytical Metrics" ;
+    dcterms:created "2026-12-04T20:18:52.224208"^^xsd:dateTime ;
+    dcterms:source <http://example.org/dataset> ;
+    qb:structure <http://example.org/data_cube/dsd/perGraph> .
+
+ns2:count a qb:MeasureProperty,
+        rdf:Property ;
+    rdfs:label "Count" ;
+    rdfs:range xsd:integer .
+
+<http://example.org/data_cube/metricType/betweennessCentrality> a rdfs:Resource ;
+    rdfs:label "betweennessCentrality" .
+
+<http://example.org/data_cube/metricType/closenessCentrality> a rdfs:Resource ;
+    rdfs:label "closenessCentrality" .
+
+<http://example.org/data_cube/dataset/propertyUsage> a qb:DataSet ;
+    rdfs:label "Property Usage Counts" ;
+    dcterms:created "2026-12-04T20:18:52.224208"^^xsd:dateTime ;
+    dcterms:source <http://example.org/dataset> ;
+    qb:structure <http://example.org/data_cube/dsd/propertyUsage> .
+
+ns1:metricType a qb:DimensionProperty,
+        rdf:Property ;
+    rdfs:label "Metric Type" ;
+    rdfs:range rdfs:Resource .
+
+<http://example.org/data_cube/metricType/propertyUsage> a rdfs:Resource ;
+    rdfs:label "propertyUsage" .
+
+<http://example.org/data_cube/dataset/vocabularyNetwork> a qb:DataSet ;
+    rdfs:label "Inter-Vocabulary Network Metrics" ;
+    dcterms:created "2026-12-04T20:18:52.224208"^^xsd:dateTime ;
+    dcterms:source <http://example.org/dataset> ;
+    qb:structure <http://example.org/data_cube/dsd/vocabularyNetwork> .
+
+<http://example.org/data_cube/dataset/structural> a qb:DataSet ;
+    rdfs:label "Dataset-Level Structural Metrics" ;
+    dcterms:created "2026-12-04T20:18:52.224208"^^xsd:dateTime ;
+    dcterms:source <http://example.org/dataset> ;
+    qb:structure <http://example.org/data_cube/dsd/structural> .
+

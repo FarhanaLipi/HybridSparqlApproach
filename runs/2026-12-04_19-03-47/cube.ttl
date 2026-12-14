@@ -1,0 +1,1610 @@
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix ns1: <http://example.org/data_cube/dimension/> .
+@prefix ns2: <http://example.org/data_cube/measure/> .
+@prefix odrl: <http://www.w3.org/ns/odrl/2/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qb: <http://purl.org/linked-data/cube#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix void: <http://rdfs.org/ns/void#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://example.org/data_cube/observation/1> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/totalTriples> ;
+    ns2:count 220596 ;
+    qb:dataSet <http://example.org/data_cube/dataset/structural> .
+
+<http://example.org/data_cube/observation/10> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/internalLinks> ;
+    ns2:count 92291 ;
+    qb:dataSet <http://example.org/data_cube/dataset/structural> .
+
+<http://example.org/data_cube/observation/100> a qb:Observation ;
+    ns1:class <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#Break> ;
+    ns1:metricType <http://example.org/data_cube/metricType/classUsage> ;
+    ns1:vocabulary <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#> ;
+    ns2:count 12 ;
+    qb:dataSet <http://example.org/data_cube/dataset/classUsage> .
+
+<http://example.org/data_cube/observation/101> a qb:Observation ;
+    ns1:class foaf:Person ;
+    ns1:metricType <http://example.org/data_cube/metricType/classUsage> ;
+    ns1:vocabulary foaf: ;
+    ns2:count 8 ;
+    qb:dataSet <http://example.org/data_cube/dataset/classUsage> .
+
+<http://example.org/data_cube/observation/102> a qb:Observation ;
+    ns1:class <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#Conference> ;
+    ns1:metricType <http://example.org/data_cube/metricType/classUsage> ;
+    ns1:vocabulary <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#> ;
+    ns2:count 7 ;
+    qb:dataSet <http://example.org/data_cube/dataset/classUsage> .
+
+<http://example.org/data_cube/observation/103> a qb:Observation ;
+    ns1:class <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#Proceedings> ;
+    ns1:metricType <http://example.org/data_cube/metricType/classUsage> ;
+    ns1:vocabulary <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#> ;
+    ns2:count 5 ;
+    qb:dataSet <http://example.org/data_cube/dataset/classUsage> .
+
+<http://example.org/data_cube/observation/104> a qb:Observation ;
+    ns1:class void:Dataset ;
+    ns1:metricType <http://example.org/data_cube/metricType/classUsage> ;
+    ns1:vocabulary void: ;
+    ns2:count 5 ;
+    qb:dataSet <http://example.org/data_cube/dataset/classUsage> .
+
+<http://example.org/data_cube/observation/105> a qb:Observation ;
+    ns1:class <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#Panel> ;
+    ns1:metricType <http://example.org/data_cube/metricType/classUsage> ;
+    ns1:vocabulary <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#> ;
+    ns2:count 5 ;
+    qb:dataSet <http://example.org/data_cube/dataset/classUsage> .
+
+<http://example.org/data_cube/observation/106> a qb:Observation ;
+    ns1:class <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#PublishingRole> ;
+    ns1:metricType <http://example.org/data_cube/metricType/classUsage> ;
+    ns1:vocabulary <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#> ;
+    ns2:count 2 ;
+    qb:dataSet <http://example.org/data_cube/dataset/classUsage> .
+
+<http://example.org/data_cube/observation/107> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/propertyUsage> ;
+    ns1:property rdf:type ;
+    ns1:vocabulary rdf: ;
+    ns2:count 38964 ;
+    qb:dataSet <http://example.org/data_cube/dataset/propertyUsage> .
+
+<http://example.org/data_cube/observation/108> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/propertyUsage> ;
+    ns1:property rdfs:label ;
+    ns1:vocabulary rdfs: ;
+    ns2:count 17385 ;
+    qb:dataSet <http://example.org/data_cube/dataset/propertyUsage> .
+
+<http://example.org/data_cube/observation/109> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/propertyUsage> ;
+    ns1:property skos:inScheme ;
+    ns1:vocabulary skos: ;
+    ns2:count 10884 ;
+    qb:dataSet <http://example.org/data_cube/dataset/propertyUsage> .
+
+<http://example.org/data_cube/observation/11> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/externalLinks> ;
+    ns2:count 6308 ;
+    qb:dataSet <http://example.org/data_cube/dataset/structural> .
+
+<http://example.org/data_cube/observation/110> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/propertyUsage> ;
+    ns1:property skos:notation ;
+    ns1:vocabulary skos: ;
+    ns2:count 10884 ;
+    qb:dataSet <http://example.org/data_cube/dataset/propertyUsage> .
+
+<http://example.org/data_cube/observation/111> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/propertyUsage> ;
+    ns1:property skos:prefLabel ;
+    ns1:vocabulary skos: ;
+    ns2:count 10884 ;
+    qb:dataSet <http://example.org/data_cube/dataset/propertyUsage> .
+
+<http://example.org/data_cube/observation/112> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/propertyUsage> ;
+    ns1:property skos:broader ;
+    ns1:vocabulary skos: ;
+    ns2:count 10108 ;
+    qb:dataSet <http://example.org/data_cube/dataset/propertyUsage> .
+
+<http://example.org/data_cube/observation/113> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/propertyUsage> ;
+    ns1:property <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#during> ;
+    ns1:vocabulary <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#> ;
+    ns2:count 8126 ;
+    qb:dataSet <http://example.org/data_cube/dataset/propertyUsage> .
+
+<http://example.org/data_cube/observation/114> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/propertyUsage> ;
+    ns1:property skos:closeMatch ;
+    ns1:vocabulary skos: ;
+    ns2:count 7768 ;
+    qb:dataSet <http://example.org/data_cube/dataset/propertyUsage> .
+
+<http://example.org/data_cube/observation/115> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/propertyUsage> ;
+    ns1:property <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#name> ;
+    ns1:vocabulary <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#> ;
+    ns2:count 6603 ;
+    qb:dataSet <http://example.org/data_cube/dataset/propertyUsage> .
+
+<http://example.org/data_cube/observation/116> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/propertyUsage> ;
+    ns1:property odrl:action ;
+    ns1:vocabulary odrl: ;
+    ns2:count 6581 ;
+    qb:dataSet <http://example.org/data_cube/dataset/propertyUsage> .
+
+<http://example.org/data_cube/observation/117> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/propertyUsage> ;
+    ns1:property <http://rdf-vocabulary.ddialliance.org/xkos#depth> ;
+    ns1:vocabulary <http://rdf-vocabulary.ddialliance.org/xkos#> ;
+    ns2:count 5522 ;
+    qb:dataSet <http://example.org/data_cube/dataset/propertyUsage> .
+
+<http://example.org/data_cube/observation/118> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/propertyUsage> ;
+    ns1:property <https://schema.coypu.org/global#memberOf> ;
+    ns1:vocabulary <https://schema.coypu.org/global#> ;
+    ns2:count 4771 ;
+    qb:dataSet <http://example.org/data_cube/dataset/propertyUsage> .
+
+<http://example.org/data_cube/observation/119> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/propertyUsage> ;
+    ns1:property <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#hasAffiliation> ;
+    ns1:vocabulary <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#> ;
+    ns2:count 4445 ;
+    qb:dataSet <http://example.org/data_cube/dataset/propertyUsage> .
+
+<http://example.org/data_cube/observation/12> a qb:Observation ;
+    ns1:graph <http://example.org/graphs/cpa21_data> ;
+    ns1:metricType <http://example.org/data_cube/metricType/graphTriples> ;
+    ns2:count 33132 ;
+    qb:dataSet <http://example.org/data_cube/dataset/perGraph> .
+
+<http://example.org/data_cube/observation/120> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/propertyUsage> ;
+    ns1:property <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#isAffiliationOf> ;
+    ns1:vocabulary <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#> ;
+    ns2:count 4445 ;
+    qb:dataSet <http://example.org/data_cube/dataset/propertyUsage> .
+
+<http://example.org/data_cube/observation/121> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/propertyUsage> ;
+    ns1:property <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#withOrganisation> ;
+    ns1:vocabulary <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#> ;
+    ns2:count 4445 ;
+    qb:dataSet <http://example.org/data_cube/dataset/propertyUsage> .
+
+<http://example.org/data_cube/observation/122> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/propertyUsage> ;
+    ns1:property owl:sameAs ;
+    ns1:vocabulary owl: ;
+    ns2:count 4440 ;
+    qb:dataSet <http://example.org/data_cube/dataset/propertyUsage> .
+
+<http://example.org/data_cube/observation/123> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/propertyUsage> ;
+    ns1:property foaf:mbox_sha1sum ;
+    ns1:vocabulary foaf: ;
+    ns2:count 4226 ;
+    qb:dataSet <http://example.org/data_cube/dataset/propertyUsage> .
+
+<http://example.org/data_cube/observation/124> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/propertyUsage> ;
+    ns1:property <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#holdsRole> ;
+    ns1:vocabulary <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#> ;
+    ns2:count 3681 ;
+    qb:dataSet <http://example.org/data_cube/dataset/propertyUsage> .
+
+<http://example.org/data_cube/observation/125> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/propertyUsage> ;
+    ns1:property <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#isHeldBy> ;
+    ns1:vocabulary <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#> ;
+    ns2:count 3681 ;
+    qb:dataSet <http://example.org/data_cube/dataset/propertyUsage> .
+
+<http://example.org/data_cube/observation/126> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/propertyUsage> ;
+    ns1:property <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#withRole> ;
+    ns1:vocabulary <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#> ;
+    ns2:count 3681 ;
+    qb:dataSet <http://example.org/data_cube/dataset/propertyUsage> .
+
+<http://example.org/data_cube/observation/127> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/propertyUsage> ;
+    ns1:property <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#hasContent> ;
+    ns1:vocabulary <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#> ;
+    ns2:count 3328 ;
+    qb:dataSet <http://example.org/data_cube/dataset/propertyUsage> .
+
+<http://example.org/data_cube/observation/128> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/propertyUsage> ;
+    ns1:property <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#hasItem> ;
+    ns1:vocabulary <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#> ;
+    ns2:count 3328 ;
+    qb:dataSet <http://example.org/data_cube/dataset/propertyUsage> .
+
+<http://example.org/data_cube/observation/129> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/propertyUsage> ;
+    ns1:property dc:creator ;
+    ns1:vocabulary dc: ;
+    ns2:count 3328 ;
+    qb:dataSet <http://example.org/data_cube/dataset/propertyUsage> .
+
+<http://example.org/data_cube/observation/13> a qb:Observation ;
+    ns1:graph <http://example.org/graphs/cpa21_data> ;
+    ns1:metricType <http://example.org/data_cube/metricType/graphSubjects> ;
+    ns2:count 5522 ;
+    qb:dataSet <http://example.org/data_cube/dataset/perGraph> .
+
+<http://example.org/data_cube/observation/130> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/propertyUsage> ;
+    ns1:property dcterms:alternative ;
+    ns1:vocabulary dcterms: ;
+    ns2:count 3297 ;
+    qb:dataSet <http://example.org/data_cube/dataset/propertyUsage> .
+
+<http://example.org/data_cube/observation/131> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/propertyUsage> ;
+    ns1:property odrl:permission ;
+    ns1:vocabulary odrl: ;
+    ns2:count 3112 ;
+    qb:dataSet <http://example.org/data_cube/dataset/propertyUsage> .
+
+<http://example.org/data_cube/observation/132> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/propertyUsage> ;
+    ns1:property <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#keyword> ;
+    ns1:vocabulary <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#> ;
+    ns2:count 2805 ;
+    qb:dataSet <http://example.org/data_cube/dataset/propertyUsage> .
+
+<http://example.org/data_cube/observation/133> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/propertyUsage> ;
+    ns1:property odrl:duty ;
+    ns1:vocabulary odrl: ;
+    ns2:count 2490 ;
+    qb:dataSet <http://example.org/data_cube/dataset/propertyUsage> .
+
+<http://example.org/data_cube/observation/134> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/propertyUsage> ;
+    ns1:property <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#next> ;
+    ns1:vocabulary <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#> ;
+    ns2:count 2449 ;
+    qb:dataSet <http://example.org/data_cube/dataset/propertyUsage> .
+
+<http://example.org/data_cube/observation/135> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/propertyUsage> ;
+    ns1:property <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#previous> ;
+    ns1:vocabulary <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#> ;
+    ns2:count 2449 ;
+    qb:dataSet <http://example.org/data_cube/dataset/propertyUsage> .
+
+<http://example.org/data_cube/observation/136> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/propertyUsage> ;
+    ns1:property foaf:made ;
+    ns1:vocabulary foaf: ;
+    ns2:count 2146 ;
+    qb:dataSet <http://example.org/data_cube/dataset/propertyUsage> .
+
+<http://example.org/data_cube/observation/137> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/propertyUsage> ;
+    ns1:property <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#withDocument> ;
+    ns1:vocabulary <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#> ;
+    ns2:count 1521 ;
+    qb:dataSet <http://example.org/data_cube/dataset/propertyUsage> .
+
+<http://example.org/data_cube/observation/138> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/propertyUsage> ;
+    ns1:property <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#isSubEventOf> ;
+    ns1:vocabulary <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#> ;
+    ns2:count 1242 ;
+    qb:dataSet <http://example.org/data_cube/dataset/propertyUsage> .
+
+<http://example.org/data_cube/observation/139> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/propertyUsage> ;
+    ns1:property <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#hasSubEvent> ;
+    ns1:vocabulary <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#> ;
+    ns2:count 1242 ;
+    qb:dataSet <http://example.org/data_cube/dataset/propertyUsage> .
+
+<http://example.org/data_cube/observation/14> a qb:Observation ;
+    ns1:graph <http://example.org/graphs/cpa21_data> ;
+    ns1:metricType <http://example.org/data_cube/metricType/graphPredicates> ;
+    ns2:count 6 ;
+    qb:dataSet <http://example.org/data_cube/dataset/perGraph> .
+
+<http://example.org/data_cube/observation/140> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/propertyUsage> ;
+    ns1:property <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#familyName> ;
+    ns1:vocabulary <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#> ;
+    ns2:count 1005 ;
+    qb:dataSet <http://example.org/data_cube/dataset/propertyUsage> .
+
+<http://example.org/data_cube/observation/141> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/propertyUsage> ;
+    ns1:property <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#givenName> ;
+    ns1:vocabulary <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#> ;
+    ns2:count 1002 ;
+    qb:dataSet <http://example.org/data_cube/dataset/propertyUsage> .
+
+<http://example.org/data_cube/observation/142> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/propertyUsage> ;
+    ns1:property odrl:prohibition ;
+    ns1:vocabulary odrl: ;
+    ns2:count 979 ;
+    qb:dataSet <http://example.org/data_cube/dataset/propertyUsage> .
+
+<http://example.org/data_cube/observation/143> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/propertyUsage> ;
+    ns1:property <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#hasAuthorList> ;
+    ns1:vocabulary <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#> ;
+    ns2:count 926 ;
+    qb:dataSet <http://example.org/data_cube/dataset/propertyUsage> .
+
+<http://example.org/data_cube/observation/144> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/propertyUsage> ;
+    ns1:property <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#hasFirstItem> ;
+    ns1:vocabulary <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#> ;
+    ns2:count 879 ;
+    qb:dataSet <http://example.org/data_cube/dataset/propertyUsage> .
+
+<http://example.org/data_cube/observation/145> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/propertyUsage> ;
+    ns1:property <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#hasLastItem> ;
+    ns1:vocabulary <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#> ;
+    ns2:count 879 ;
+    qb:dataSet <http://example.org/data_cube/dataset/propertyUsage> .
+
+<http://example.org/data_cube/observation/146> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/propertyUsage> ;
+    ns1:property <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#isPartOf> ;
+    ns1:vocabulary <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#> ;
+    ns2:count 879 ;
+    qb:dataSet <http://example.org/data_cube/dataset/propertyUsage> .
+
+<http://example.org/data_cube/observation/147> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/propertyUsage> ;
+    ns1:property <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#title> ;
+    ns1:vocabulary <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#> ;
+    ns2:count 879 ;
+    qb:dataSet <http://example.org/data_cube/dataset/propertyUsage> .
+
+<http://example.org/data_cube/observation/148> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/propertyUsage> ;
+    ns1:property <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#hasPart> ;
+    ns1:vocabulary <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#> ;
+    ns2:count 879 ;
+    qb:dataSet <http://example.org/data_cube/dataset/propertyUsage> .
+
+<http://example.org/data_cube/observation/149> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/propertyUsage> ;
+    ns1:property <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#abstract> ;
+    ns1:vocabulary <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#> ;
+    ns2:count 856 ;
+    qb:dataSet <http://example.org/data_cube/dataset/propertyUsage> .
+
+<http://example.org/data_cube/observation/15> a qb:Observation ;
+    ns1:graph <http://example.org/graphs/cpa21_data> ;
+    ns1:metricType <http://example.org/data_cube/metricType/graphObjects> ;
+    ns2:count 12223 ;
+    qb:dataSet <http://example.org/data_cube/dataset/perGraph> .
+
+<http://example.org/data_cube/observation/150> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/propertyUsage> ;
+    ns1:property <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#endDate> ;
+    ns1:vocabulary <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#> ;
+    ns2:count 607 ;
+    qb:dataSet <http://example.org/data_cube/dataset/propertyUsage> .
+
+<http://example.org/data_cube/observation/151> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/propertyUsage> ;
+    ns1:property <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#startDate> ;
+    ns1:vocabulary <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#> ;
+    ns2:count 607 ;
+    qb:dataSet <http://example.org/data_cube/dataset/propertyUsage> .
+
+<http://example.org/data_cube/observation/152> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/propertyUsage> ;
+    ns1:property <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#description> ;
+    ns1:vocabulary <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#> ;
+    ns2:count 591 ;
+    qb:dataSet <http://example.org/data_cube/dataset/propertyUsage> .
+
+<http://example.org/data_cube/observation/153> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/propertyUsage> ;
+    ns1:property dcterms:type ;
+    ns1:vocabulary dcterms: ;
+    ns2:count 373 ;
+    qb:dataSet <http://example.org/data_cube/dataset/propertyUsage> .
+
+<http://example.org/data_cube/observation/154> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/propertyUsage> ;
+    ns1:property skos:altLabel ;
+    ns1:vocabulary skos: ;
+    ns2:count 373 ;
+    qb:dataSet <http://example.org/data_cube/dataset/propertyUsage> .
+
+<http://example.org/data_cube/observation/155> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/propertyUsage> ;
+    ns1:property dcterms:title ;
+    ns1:vocabulary dcterms: ;
+    ns2:count 350 ;
+    qb:dataSet <http://example.org/data_cube/dataset/propertyUsage> .
+
+<http://example.org/data_cube/observation/156> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/propertyUsage> ;
+    ns1:property <http://creativecommons.org/ns#jurisdiction> ;
+    ns1:vocabulary <http://creativecommons.org/ns#> ;
+    ns2:count 344 ;
+    qb:dataSet <http://example.org/data_cube/dataset/propertyUsage> .
+
+<http://example.org/data_cube/observation/157> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/propertyUsage> ;
+    ns1:property odrl:target ;
+    ns1:vocabulary odrl: ;
+    ns2:count 344 ;
+    qb:dataSet <http://example.org/data_cube/dataset/propertyUsage> .
+
+<http://example.org/data_cube/observation/158> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/propertyUsage> ;
+    ns1:property rdfs:sameAs ;
+    ns1:vocabulary rdfs: ;
+    ns2:count 344 ;
+    qb:dataSet <http://example.org/data_cube/dataset/propertyUsage> .
+
+<http://example.org/data_cube/observation/159> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/propertyUsage> ;
+    ns1:property <http://dalicc.net/ns#validityType> ;
+    ns1:vocabulary <http://dalicc.net/ns#> ;
+    ns2:count 342 ;
+    qb:dataSet <http://example.org/data_cube/dataset/propertyUsage> .
+
+<http://example.org/data_cube/observation/16> a qb:Observation ;
+    ns1:graph <http://example.org/graphs/cpa21_data> ;
+    ns1:metricType <http://example.org/data_cube/metricType/graphLiterals> ;
+    ns2:count 16566 ;
+    qb:dataSet <http://example.org/data_cube/dataset/perGraph> .
+
+<http://example.org/data_cube/observation/160> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/propertyUsage> ;
+    ns1:property dcterms:publisher ;
+    ns1:vocabulary dcterms: ;
+    ns2:count 341 ;
+    qb:dataSet <http://example.org/data_cube/dataset/propertyUsage> .
+
+<http://example.org/data_cube/observation/161> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/propertyUsage> ;
+    ns1:property <http://creativecommons.org/ns#legalcode> ;
+    ns1:vocabulary <http://creativecommons.org/ns#> ;
+    ns2:count 340 ;
+    qb:dataSet <http://example.org/data_cube/dataset/propertyUsage> .
+
+<http://example.org/data_cube/observation/162> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/propertyUsage> ;
+    ns1:property <http://dalicc.net/ns#WarrantyDisclaimer> ;
+    ns1:vocabulary <http://dalicc.net/ns#> ;
+    ns2:count 326 ;
+    qb:dataSet <http://example.org/data_cube/dataset/propertyUsage> .
+
+<http://example.org/data_cube/observation/163> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/propertyUsage> ;
+    ns1:property <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#relatesToEvent> ;
+    ns1:vocabulary <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#> ;
+    ns2:count 306 ;
+    qb:dataSet <http://example.org/data_cube/dataset/propertyUsage> .
+
+<http://example.org/data_cube/observation/164> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/propertyUsage> ;
+    ns1:property <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#isEventRelatedTo> ;
+    ns1:vocabulary <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#> ;
+    ns2:count 306 ;
+    qb:dataSet <http://example.org/data_cube/dataset/propertyUsage> .
+
+<http://example.org/data_cube/observation/165> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/propertyUsage> ;
+    ns1:property <http://dalicc.net/ns#LiabilityLimitation> ;
+    ns1:vocabulary <http://dalicc.net/ns#> ;
+    ns2:count 302 ;
+    qb:dataSet <http://example.org/data_cube/dataset/propertyUsage> .
+
+<http://example.org/data_cube/observation/166> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/propertyUsage> ;
+    ns1:property foaf:logo ;
+    ns1:vocabulary foaf: ;
+    ns2:count 295 ;
+    qb:dataSet <http://example.org/data_cube/dataset/propertyUsage> .
+
+<http://example.org/data_cube/observation/167> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/propertyUsage> ;
+    ns1:property foaf:img ;
+    ns1:vocabulary foaf: ;
+    ns2:count 286 ;
+    qb:dataSet <http://example.org/data_cube/dataset/propertyUsage> .
+
+<http://example.org/data_cube/observation/168> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/propertyUsage> ;
+    ns1:property <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#location> ;
+    ns1:vocabulary <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#> ;
+    ns2:count 214 ;
+    qb:dataSet <http://example.org/data_cube/dataset/propertyUsage> .
+
+<http://example.org/data_cube/observation/169> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/propertyUsage> ;
+    ns1:property dcterms:source ;
+    ns1:vocabulary dcterms: ;
+    ns2:count 52 ;
+    qb:dataSet <http://example.org/data_cube/dataset/propertyUsage> .
+
+<http://example.org/data_cube/observation/17> a qb:Observation ;
+    ns1:graph <http://example.org/graphs/iswc-2019-complete> ;
+    ns1:metricType <http://example.org/data_cube/metricType/graphTriples> ;
+    ns2:count 30052 ;
+    qb:dataSet <http://example.org/data_cube/dataset/perGraph> .
+
+<http://example.org/data_cube/observation/170> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/propertyUsage> ;
+    ns1:property <http://creativecommons.org/ns#attributionName> ;
+    ns1:vocabulary <http://creativecommons.org/ns#> ;
+    ns2:count 34 ;
+    qb:dataSet <http://example.org/data_cube/dataset/propertyUsage> .
+
+<http://example.org/data_cube/observation/171> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/propertyUsage> ;
+    ns1:property <http://dalicc.net/ns#additionalClauses> ;
+    ns1:vocabulary <http://dalicc.net/ns#> ;
+    ns2:count 8 ;
+    qb:dataSet <http://example.org/data_cube/dataset/propertyUsage> .
+
+<http://example.org/data_cube/observation/172> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/propertyUsage> ;
+    ns1:property foaf:familyName ;
+    ns1:vocabulary foaf: ;
+    ns2:count 8 ;
+    qb:dataSet <http://example.org/data_cube/dataset/propertyUsage> .
+
+<http://example.org/data_cube/observation/173> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/propertyUsage> ;
+    ns1:property foaf:name ;
+    ns1:vocabulary foaf: ;
+    ns2:count 8 ;
+    qb:dataSet <http://example.org/data_cube/dataset/propertyUsage> .
+
+<http://example.org/data_cube/observation/174> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/propertyUsage> ;
+    ns1:property dcterms:creator ;
+    ns1:vocabulary dcterms: ;
+    ns2:count 8 ;
+    qb:dataSet <http://example.org/data_cube/dataset/propertyUsage> .
+
+<http://example.org/data_cube/observation/175> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/propertyUsage> ;
+    ns1:property foaf:givenname ;
+    ns1:vocabulary foaf: ;
+    ns2:count 7 ;
+    qb:dataSet <http://example.org/data_cube/dataset/propertyUsage> .
+
+<http://example.org/data_cube/observation/176> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/propertyUsage> ;
+    ns1:property <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#acronym> ;
+    ns1:vocabulary <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#> ;
+    ns2:count 5 ;
+    qb:dataSet <http://example.org/data_cube/dataset/propertyUsage> .
+
+<http://example.org/data_cube/observation/177> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/propertyUsage> ;
+    ns1:property <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#hasProceedings> ;
+    ns1:vocabulary <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#> ;
+    ns2:count 5 ;
+    qb:dataSet <http://example.org/data_cube/dataset/propertyUsage> .
+
+<http://example.org/data_cube/observation/178> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/propertyUsage> ;
+    ns1:property <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#hasSeries> ;
+    ns1:vocabulary <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#> ;
+    ns2:count 5 ;
+    qb:dataSet <http://example.org/data_cube/dataset/propertyUsage> .
+
+<http://example.org/data_cube/observation/179> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/propertyUsage> ;
+    ns1:property <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#isProceedingsOf> ;
+    ns1:vocabulary <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#> ;
+    ns2:count 5 ;
+    qb:dataSet <http://example.org/data_cube/dataset/propertyUsage> .
+
+<http://example.org/data_cube/observation/18> a qb:Observation ;
+    ns1:graph <http://example.org/graphs/iswc-2019-complete> ;
+    ns1:metricType <http://example.org/data_cube/metricType/graphSubjects> ;
+    ns2:count 5016 ;
+    qb:dataSet <http://example.org/data_cube/dataset/perGraph> .
+
+<http://example.org/data_cube/observation/180> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/propertyUsage> ;
+    ns1:property <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#isSeriesOf> ;
+    ns1:vocabulary <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#> ;
+    ns2:count 5 ;
+    qb:dataSet <http://example.org/data_cube/dataset/propertyUsage> .
+
+<http://example.org/data_cube/observation/181> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/propertyUsage> ;
+    ns1:property dcterms:created ;
+    ns1:vocabulary dcterms: ;
+    ns2:count 5 ;
+    qb:dataSet <http://example.org/data_cube/dataset/propertyUsage> .
+
+<http://example.org/data_cube/observation/182> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/propertyUsage> ;
+    ns1:property prov:hadPrimarySource ;
+    ns1:vocabulary prov: ;
+    ns2:count 5 ;
+    qb:dataSet <http://example.org/data_cube/dataset/propertyUsage> .
+
+<http://example.org/data_cube/observation/183> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/propertyUsage> ;
+    ns1:property <http://dalicc.net/ns#WarrantyOrLiabilityAcceptance> ;
+    ns1:vocabulary <http://dalicc.net/ns#> ;
+    ns2:count 3 ;
+    qb:dataSet <http://example.org/data_cube/dataset/propertyUsage> .
+
+<http://example.org/data_cube/observation/184> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/propertyUsage> ;
+    ns1:property <http://schema.org/endDate> ;
+    ns1:vocabulary <http://schema.org/> ;
+    ns2:count 2 ;
+    qb:dataSet <http://example.org/data_cube/dataset/propertyUsage> .
+
+<http://example.org/data_cube/observation/185> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/propertyUsage> ;
+    ns1:property <http://schema.org/startDate> ;
+    ns1:vocabulary <http://schema.org/> ;
+    ns2:count 2 ;
+    qb:dataSet <http://example.org/data_cube/dataset/propertyUsage> .
+
+<http://example.org/data_cube/observation/186> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/propertyUsage> ;
+    ns1:property dcterms:hasVersion ;
+    ns1:vocabulary dcterms: ;
+    ns2:count 2 ;
+    qb:dataSet <http://example.org/data_cube/dataset/propertyUsage> .
+
+<http://example.org/data_cube/observation/187> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/propertyUsage> ;
+    ns1:property <http://creativecommons.org/ns#License> ;
+    ns1:vocabulary <http://creativecommons.org/ns#> ;
+    ns2:count 2 ;
+    qb:dataSet <http://example.org/data_cube/dataset/propertyUsage> .
+
+<http://example.org/data_cube/observation/188> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/propertyUsage> ;
+    ns1:property odrl:assignee ;
+    ns1:vocabulary odrl: ;
+    ns2:count 2 ;
+    qb:dataSet <http://example.org/data_cube/dataset/propertyUsage> .
+
+<http://example.org/data_cube/observation/189> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/propertyUsage> ;
+    ns1:property <http://www.w3.org/2002/12/cal/icaltzd#dtend> ;
+    ns1:vocabulary <http://www.w3.org/2002/12/cal/icaltzd#> ;
+    ns2:count 2 ;
+    qb:dataSet <http://example.org/data_cube/dataset/propertyUsage> .
+
+<http://example.org/data_cube/observation/19> a qb:Observation ;
+    ns1:graph <http://example.org/graphs/iswc-2019-complete> ;
+    ns1:metricType <http://example.org/data_cube/metricType/graphPredicates> ;
+    ns2:count 48 ;
+    qb:dataSet <http://example.org/data_cube/dataset/perGraph> .
+
+<http://example.org/data_cube/observation/190> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/propertyUsage> ;
+    ns1:property <http://www.w3.org/2002/12/cal/icaltzd#dtstart> ;
+    ns1:vocabulary <http://www.w3.org/2002/12/cal/icaltzd#> ;
+    ns2:count 2 ;
+    qb:dataSet <http://example.org/data_cube/dataset/propertyUsage> .
+
+<http://example.org/data_cube/observation/191> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/propertyUsage> ;
+    ns1:property <http://www.w3.org/2002/12/cal/icaltzd#location> ;
+    ns1:vocabulary <http://www.w3.org/2002/12/cal/icaltzd#> ;
+    ns2:count 2 ;
+    qb:dataSet <http://example.org/data_cube/dataset/propertyUsage> .
+
+<http://example.org/data_cube/observation/192> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/propertyUsage> ;
+    ns1:property <http://dalicc.net/ns#PromotionSpecification> ;
+    ns1:vocabulary <http://dalicc.net/ns#> ;
+    ns2:count 1 ;
+    qb:dataSet <http://example.org/data_cube/dataset/propertyUsage> .
+
+<http://example.org/data_cube/observation/193> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/propertyUsage> ;
+    ns1:property foaf:givenName ;
+    ns1:vocabulary foaf: ;
+    ns2:count 1 ;
+    qb:dataSet <http://example.org/data_cube/dataset/propertyUsage> .
+
+<http://example.org/data_cube/observation/194> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/classHierarchyDepth> ;
+    ns2:count 0 ;
+    qb:dataSet <http://example.org/data_cube/dataset/hierarchy> .
+
+<http://example.org/data_cube/observation/195> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/propertyHierarchyDepth> ;
+    ns2:count 0 ;
+    qb:dataSet <http://example.org/data_cube/dataset/hierarchy> .
+
+<http://example.org/data_cube/observation/196> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/conceptHierarchyDepth> ;
+    ns2:count 6 ;
+    qb:dataSet <http://example.org/data_cube/dataset/hierarchy> .
+
+<http://example.org/data_cube/observation/197> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/distinctVocabularies> ;
+    ns2:count 17 ;
+    qb:dataSet <http://example.org/data_cube/dataset/hierarchy> .
+
+<http://example.org/data_cube/observation/198> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/closenessCentrality> ;
+    ns1:vocabulary <http://creativecommons.org/ns#> ;
+    ns2:value 0.000000 ;
+    qb:dataSet <http://example.org/data_cube/dataset/vocabularyNetwork> .
+
+<http://example.org/data_cube/observation/199> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/betweennessCentrality> ;
+    ns1:vocabulary <http://creativecommons.org/ns#> ;
+    ns2:value 0.000000 ;
+    qb:dataSet <http://example.org/data_cube/dataset/vocabularyNetwork> .
+
+<http://example.org/data_cube/observation/2> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/distinctSubjects> ;
+    ns2:count 36429 ;
+    qb:dataSet <http://example.org/data_cube/dataset/structural> .
+
+<http://example.org/data_cube/observation/20> a qb:Observation ;
+    ns1:graph <http://example.org/graphs/iswc-2019-complete> ;
+    ns1:metricType <http://example.org/data_cube/metricType/graphObjects> ;
+    ns2:count 12404 ;
+    qb:dataSet <http://example.org/data_cube/dataset/perGraph> .
+
+<http://example.org/data_cube/observation/200> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/closenessCentrality> ;
+    ns1:vocabulary <http://dalicc.net/licenselibrary/> ;
+    ns2:value 0.000000 ;
+    qb:dataSet <http://example.org/data_cube/dataset/vocabularyNetwork> .
+
+<http://example.org/data_cube/observation/201> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/betweennessCentrality> ;
+    ns1:vocabulary <http://dalicc.net/licenselibrary/> ;
+    ns2:value 0.000000 ;
+    qb:dataSet <http://example.org/data_cube/dataset/vocabularyNetwork> .
+
+<http://example.org/data_cube/observation/202> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/closenessCentrality> ;
+    ns1:vocabulary <http://dalicc.net/ns#> ;
+    ns2:value 0.004790 ;
+    qb:dataSet <http://example.org/data_cube/dataset/vocabularyNetwork> .
+
+<http://example.org/data_cube/observation/203> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/betweennessCentrality> ;
+    ns1:vocabulary <http://dalicc.net/ns#> ;
+    ns2:value 0.000000 ;
+    qb:dataSet <http://example.org/data_cube/dataset/vocabularyNetwork> .
+
+<http://example.org/data_cube/observation/204> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/closenessCentrality> ;
+    ns1:vocabulary <http://data.semanticweb.org/conference/> ;
+    ns2:value 0.000000 ;
+    qb:dataSet <http://example.org/data_cube/dataset/vocabularyNetwork> .
+
+<http://example.org/data_cube/observation/205> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/betweennessCentrality> ;
+    ns1:vocabulary <http://data.semanticweb.org/conference/> ;
+    ns2:value 0.000000 ;
+    qb:dataSet <http://example.org/data_cube/dataset/vocabularyNetwork> .
+
+<http://example.org/data_cube/observation/206> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/closenessCentrality> ;
+    ns1:vocabulary <http://data.semanticweb.org/conference/ekaw/> ;
+    ns2:value 0.000000 ;
+    qb:dataSet <http://example.org/data_cube/dataset/vocabularyNetwork> .
+
+<http://example.org/data_cube/observation/207> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/betweennessCentrality> ;
+    ns1:vocabulary <http://data.semanticweb.org/conference/ekaw/> ;
+    ns2:value 0.000000 ;
+    qb:dataSet <http://example.org/data_cube/dataset/vocabularyNetwork> .
+
+<http://example.org/data_cube/observation/208> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/closenessCentrality> ;
+    ns1:vocabulary <http://opensource.org/licenses/> ;
+    ns2:value 0.003422 ;
+    qb:dataSet <http://example.org/data_cube/dataset/vocabularyNetwork> .
+
+<http://example.org/data_cube/observation/209> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/betweennessCentrality> ;
+    ns1:vocabulary <http://opensource.org/licenses/> ;
+    ns2:value 0.000000 ;
+    qb:dataSet <http://example.org/data_cube/dataset/vocabularyNetwork> .
+
+<http://example.org/data_cube/observation/21> a qb:Observation ;
+    ns1:graph <http://example.org/graphs/iswc-2019-complete> ;
+    ns1:metricType <http://example.org/data_cube/metricType/graphLiterals> ;
+    ns2:count 10133 ;
+    qb:dataSet <http://example.org/data_cube/dataset/perGraph> .
+
+<http://example.org/data_cube/observation/210> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/closenessCentrality> ;
+    ns1:vocabulary <http://www.apache.org/licenses/> ;
+    ns2:value 0.003422 ;
+    qb:dataSet <http://example.org/data_cube/dataset/vocabularyNetwork> .
+
+<http://example.org/data_cube/observation/211> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/betweennessCentrality> ;
+    ns1:vocabulary <http://www.apache.org/licenses/> ;
+    ns2:value 0.000000 ;
+    qb:dataSet <http://example.org/data_cube/dataset/vocabularyNetwork> .
+
+<http://example.org/data_cube/observation/212> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/closenessCentrality> ;
+    ns1:vocabulary <http://www.nationalarchives.gov.uk/doc/non-commercial-government-licence/version/2/> ;
+    ns2:value 0.003422 ;
+    qb:dataSet <http://example.org/data_cube/dataset/vocabularyNetwork> .
+
+<http://example.org/data_cube/observation/213> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/betweennessCentrality> ;
+    ns1:vocabulary <http://www.nationalarchives.gov.uk/doc/non-commercial-government-licence/version/2/> ;
+    ns2:value 0.000000 ;
+    qb:dataSet <http://example.org/data_cube/dataset/vocabularyNetwork> .
+
+<http://example.org/data_cube/observation/214> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/closenessCentrality> ;
+    ns1:vocabulary <https://w3id.org/scholarlydata/person/> ;
+    ns2:value 0.005346 ;
+    qb:dataSet <http://example.org/data_cube/dataset/vocabularyNetwork> .
+
+<http://example.org/data_cube/observation/215> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/betweennessCentrality> ;
+    ns1:vocabulary <https://w3id.org/scholarlydata/person/> ;
+    ns2:value 0.000000 ;
+    qb:dataSet <http://example.org/data_cube/dataset/vocabularyNetwork> .
+
+<http://example.org/data_cube/observation/22> a qb:Observation ;
+    ns1:graph <http://example.org/graphs/iswc-2017-complete> ;
+    ns1:metricType <http://example.org/data_cube/metricType/graphTriples> ;
+    ns2:count 28047 ;
+    qb:dataSet <http://example.org/data_cube/dataset/perGraph> .
+
+<http://example.org/data_cube/observation/23> a qb:Observation ;
+    ns1:graph <http://example.org/graphs/iswc-2017-complete> ;
+    ns1:metricType <http://example.org/data_cube/metricType/graphSubjects> ;
+    ns2:count 4999 ;
+    qb:dataSet <http://example.org/data_cube/dataset/perGraph> .
+
+<http://example.org/data_cube/observation/24> a qb:Observation ;
+    ns1:graph <http://example.org/graphs/iswc-2017-complete> ;
+    ns1:metricType <http://example.org/data_cube/metricType/graphPredicates> ;
+    ns2:count 45 ;
+    qb:dataSet <http://example.org/data_cube/dataset/perGraph> .
+
+<http://example.org/data_cube/observation/25> a qb:Observation ;
+    ns1:graph <http://example.org/graphs/iswc-2017-complete> ;
+    ns1:metricType <http://example.org/data_cube/metricType/graphObjects> ;
+    ns2:count 13278 ;
+    qb:dataSet <http://example.org/data_cube/dataset/perGraph> .
+
+<http://example.org/data_cube/observation/26> a qb:Observation ;
+    ns1:graph <http://example.org/graphs/iswc-2017-complete> ;
+    ns1:metricType <http://example.org/data_cube/metricType/graphLiterals> ;
+    ns2:count 8537 ;
+    qb:dataSet <http://example.org/data_cube/dataset/perGraph> .
+
+<http://example.org/data_cube/observation/27> a qb:Observation ;
+    ns1:graph <http://example.org/graphs/dalicc> ;
+    ns1:metricType <http://example.org/data_cube/metricType/graphTriples> ;
+    ns2:count 27817 ;
+    qb:dataSet <http://example.org/data_cube/dataset/perGraph> .
+
+<http://example.org/data_cube/observation/28> a qb:Observation ;
+    ns1:graph <http://example.org/graphs/dalicc> ;
+    ns1:metricType <http://example.org/data_cube/metricType/graphSubjects> ;
+    ns2:count 7268 ;
+    qb:dataSet <http://example.org/data_cube/dataset/perGraph> .
+
+<http://example.org/data_cube/observation/29> a qb:Observation ;
+    ns1:graph <http://example.org/graphs/dalicc> ;
+    ns1:metricType <http://example.org/data_cube/metricType/graphPredicates> ;
+    ns2:count 28 ;
+    qb:dataSet <http://example.org/data_cube/dataset/perGraph> .
+
+<http://example.org/data_cube/observation/3> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/distinctPredicates> ;
+    ns2:count 87 ;
+    qb:dataSet <http://example.org/data_cube/dataset/structural> .
+
+<http://example.org/data_cube/observation/30> a qb:Observation ;
+    ns1:graph <http://example.org/graphs/dalicc> ;
+    ns1:metricType <http://example.org/data_cube/metricType/graphObjects> ;
+    ns2:count 10500 ;
+    qb:dataSet <http://example.org/data_cube/dataset/perGraph> .
+
+<http://example.org/data_cube/observation/31> a qb:Observation ;
+    ns1:graph <http://example.org/graphs/dalicc> ;
+    ns1:metricType <http://example.org/data_cube/metricType/graphLiterals> ;
+    ns2:count 4666 ;
+    qb:dataSet <http://example.org/data_cube/dataset/perGraph> .
+
+<http://example.org/data_cube/observation/32> a qb:Observation ;
+    ns1:graph <http://example.org/graphs/iswc-2018-complete> ;
+    ns1:metricType <http://example.org/data_cube/metricType/graphTriples> ;
+    ns2:count 27644 ;
+    qb:dataSet <http://example.org/data_cube/dataset/perGraph> .
+
+<http://example.org/data_cube/observation/33> a qb:Observation ;
+    ns1:graph <http://example.org/graphs/iswc-2018-complete> ;
+    ns1:metricType <http://example.org/data_cube/metricType/graphSubjects> ;
+    ns2:count 4656 ;
+    qb:dataSet <http://example.org/data_cube/dataset/perGraph> .
+
+<http://example.org/data_cube/observation/34> a qb:Observation ;
+    ns1:graph <http://example.org/graphs/iswc-2018-complete> ;
+    ns1:metricType <http://example.org/data_cube/metricType/graphPredicates> ;
+    ns2:count 45 ;
+    qb:dataSet <http://example.org/data_cube/dataset/perGraph> .
+
+<http://example.org/data_cube/observation/35> a qb:Observation ;
+    ns1:graph <http://example.org/graphs/iswc-2018-complete> ;
+    ns1:metricType <http://example.org/data_cube/metricType/graphObjects> ;
+    ns2:count 11676 ;
+    qb:dataSet <http://example.org/data_cube/dataset/perGraph> .
+
+<http://example.org/data_cube/observation/36> a qb:Observation ;
+    ns1:graph <http://example.org/graphs/iswc-2018-complete> ;
+    ns1:metricType <http://example.org/data_cube/metricType/graphLiterals> ;
+    ns2:count 7459 ;
+    qb:dataSet <http://example.org/data_cube/dataset/perGraph> .
+
+<http://example.org/data_cube/observation/37> a qb:Observation ;
+    ns1:graph <http://example.org/graphs/eswc-2017-complete> ;
+    ns1:metricType <http://example.org/data_cube/metricType/graphTriples> ;
+    ns2:count 23053 ;
+    qb:dataSet <http://example.org/data_cube/dataset/perGraph> .
+
+<http://example.org/data_cube/observation/38> a qb:Observation ;
+    ns1:graph <http://example.org/graphs/eswc-2017-complete> ;
+    ns1:metricType <http://example.org/data_cube/metricType/graphSubjects> ;
+    ns2:count 3950 ;
+    qb:dataSet <http://example.org/data_cube/dataset/perGraph> .
+
+<http://example.org/data_cube/observation/39> a qb:Observation ;
+    ns1:graph <http://example.org/graphs/eswc-2017-complete> ;
+    ns1:metricType <http://example.org/data_cube/metricType/graphPredicates> ;
+    ns2:count 46 ;
+    qb:dataSet <http://example.org/data_cube/dataset/perGraph> .
+
+<http://example.org/data_cube/observation/4> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/distinctObjects> ;
+    ns2:count 80866 ;
+    qb:dataSet <http://example.org/data_cube/dataset/structural> .
+
+<http://example.org/data_cube/observation/40> a qb:Observation ;
+    ns1:graph <http://example.org/graphs/eswc-2017-complete> ;
+    ns1:metricType <http://example.org/data_cube/metricType/graphObjects> ;
+    ns2:count 8623 ;
+    qb:dataSet <http://example.org/data_cube/dataset/perGraph> .
+
+<http://example.org/data_cube/observation/41> a qb:Observation ;
+    ns1:graph <http://example.org/graphs/eswc-2017-complete> ;
+    ns1:metricType <http://example.org/data_cube/metricType/graphLiterals> ;
+    ns2:count 6965 ;
+    qb:dataSet <http://example.org/data_cube/dataset/perGraph> .
+
+<http://example.org/data_cube/observation/42> a qb:Observation ;
+    ns1:graph <http://example.org/graphs/cpc21_data> ;
+    ns1:metricType <http://example.org/data_cube/metricType/graphTriples> ;
+    ns2:count 22970 ;
+    qb:dataSet <http://example.org/data_cube/dataset/perGraph> .
+
+<http://example.org/data_cube/observation/43> a qb:Observation ;
+    ns1:graph <http://example.org/graphs/cpc21_data> ;
+    ns1:metricType <http://example.org/data_cube/metricType/graphSubjects> ;
+    ns2:count 4596 ;
+    qb:dataSet <http://example.org/data_cube/dataset/perGraph> .
+
+<http://example.org/data_cube/observation/44> a qb:Observation ;
+    ns1:graph <http://example.org/graphs/cpc21_data> ;
+    ns1:metricType <http://example.org/data_cube/metricType/graphPredicates> ;
+    ns2:count 5 ;
+    qb:dataSet <http://example.org/data_cube/dataset/perGraph> .
+
+<http://example.org/data_cube/observation/45> a qb:Observation ;
+    ns1:graph <http://example.org/graphs/cpc21_data> ;
+    ns1:metricType <http://example.org/data_cube/metricType/graphObjects> ;
+    ns2:count 10067 ;
+    qb:dataSet <http://example.org/data_cube/dataset/perGraph> .
+
+<http://example.org/data_cube/observation/46> a qb:Observation ;
+    ns1:graph <http://example.org/graphs/cpc21_data> ;
+    ns1:metricType <http://example.org/data_cube/metricType/graphLiterals> ;
+    ns2:count 9192 ;
+    qb:dataSet <http://example.org/data_cube/dataset/perGraph> .
+
+<http://example.org/data_cube/observation/47> a qb:Observation ;
+    ns1:graph <http://example.org/graphs/ekaw-2016-complete> ;
+    ns1:metricType <http://example.org/data_cube/metricType/graphTriples> ;
+    ns2:count 11278 ;
+    qb:dataSet <http://example.org/data_cube/dataset/perGraph> .
+
+<http://example.org/data_cube/observation/48> a qb:Observation ;
+    ns1:graph <http://example.org/graphs/ekaw-2016-complete> ;
+    ns1:metricType <http://example.org/data_cube/metricType/graphSubjects> ;
+    ns2:count 1933 ;
+    qb:dataSet <http://example.org/data_cube/dataset/perGraph> .
+
+<http://example.org/data_cube/observation/49> a qb:Observation ;
+    ns1:graph <http://example.org/graphs/ekaw-2016-complete> ;
+    ns1:metricType <http://example.org/data_cube/metricType/graphPredicates> ;
+    ns2:count 47 ;
+    qb:dataSet <http://example.org/data_cube/dataset/perGraph> .
+
+<http://example.org/data_cube/observation/5> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/totalLiterals> ;
+    ns2:count 69154 ;
+    qb:dataSet <http://example.org/data_cube/dataset/structural> .
+
+<http://example.org/data_cube/observation/50> a qb:Observation ;
+    ns1:graph <http://example.org/graphs/ekaw-2016-complete> ;
+    ns1:metricType <http://example.org/data_cube/metricType/graphObjects> ;
+    ns2:count 5235 ;
+    qb:dataSet <http://example.org/data_cube/dataset/perGraph> .
+
+<http://example.org/data_cube/observation/51> a qb:Observation ;
+    ns1:graph <http://example.org/graphs/ekaw-2016-complete> ;
+    ns1:metricType <http://example.org/data_cube/metricType/graphLiterals> ;
+    ns2:count 3522 ;
+    qb:dataSet <http://example.org/data_cube/dataset/perGraph> .
+
+<http://example.org/data_cube/observation/52> a qb:Observation ;
+    ns1:graph <http://example.org/graphs/international_organizations> ;
+    ns1:metricType <http://example.org/data_cube/metricType/graphTriples> ;
+    ns2:count 5771 ;
+    qb:dataSet <http://example.org/data_cube/dataset/perGraph> .
+
+<http://example.org/data_cube/observation/53> a qb:Observation ;
+    ns1:graph <http://example.org/graphs/international_organizations> ;
+    ns1:metricType <http://example.org/data_cube/metricType/graphSubjects> ;
+    ns2:count 436 ;
+    qb:dataSet <http://example.org/data_cube/dataset/perGraph> .
+
+<http://example.org/data_cube/observation/54> a qb:Observation ;
+    ns1:graph <http://example.org/graphs/international_organizations> ;
+    ns1:metricType <http://example.org/data_cube/metricType/graphPredicates> ;
+    ns2:count 5 ;
+    qb:dataSet <http://example.org/data_cube/dataset/perGraph> .
+
+<http://example.org/data_cube/observation/55> a qb:Observation ;
+    ns1:graph <http://example.org/graphs/international_organizations> ;
+    ns1:metricType <http://example.org/data_cube/metricType/graphObjects> ;
+    ns2:count 1000 ;
+    qb:dataSet <http://example.org/data_cube/dataset/perGraph> .
+
+<http://example.org/data_cube/observation/56> a qb:Observation ;
+    ns1:graph <http://example.org/graphs/international_organizations> ;
+    ns1:metricType <http://example.org/data_cube/metricType/graphLiterals> ;
+    ns2:count 582 ;
+    qb:dataSet <http://example.org/data_cube/dataset/perGraph> .
+
+<http://example.org/data_cube/observation/57> a qb:Observation ;
+    ns1:graph <http://example.org/graphs/cpc21-cpa21_mapping> ;
+    ns1:metricType <http://example.org/data_cube/metricType/graphTriples> ;
+    ns2:count 4109 ;
+    qb:dataSet <http://example.org/data_cube/dataset/perGraph> .
+
+<http://example.org/data_cube/observation/58> a qb:Observation ;
+    ns1:graph <http://example.org/graphs/cpc21-cpa21_mapping> ;
+    ns1:metricType <http://example.org/data_cube/metricType/graphSubjects> ;
+    ns2:count 3216 ;
+    qb:dataSet <http://example.org/data_cube/dataset/perGraph> .
+
+<http://example.org/data_cube/observation/59> a qb:Observation ;
+    ns1:graph <http://example.org/graphs/cpc21-cpa21_mapping> ;
+    ns1:metricType <http://example.org/data_cube/metricType/graphPredicates> ;
+    ns2:count 1 ;
+    qb:dataSet <http://example.org/data_cube/dataset/perGraph> .
+
+<http://example.org/data_cube/observation/6> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/distinctClasses> ;
+    ns2:count 30 ;
+    qb:dataSet <http://example.org/data_cube/dataset/structural> .
+
+<http://example.org/data_cube/observation/60> a qb:Observation ;
+    ns1:graph <http://example.org/graphs/cpc21-cpa21_mapping> ;
+    ns1:metricType <http://example.org/data_cube/metricType/graphObjects> ;
+    ns2:count 2905 ;
+    qb:dataSet <http://example.org/data_cube/dataset/perGraph> .
+
+<http://example.org/data_cube/observation/61> a qb:Observation ;
+    ns1:graph <http://example.org/graphs/cpc21-cpa21_mapping> ;
+    ns1:metricType <http://example.org/data_cube/metricType/graphLiterals> ;
+    ns2:count 0 ;
+    qb:dataSet <http://example.org/data_cube/dataset/perGraph> .
+
+<http://example.org/data_cube/observation/62> a qb:Observation ;
+    ns1:graph <http://example.org/graphs/isic4_data> ;
+    ns1:metricType <http://example.org/data_cube/metricType/graphTriples> ;
+    ns2:count 3064 ;
+    qb:dataSet <http://example.org/data_cube/dataset/perGraph> .
+
+<http://example.org/data_cube/observation/63> a qb:Observation ;
+    ns1:graph <http://example.org/graphs/isic4_data> ;
+    ns1:metricType <http://example.org/data_cube/metricType/graphSubjects> ;
+    ns2:count 766 ;
+    qb:dataSet <http://example.org/data_cube/dataset/perGraph> .
+
+<http://example.org/data_cube/observation/64> a qb:Observation ;
+    ns1:graph <http://example.org/graphs/isic4_data> ;
+    ns1:metricType <http://example.org/data_cube/metricType/graphPredicates> ;
+    ns2:count 4 ;
+    qb:dataSet <http://example.org/data_cube/dataset/perGraph> .
+
+<http://example.org/data_cube/observation/65> a qb:Observation ;
+    ns1:graph <http://example.org/graphs/isic4_data> ;
+    ns1:metricType <http://example.org/data_cube/metricType/graphObjects> ;
+    ns2:count 1355 ;
+    qb:dataSet <http://example.org/data_cube/dataset/perGraph> .
+
+<http://example.org/data_cube/observation/66> a qb:Observation ;
+    ns1:graph <http://example.org/graphs/isic4_data> ;
+    ns1:metricType <http://example.org/data_cube/metricType/graphLiterals> ;
+    ns2:count 1532 ;
+    qb:dataSet <http://example.org/data_cube/dataset/perGraph> .
+
+<http://example.org/data_cube/observation/67> a qb:Observation ;
+    ns1:graph <http://example.org/graphs/cpc21-isic4_mapping> ;
+    ns1:metricType <http://example.org/data_cube/metricType/graphTriples> ;
+    ns2:count 2663 ;
+    qb:dataSet <http://example.org/data_cube/dataset/perGraph> .
+
+<http://example.org/data_cube/observation/68> a qb:Observation ;
+    ns1:graph <http://example.org/graphs/cpc21-isic4_mapping> ;
+    ns1:metricType <http://example.org/data_cube/metricType/graphSubjects> ;
+    ns2:count 2446 ;
+    qb:dataSet <http://example.org/data_cube/dataset/perGraph> .
+
+<http://example.org/data_cube/observation/69> a qb:Observation ;
+    ns1:graph <http://example.org/graphs/cpc21-isic4_mapping> ;
+    ns1:metricType <http://example.org/data_cube/metricType/graphPredicates> ;
+    ns2:count 1 ;
+    qb:dataSet <http://example.org/data_cube/dataset/perGraph> .
+
+<http://example.org/data_cube/observation/7> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/blankNodes> ;
+    ns2:count 6925 ;
+    qb:dataSet <http://example.org/data_cube/dataset/structural> .
+
+<http://example.org/data_cube/observation/70> a qb:Observation ;
+    ns1:graph <http://example.org/graphs/cpc21-isic4_mapping> ;
+    ns1:metricType <http://example.org/data_cube/metricType/graphObjects> ;
+    ns2:count 374 ;
+    qb:dataSet <http://example.org/data_cube/dataset/perGraph> .
+
+<http://example.org/data_cube/observation/71> a qb:Observation ;
+    ns1:graph <http://example.org/graphs/cpc21-isic4_mapping> ;
+    ns1:metricType <http://example.org/data_cube/metricType/graphLiterals> ;
+    ns2:count 0 ;
+    qb:dataSet <http://example.org/data_cube/dataset/perGraph> .
+
+<http://example.org/data_cube/observation/72> a qb:Observation ;
+    ns1:graph <http://example.org/graphs/isic4-nace2_mapping> ;
+    ns1:metricType <http://example.org/data_cube/metricType/graphTriples> ;
+    ns2:count 996 ;
+    qb:dataSet <http://example.org/data_cube/dataset/perGraph> .
+
+<http://example.org/data_cube/observation/73> a qb:Observation ;
+    ns1:graph <http://example.org/graphs/isic4-nace2_mapping> ;
+    ns1:metricType <http://example.org/data_cube/metricType/graphSubjects> ;
+    ns2:count 766 ;
+    qb:dataSet <http://example.org/data_cube/dataset/perGraph> .
+
+<http://example.org/data_cube/observation/74> a qb:Observation ;
+    ns1:graph <http://example.org/graphs/isic4-nace2_mapping> ;
+    ns1:metricType <http://example.org/data_cube/metricType/graphPredicates> ;
+    ns2:count 1 ;
+    qb:dataSet <http://example.org/data_cube/dataset/perGraph> .
+
+<http://example.org/data_cube/observation/75> a qb:Observation ;
+    ns1:graph <http://example.org/graphs/isic4-nace2_mapping> ;
+    ns1:metricType <http://example.org/data_cube/metricType/graphObjects> ;
+    ns2:count 996 ;
+    qb:dataSet <http://example.org/data_cube/dataset/perGraph> .
+
+<http://example.org/data_cube/observation/76> a qb:Observation ;
+    ns1:graph <http://example.org/graphs/isic4-nace2_mapping> ;
+    ns1:metricType <http://example.org/data_cube/metricType/graphLiterals> ;
+    ns2:count 0 ;
+    qb:dataSet <http://example.org/data_cube/dataset/perGraph> .
+
+<http://example.org/data_cube/observation/77> a qb:Observation ;
+    ns1:class skos:Concept ;
+    ns1:metricType <http://example.org/data_cube/metricType/classUsage> ;
+    ns1:vocabulary skos: ;
+    ns2:count 10884 ;
+    qb:dataSet <http://example.org/data_cube/dataset/classUsage> .
+
+<http://example.org/data_cube/observation/78> a qb:Observation ;
+    ns1:class <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#AffiliationDuringEvent> ;
+    ns1:metricType <http://example.org/data_cube/metricType/classUsage> ;
+    ns1:vocabulary <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#> ;
+    ns2:count 4445 ;
+    qb:dataSet <http://example.org/data_cube/dataset/classUsage> .
+
+<http://example.org/data_cube/observation/79> a qb:Observation ;
+    ns1:class <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#Person> ;
+    ns1:metricType <http://example.org/data_cube/metricType/classUsage> ;
+    ns1:vocabulary <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#> ;
+    ns2:count 4068 ;
+    qb:dataSet <http://example.org/data_cube/dataset/classUsage> .
+
+<http://example.org/data_cube/observation/8> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/totalOutDegree> ;
+    ns2:count 204334 ;
+    qb:dataSet <http://example.org/data_cube/dataset/structural> .
+
+<http://example.org/data_cube/observation/80> a qb:Observation ;
+    ns1:class <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#RoleDuringEvent> ;
+    ns1:metricType <http://example.org/data_cube/metricType/classUsage> ;
+    ns1:vocabulary <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#> ;
+    ns2:count 3681 ;
+    qb:dataSet <http://example.org/data_cube/dataset/classUsage> .
+
+<http://example.org/data_cube/observation/81> a qb:Observation ;
+    ns1:class <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#ListItem> ;
+    ns1:metricType <http://example.org/data_cube/metricType/classUsage> ;
+    ns1:vocabulary <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#> ;
+    ns2:count 3328 ;
+    qb:dataSet <http://example.org/data_cube/dataset/classUsage> .
+
+<http://example.org/data_cube/observation/82> a qb:Observation ;
+    ns1:class odrl:Permission ;
+    ns1:metricType <http://example.org/data_cube/metricType/classUsage> ;
+    ns1:vocabulary odrl: ;
+    ns2:count 3112 ;
+    qb:dataSet <http://example.org/data_cube/dataset/classUsage> .
+
+<http://example.org/data_cube/observation/83> a qb:Observation ;
+    ns1:class odrl:Duty ;
+    ns1:metricType <http://example.org/data_cube/metricType/classUsage> ;
+    ns1:vocabulary odrl: ;
+    ns2:count 2490 ;
+    qb:dataSet <http://example.org/data_cube/dataset/classUsage> .
+
+<http://example.org/data_cube/observation/84> a qb:Observation ;
+    ns1:class <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#Organisation> ;
+    ns1:metricType <http://example.org/data_cube/metricType/classUsage> ;
+    ns1:vocabulary <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#> ;
+    ns2:count 2388 ;
+    qb:dataSet <http://example.org/data_cube/dataset/classUsage> .
+
+<http://example.org/data_cube/observation/85> a qb:Observation ;
+    ns1:class odrl:Prohibition ;
+    ns1:metricType <http://example.org/data_cube/metricType/classUsage> ;
+    ns1:vocabulary odrl: ;
+    ns2:count 979 ;
+    qb:dataSet <http://example.org/data_cube/dataset/classUsage> .
+
+<http://example.org/data_cube/observation/86> a qb:Observation ;
+    ns1:class <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#List> ;
+    ns1:metricType <http://example.org/data_cube/metricType/classUsage> ;
+    ns1:vocabulary <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#> ;
+    ns2:count 926 ;
+    qb:dataSet <http://example.org/data_cube/dataset/classUsage> .
+
+<http://example.org/data_cube/observation/87> a qb:Observation ;
+    ns1:class <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#InProceedings> ;
+    ns1:metricType <http://example.org/data_cube/metricType/classUsage> ;
+    ns1:vocabulary <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#> ;
+    ns2:count 879 ;
+    qb:dataSet <http://example.org/data_cube/dataset/classUsage> .
+
+<http://example.org/data_cube/observation/88> a qb:Observation ;
+    ns1:class odrl:Set ;
+    ns1:metricType <http://example.org/data_cube/metricType/classUsage> ;
+    ns1:vocabulary odrl: ;
+    ns2:count 344 ;
+    qb:dataSet <http://example.org/data_cube/dataset/classUsage> .
+
+<http://example.org/data_cube/observation/89> a qb:Observation ;
+    ns1:class odrl:AssetCollection ;
+    ns1:metricType <http://example.org/data_cube/metricType/classUsage> ;
+    ns1:vocabulary odrl: ;
+    ns2:count 343 ;
+    qb:dataSet <http://example.org/data_cube/dataset/classUsage> .
+
+<http://example.org/data_cube/observation/9> a qb:Observation ;
+    ns1:metricType <http://example.org/data_cube/metricType/totalInDegree> ;
+    ns2:count 144517 ;
+    qb:dataSet <http://example.org/data_cube/dataset/structural> .
+
+<http://example.org/data_cube/observation/90> a qb:Observation ;
+    ns1:class <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#Talk> ;
+    ns1:metricType <http://example.org/data_cube/metricType/classUsage> ;
+    ns1:vocabulary <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#> ;
+    ns2:count 306 ;
+    qb:dataSet <http://example.org/data_cube/dataset/classUsage> .
+
+<http://example.org/data_cube/observation/91> a qb:Observation ;
+    ns1:class <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#OrganisedEvent> ;
+    ns1:metricType <http://example.org/data_cube/metricType/classUsage> ;
+    ns1:vocabulary <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#> ;
+    ns2:count 258 ;
+    qb:dataSet <http://example.org/data_cube/dataset/classUsage> .
+
+<http://example.org/data_cube/observation/92> a qb:Observation ;
+    ns1:class <https://schema.coypu.org/global#InternationalOrganization> ;
+    ns1:metricType <http://example.org/data_cube/metricType/classUsage> ;
+    ns1:vocabulary <https://schema.coypu.org/global#> ;
+    ns2:count 209 ;
+    qb:dataSet <http://example.org/data_cube/dataset/classUsage> .
+
+<http://example.org/data_cube/observation/93> a qb:Observation ;
+    ns1:class <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#Session> ;
+    ns1:metricType <http://example.org/data_cube/metricType/classUsage> ;
+    ns1:vocabulary <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#> ;
+    ns2:count 84 ;
+    qb:dataSet <http://example.org/data_cube/dataset/classUsage> .
+
+<http://example.org/data_cube/observation/94> a qb:Observation ;
+    ns1:class <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#Workshop> ;
+    ns1:metricType <http://example.org/data_cube/metricType/classUsage> ;
+    ns1:vocabulary <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#> ;
+    ns2:count 78 ;
+    qb:dataSet <http://example.org/data_cube/dataset/classUsage> .
+
+<http://example.org/data_cube/observation/95> a qb:Observation ;
+    ns1:class <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#Track> ;
+    ns1:metricType <http://example.org/data_cube/metricType/classUsage> ;
+    ns1:vocabulary <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#> ;
+    ns2:count 40 ;
+    qb:dataSet <http://example.org/data_cube/dataset/classUsage> .
+
+<http://example.org/data_cube/observation/96> a qb:Observation ;
+    ns1:class <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#SocialEvent> ;
+    ns1:metricType <http://example.org/data_cube/metricType/classUsage> ;
+    ns1:vocabulary <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#> ;
+    ns2:count 35 ;
+    qb:dataSet <http://example.org/data_cube/dataset/classUsage> .
+
+<http://example.org/data_cube/observation/97> a qb:Observation ;
+    ns1:class <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#AcademicEvent> ;
+    ns1:metricType <http://example.org/data_cube/metricType/classUsage> ;
+    ns1:vocabulary <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#> ;
+    ns2:count 18 ;
+    qb:dataSet <http://example.org/data_cube/dataset/classUsage> .
+
+<http://example.org/data_cube/observation/98> a qb:Observation ;
+    ns1:class <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#Tutorial> ;
+    ns1:metricType <http://example.org/data_cube/metricType/classUsage> ;
+    ns1:vocabulary <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#> ;
+    ns2:count 13 ;
+    qb:dataSet <http://example.org/data_cube/dataset/classUsage> .
+
+<http://example.org/data_cube/observation/99> a qb:Observation ;
+    ns1:class <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#Meal> ;
+    ns1:metricType <http://example.org/data_cube/metricType/classUsage> ;
+    ns1:vocabulary <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#> ;
+    ns2:count 12 ;
+    qb:dataSet <http://example.org/data_cube/dataset/classUsage> .
+
+ns1:class a qb:DimensionProperty,
+        rdf:Property ;
+    rdfs:label "Class" ;
+    rdfs:range rdfs:Resource .
+
+ns1:graph a qb:DimensionProperty,
+        rdf:Property ;
+    rdfs:label "Graph" ;
+    rdfs:range rdfs:Resource .
+
+ns1:property a qb:DimensionProperty,
+        rdf:Property ;
+    rdfs:label "Property" ;
+    rdfs:range rdfs:Resource .
+
+<http://example.org/data_cube/dsd/classUsage> a qb:DataStructureDefinition ;
+    qb:component [ a qb:ComponentSpecification ;
+            qb:dimension ns1:vocabulary ;
+            qb:order 1 ],
+        [ a qb:ComponentSpecification ;
+            qb:dimension ns1:class ;
+            qb:order 2 ],
+        [ a qb:ComponentSpecification ;
+            qb:measure ns2:count ],
+        [ a qb:ComponentSpecification ;
+            qb:dimension ns1:metricType ;
+            qb:order 3 ] .
+
+<http://example.org/data_cube/dsd/hierarchy> a qb:DataStructureDefinition ;
+    qb:component [ a qb:ComponentSpecification ;
+            qb:dimension ns1:metricType ;
+            qb:order 1 ],
+        [ a qb:ComponentSpecification ;
+            qb:measure ns2:count ] .
+
+<http://example.org/data_cube/dsd/perGraph> a qb:DataStructureDefinition ;
+    qb:component [ a qb:ComponentSpecification ;
+            qb:dimension ns1:metricType ;
+            qb:order 2 ],
+        [ a qb:ComponentSpecification ;
+            qb:measure ns2:count ],
+        [ a qb:ComponentSpecification ;
+            qb:dimension ns1:graph ;
+            qb:order 1 ] .
+
+<http://example.org/data_cube/dsd/propertyUsage> a qb:DataStructureDefinition ;
+    qb:component [ a qb:ComponentSpecification ;
+            qb:dimension ns1:metricType ;
+            qb:order 3 ],
+        [ a qb:ComponentSpecification ;
+            qb:dimension ns1:vocabulary ;
+            qb:order 1 ],
+        [ a qb:ComponentSpecification ;
+            qb:measure ns2:count ],
+        [ a qb:ComponentSpecification ;
+            qb:dimension ns1:property ;
+            qb:order 2 ] .
+
+<http://example.org/data_cube/dsd/structural> a qb:DataStructureDefinition ;
+    qb:component [ a qb:ComponentSpecification ;
+            qb:dimension ns1:metricType ;
+            qb:order 1 ],
+        [ a qb:ComponentSpecification ;
+            qb:measure ns2:count ] .
+
+<http://example.org/data_cube/dsd/vocabularyNetwork> a qb:DataStructureDefinition ;
+    qb:component [ a qb:ComponentSpecification ;
+            qb:measure ns2:value ],
+        [ a qb:ComponentSpecification ;
+            qb:dimension ns1:metricType ;
+            qb:order 2 ],
+        [ a qb:ComponentSpecification ;
+            qb:dimension ns1:vocabulary ;
+            qb:order 1 ] .
+
+ns2:value a qb:MeasureProperty,
+        rdf:Property ;
+    rdfs:label "Value" ;
+    rdfs:range xsd:decimal .
+
+<http://example.org/data_cube/metricType/blankNodes> a rdfs:Resource ;
+    rdfs:label "blankNodes" .
+
+<http://example.org/data_cube/metricType/classHierarchyDepth> a rdfs:Resource ;
+    rdfs:label "classHierarchyDepth" .
+
+<http://example.org/data_cube/metricType/conceptHierarchyDepth> a rdfs:Resource ;
+    rdfs:label "conceptHierarchyDepth" .
+
+<http://example.org/data_cube/metricType/distinctClasses> a rdfs:Resource ;
+    rdfs:label "distinctClasses" .
+
+<http://example.org/data_cube/metricType/distinctObjects> a rdfs:Resource ;
+    rdfs:label "distinctObjects" .
+
+<http://example.org/data_cube/metricType/distinctPredicates> a rdfs:Resource ;
+    rdfs:label "distinctPredicates" .
+
+<http://example.org/data_cube/metricType/distinctSubjects> a rdfs:Resource ;
+    rdfs:label "distinctSubjects" .
+
+<http://example.org/data_cube/metricType/distinctVocabularies> a rdfs:Resource ;
+    rdfs:label "distinctVocabularies" .
+
+<http://example.org/data_cube/metricType/externalLinks> a rdfs:Resource ;
+    rdfs:label "externalLinks" .
+
+<http://example.org/data_cube/metricType/internalLinks> a rdfs:Resource ;
+    rdfs:label "internalLinks" .
+
+<http://example.org/data_cube/metricType/propertyHierarchyDepth> a rdfs:Resource ;
+    rdfs:label "propertyHierarchyDepth" .
+
+<http://example.org/data_cube/metricType/totalInDegree> a rdfs:Resource ;
+    rdfs:label "totalInDegree" .
+
+<http://example.org/data_cube/metricType/totalLiterals> a rdfs:Resource ;
+    rdfs:label "totalLiterals" .
+
+<http://example.org/data_cube/metricType/totalOutDegree> a rdfs:Resource ;
+    rdfs:label "totalOutDegree" .
+
+<http://example.org/data_cube/metricType/totalTriples> a rdfs:Resource ;
+    rdfs:label "totalTriples" .
+
+ns1:vocabulary a qb:DimensionProperty,
+        rdf:Property ;
+    rdfs:label "Vocabulary" ;
+    rdfs:range rdfs:Resource .
+
+<http://example.org/data_cube/dataset/hierarchy> a qb:DataSet ;
+    rdfs:label "Hierarchy and Vocabulary Metrics" ;
+    dcterms:created "2026-12-04T19:04:22.625523"^^xsd:dateTime ;
+    dcterms:source <http://example.org/dataset> ;
+    qb:structure <http://example.org/data_cube/dsd/hierarchy> .
+
+ns2:count a qb:MeasureProperty,
+        rdf:Property ;
+    rdfs:label "Count" ;
+    rdfs:range xsd:integer .
+
+ns1:metricType a qb:DimensionProperty,
+        rdf:Property ;
+    rdfs:label "Metric Type" ;
+    rdfs:range rdfs:Resource .
+
+<http://example.org/data_cube/metricType/betweennessCentrality> a rdfs:Resource ;
+    rdfs:label "betweennessCentrality" .
+
+<http://example.org/data_cube/metricType/closenessCentrality> a rdfs:Resource ;
+    rdfs:label "closenessCentrality" .
+
+<http://example.org/data_cube/dataset/structural> a qb:DataSet ;
+    rdfs:label "Dataset-Level Structural Metrics" ;
+    dcterms:created "2026-12-04T19:04:22.625523"^^xsd:dateTime ;
+    dcterms:source <http://example.org/dataset> ;
+    qb:structure <http://example.org/data_cube/dsd/structural> .
+
+<http://example.org/data_cube/metricType/graphLiterals> a rdfs:Resource ;
+    rdfs:label "graphLiterals" .
+
+<http://example.org/data_cube/metricType/graphObjects> a rdfs:Resource ;
+    rdfs:label "graphObjects" .
+
+<http://example.org/data_cube/metricType/graphPredicates> a rdfs:Resource ;
+    rdfs:label "graphPredicates" .
+
+<http://example.org/data_cube/metricType/graphSubjects> a rdfs:Resource ;
+    rdfs:label "graphSubjects" .
+
+<http://example.org/data_cube/metricType/graphTriples> a rdfs:Resource ;
+    rdfs:label "graphTriples" .
+
+<http://example.org/data_cube/dataset/vocabularyNetwork> a qb:DataSet ;
+    rdfs:label "Inter-Vocabulary Network Metrics" ;
+    dcterms:created "2026-12-04T19:04:22.625523"^^xsd:dateTime ;
+    dcterms:source <http://example.org/dataset> ;
+    qb:structure <http://example.org/data_cube/dsd/vocabularyNetwork> .
+
+<http://example.org/data_cube/dataset/classUsage> a qb:DataSet ;
+    rdfs:label "Class Usage Counts" ;
+    dcterms:created "2026-12-04T19:04:22.625523"^^xsd:dateTime ;
+    dcterms:source <http://example.org/dataset> ;
+    qb:structure <http://example.org/data_cube/dsd/classUsage> .
+
+<http://example.org/data_cube/metricType/classUsage> a rdfs:Resource ;
+    rdfs:label "classUsage" .
+
+<http://example.org/data_cube/dataset/perGraph> a qb:DataSet ;
+    rdfs:label "Per-Graph Analytical Metrics" ;
+    dcterms:created "2026-12-04T19:04:22.625523"^^xsd:dateTime ;
+    dcterms:source <http://example.org/dataset> ;
+    qb:structure <http://example.org/data_cube/dsd/perGraph> .
+
+<http://example.org/data_cube/dataset/propertyUsage> a qb:DataSet ;
+    rdfs:label "Property Usage Counts" ;
+    dcterms:created "2026-12-04T19:04:22.625523"^^xsd:dateTime ;
+    dcterms:source <http://example.org/dataset> ;
+    qb:structure <http://example.org/data_cube/dsd/propertyUsage> .
+
+<http://example.org/data_cube/metricType/propertyUsage> a rdfs:Resource ;
+    rdfs:label "propertyUsage" .
+

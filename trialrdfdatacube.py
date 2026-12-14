@@ -19,8 +19,10 @@ from collections import deque
 from typing import Dict, List, DefaultDict
 from collections import defaultdict
 from typing import Dict, Optional, List, Any
+from urllib.parse import urlsplit
 from sqlite import SQLiteIntermediateStore
 import gc
+import re
 
 
 
@@ -28,27 +30,51 @@ import gc
 class MemoryMonitor:
     def __init__(self, visualizer=None):
         self.process = psutil.Process(os.getpid())
-        self.server_memory_gb = 4 
-        
+        # Measured Fuseki memory (the old code reported a fixed 4 GB, which is only
+        # Fuseki's -Xmx limit, not what it actually uses).
+        self.server_process = self._find_server_process()
+        if self.server_process is None:
+            print("Fuseki process not found on this machine; server memory will be reported as 0")
+
         self.last_memory = 0
         self.peak_memory = 0
-        
+
+    @staticmethod
+    def _find_server_process():
+        for proc in psutil.process_iter(['cmdline']):
+            try:
+                cmdline = " ".join(proc.info['cmdline'] or []).lower()
+                if 'fuseki' in cmdline and 'java' in cmdline:
+                    return proc
+            except (psutil.NoSuchProcess, psutil.AccessDenied):
+                continue
+        return None
+
+    def get_server_memory(self):
+        if self.server_process is None:
+            return 0.0
+        try:
+            return self.server_process.memory_info().rss / (1024 ** 3)
+        except (psutil.NoSuchProcess, psutil.AccessDenied):
+            return 0.0
+
     def get_client_memory(self):
-      
+
         return self.process.memory_info().rss / (1024 ** 3)
-        
+
     def record_memory(self, batches_processed, current_batch_size):
         current_mem = self.get_client_memory()
+        server_mem = self.get_server_memory()
         self.peak_memory = max(self.peak_memory, current_mem)
-        
+
         overhead = max(0, self.peak_memory - self.last_memory)
         self.last_memory = current_mem
-        self.peak_memory = current_mem 
-        
+        self.peak_memory = current_mem
+
         return{
             "client_memory_gb": current_mem,
-            "server_memory_gb": self.server_memory_gb,
-            "total_memory_gb": current_mem + self.server_memory_gb,
+            "server_memory_gb": server_mem,
+            "total_memory_gb": current_mem + server_mem,
             "actual_overhead_gb": overhead,
             "overhead_per_triple_gb": overhead/current_batch_size if current_batch_size > 0 else 0}
         
@@ -126,8 +152,48 @@ class BatchReport:
             print(f"Error {str(e)}")
 
 
-FUSEKI_QUERY_URL = "http://localhost:3030/gspo_datasets/query"
-FUSEKI_UPLOAD_URL = "http://localhost:3030/gspo_datasets/data"
+
+MAX_MEMORY_MB = 1024
+
+
+FUSEKI_QUERY_URL: Optional[str] = None
+
+FUSEKI_UPLOAD_URL: Optional[str] = None
+
+
+SELECTED_GRAPHS: Optional[List[str]] = None
+
+
+PROGRESS_FILE: Optional[str] = None
+
+HTTP_HEADERS = {"Accept": "application/sparql-results+json",
+                "User-Agent": "rdf-dataset-profiler"}
+
+
+def configure(endpoint: Optional[str] = None, max_memory_mb: Optional[int] = None,
+              graphs: Optional[List[str]] = None, progress_file: Optional[str] = None):
+    """Override the settings above without editing this file."""
+    global FUSEKI_QUERY_URL, MAX_MEMORY_MB, SELECTED_GRAPHS, PROGRESS_FILE
+    if endpoint:
+        FUSEKI_QUERY_URL = endpoint
+    if max_memory_mb:
+        MAX_MEMORY_MB = int(max_memory_mb)
+    if graphs:
+        SELECTED_GRAPHS = list(graphs)
+    if progress_file:
+        PROGRESS_FILE = progress_file
+
+
+def emit_progress(event: Dict[str, Any]):
+    """Append one progress event (one JSON object per line) for the dashboard."""
+    if not PROGRESS_FILE:
+        return
+    event = dict(event, time=time.time())
+    try:
+        with open(PROGRESS_FILE, "a", encoding="utf-8") as f:
+            f.write(json.dumps(event, default=str) + "\n")
+    except OSError:
+        pass
 
 
 VOID = Namespace("http://rdfs.org/ns/void#")
@@ -158,45 +224,16 @@ QUERIES = {
             FILTER (isLiteral(?literal))  
         }
     """,
+  
     "blank_nodes": """
-        SELECT (COUNT( ?blank) AS ?blankNodeCount)
+        SELECT (COUNT(DISTINCT ?blank) AS ?blankNodeCount)
         WHERE {
             { GRAPH ?g { ?blank ?p ?o } FILTER(isBlank(?blank)) }
             UNION
             { GRAPH ?g { ?s ?p ?blank } FILTER(isBlank(?blank)) }
         }
     """,
-    "class_hierarchy_depth": """
-        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-        SELECT (MAX(?depth) AS ?maxClassDepth) WHERE {
-            {
-                SELECT ?class (COUNT(?mid)-1 AS ?depth) WHERE {
-                    GRAPH ?g { 
-                        ?class rdfs:subClassOf* ?mid .
-                        ?mid rdfs:subClassOf* ?root .
-                        FILTER NOT EXISTS { ?root rdfs:subClassOf ?superRoot }
-                    }
-                }
-                GROUP BY ?class
-            }
-        }
-    """,
-    "property_hierarchy_depth": """
-        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-        PREFIX qb: <http://purl.org/linked-data/cube#>
-        SELECT (MAX(?depth) AS ?maxPropertyDepth) WHERE {
-            {
-                SELECT ?property (COUNT(?mid)-1 AS ?depth) WHERE {
-                    GRAPH ?g { 
-                        ?property rdfs:subPropertyOf* ?mid .
-                        ?mid rdfs:subPropertyOf* ?root .
-                        FILTER NOT EXISTS { ?root rdfs:subPropertyOf ?superRoot }
-                    }
-                }
-                GROUP BY ?property
-            }
-        }
-    """,
+    
      "triples_per_graph": """
         SELECT ?g (COUNT(*) AS ?count) 
         WHERE { GRAPH ?g { ?s ?p ?o } }
@@ -246,18 +283,127 @@ def calculate_centralities(graph: nx.Graph, top_n: int = 10) -> Dict[str, Any]:
         print(f"Error calculating centralities: {str(e)}")
         return {}
 
+RDF_TYPE = "http://www.w3.org/1999/02/22-rdf-syntax-ns#type"
+RDFS_SUBCLASSOF = "http://www.w3.org/2000/01/rdf-schema#subClassOf"
+RDFS_SUBPROPERTYOF = "http://www.w3.org/2000/01/rdf-schema#subPropertyOf"
+SKOS_BROADER = "http://www.w3.org/2004/02/skos/core#broader"
+SKOS_NARROWER = "http://www.w3.org/2004/02/skos/core#narrower"
+
+
+def extract_namespace(uri: str) -> str:
+    """Vocabulary namespace of a class/property IRI, e.g.
+    http://xmlns.com/foaf/0.1/Person -> http://xmlns.com/foaf/0.1/
+    http://www.w3.org/2004/02/skos/core#Concept -> http://www.w3.org/2004/02/skos/core#
+    (The old code cut everything after the host, so rdf, rdfs, owl, skos, xsd ... all
+    became the single 'vocabulary' http://www.w3.org/.)"""
+    if not uri or not isinstance(uri, str):
+        return "invalid"
+    uri = uri.strip()
+    if "#" in uri:
+        return uri.split("#", 1)[0] + "#"
+    head, sep, _ = uri.rpartition("/")
+    if sep and not head.endswith(":/") and not head.endswith(":"):
+        return head + "/"
+    if sep:  # bare host such as http://example.org
+        return uri + "/"
+    head, sep, _ = uri.rpartition(":")  # e.g. urn:x:y
+    return head + ":" if sep else uri
+
+
+def extract_domain(uri: str) -> str:
+    """scheme://host/ of an IRI, used to decide internal vs. external links."""
+    if not uri or not isinstance(uri, str):
+        return "invalid"
+    parts = urlsplit(uri.strip())
+    if not parts.scheme or not parts.netloc:
+        return "invalid"
+    return f"{parts.scheme}://{parts.netloc.lower()}/"
+
+
+def compute_hierarchy_depth(predicate_iri: str, inverse_predicate_iri: Optional[str] = None) -> Optional[int]:
+    """Length (in edges) of the longest rdfs:subClassOf / rdfs:subPropertyOf chain.
+    A -> B -> C gives depth 2; no hierarchy triples gives depth 0.
+    Cycles (e.g. equivalent classes declared as mutual subclasses) are collapsed.
+    inverse_predicate_iri (e.g. skos:narrower) is read in the opposite direction."""
+    inverse = ""
+    if inverse_predicate_iri:
+        inverse = f"UNION {{ GRAPH ?g {{ ?sup <{inverse_predicate_iri}> ?sub }} }}"
+    query = f"""
+        SELECT DISTINCT ?sub ?sup WHERE {{
+            {{ GRAPH ?g {{ ?sub <{predicate_iri}> ?sup }} }} {inverse}
+            FILTER(isIRI(?sub) && isIRI(?sup) && ?sub != ?sup)
+        }}
+    """
+    data = query_fuseki(query)
+    if not data or "results" not in data:
+        return None
+    hierarchy = nx.DiGraph()
+    for row in data["results"]["bindings"]:
+        hierarchy.add_edge(row["sub"]["value"], row["sup"]["value"])
+    if hierarchy.number_of_edges() == 0:
+        return 0
+    return nx.dag_longest_path_length(nx.condensation(hierarchy))
+
+
+_GRAPH_BLOCK = re.compile(r"GRAPH \?g \{[^{}]*\}")
+
+
+def exclude_output_graphs(sparql_query: str) -> str:
+    
+    if SELECTED_GRAPHS:
+        graph_list = ", ".join(f"<{g}>" for g in SELECTED_GRAPHS)
+        graph_filter = f" FILTER(?g IN ({graph_list}))"
+    else:
+        graph_filter = (f' FILTER(!STRSTARTS(STR(?g), "{METADATA_BASE}") && '
+                        f'!STRSTARTS(STR(?g), "{DATA_CUBE_BASE}"))')
+    return _GRAPH_BLOCK.sub(lambda m: m.group(0) + graph_filter, sparql_query)
+
+
+_AGGREGATE_ALIAS = re.compile(r"\(.*?\bAS\s+\?(\w+)\s*\)", re.IGNORECASE | re.DOTALL)
+
+
+def _projected_vars(sparql_query: str) -> set:
+    """Variables a SELECT query returns, e.g. 'SELECT ?g (COUNT(?s) AS ?count)' -> {g, count}."""
+    match = re.search(r"\bSELECT\b(.*?)\bWHERE\b", sparql_query, re.IGNORECASE | re.DOTALL)
+    if not match:
+        return set()
+    clause = _AGGREGATE_ALIAS.sub(lambda m: f"?{m.group(1)}", match.group(1))
+    return set(re.findall(r"\?(\w+)", clause))
+
+
+def _check_answer(response, sparql_query: str) -> Optional[Dict]:
+   
+    if response.status_code != 200:
+        reason = {206: "partial result (server time limit)"}.get(response.status_code, "")
+        if 300 <= response.status_code < 400:
+            reason = f"endpoint redirected the query to {response.headers.get('Location', '?')[:120]}"
+        print(f"Query failed: HTTP {response.status_code} {reason} - {response.text[:300]}")
+        return None
+    try:
+        data = response.json()
+    except ValueError:
+        print("Query failed: endpoint did not return SPARQL JSON results")
+        return None
+    expected = _projected_vars(sparql_query)
+    returned = set(data.get("head", {}).get("vars", []))
+    if expected and not expected <= returned:
+        print(f"Query failed: endpoint answered a different query (expected variables "
+              f"{sorted(expected)}, got {sorted(returned)})")
+        return None
+    return data
+
+
 def query_fuseki(sparql_query: str) -> Optional[Dict]:
+    sparql_query = exclude_output_graphs(sparql_query)
     try:
         response = requests.post(
             FUSEKI_QUERY_URL,
             data={"query": sparql_query},
-            headers={"Accept": "application/sparql-results+json"},
-            timeout=600
+            headers=HTTP_HEADERS,
+            timeout=3600,
+            allow_redirects=False
         )
-        if response.status_code == 200:
-            return response.json()
-        print(f"Query failed: {response.status_code} - {response.text}")
-        return None
+        return _check_answer(response, sparql_query)
     except Exception as e:
         print(f"Query error: {str(e)}")
         return None
@@ -267,19 +413,21 @@ def batch_query_fuseki(query_template: str, processor, initial_batch_size: int =
     batch_size = initial_batch_size
     
     while True:
-        query = f"{query_template} LIMIT {batch_size} OFFSET {offset}"
+        
+        query = exclude_output_graphs(f"{query_template} LIMIT {batch_size} OFFSET {offset}")
         response = requests.post(
             FUSEKI_QUERY_URL,
             data={"query": query},
-            headers={"Accept": "application/sparql-results+json"},
-            timeout=600
+            headers=HTTP_HEADERS,
+            timeout=3600,
+            allow_redirects=False
         )
-        
-        if not response.ok:
-            print(f"Batch query failed at OFFSET {offset}: {response.text}")
-            break
 
-        data = response.json()
+        data = _check_answer(response, query)
+        if data is None:
+           
+            raise RuntimeError(f"Batch query failed at OFFSET {offset} (HTTP {response.status_code})")
+
         bindings = data.get("results", {}).get("bindings", [])
         if not bindings:
             break
@@ -296,10 +444,27 @@ def batch_query_fuseki(query_template: str, processor, initial_batch_size: int =
         actual_processed = processor.process_batch(batch)
         offset += actual_processed  
         batch_size = processor.current_batch_size
-        print(f"Processed batch up to OFFSET {offset} (Batch size: {len(batch)}, Processed: {actual_processed})")  
+        print(f"Processed batch up to OFFSET {offset} (Batch size: {len(batch)}, Processed: {actual_processed})")
+
+        last = processor.batch_reporter.reports[-1] if processor.batch_reporter.reports else {}
+        emit_progress({
+            "type": "batch",
+            "batch": processor.batch_count,
+            "processed_total": offset,
+            "batch_triples": actual_processed,
+            "next_batch_size": batch_size,
+            "memory_mb": round(last.get("memory_usage_gb", 0) * 1024, 1),
+            "memory_limit_mb": processor.max_memory_mb,
+            "pressure": last.get("memory_pressure"),
+            "emergency": last.get("emergency_mode", False),
+            "spilled": last.get("spilled_to_disk", False),
+            "seconds": last.get("processing_time"),
+        })
+
+    return offset
 
 class TripleProcessor:
-  def __init__(self, max_memory_mb: int = 800, db_path=":memory:", 
+  def __init__(self, max_memory_mb: int = MAX_MEMORY_MB, db_path=":memory:", 
              initial_batch_size: int = 100000, min_batch_size: int = 10000, 
              max_batch_size: int = 125000):
     
@@ -369,65 +534,7 @@ class TripleProcessor:
         emergency_triggered = False
         
         for i, row in enumerate(batch_results):
-            
-            s = row.get('s', {}).get('value') if isinstance(row.get('s'), dict) else row.get('s')
-            p = row.get('p', {}).get('value') if isinstance(row.get('p'), dict) else row.get('p')
-            o = row.get('o', {}).get('value') if isinstance(row.get('o'), dict) else row.get('o')
-
-          
-           # self.storage.update_metric('triples', int_value=1)
-            if s: self.storage.update_metric('subjects', set_item=s)
-            if p: self.storage.update_metric('predicates', set_item=p)
-            if o: self.storage.update_metric('objects', set_item=o)
-            
-            #if isinstance(row.get('s'), dict) and row['s'].get('type') == 'bnode':
-             #   self.storage.update_metric('blank_nodes', set_item=row['s']['value'])
-            #if isinstance(row.get('o'), dict) and row['o'].get('type') == 'bnode':
-             #   self.storage.update_metric('blank_nodes', set_item=row['o']['value'])
-
-            #if isinstance(o, str) and ('"' in o or "'" in o):
-             #   self.storage.update_metric('literals', int_value=1)
-            
-            if isinstance(s, str) and s.startswith(('http://', 'https://')):
-                #self.storage.update_metric('entities', set_item=s)
-                self.storage.update_metric('total_out_degree', int_value=1)
-               # self.storage.add_entity_degree(s, 1)
-                
-            if isinstance(o, str) and o.startswith(('http://', 'https://')):
-                #self.storage.update_metric('entities', set_item=o)
-                self.storage.update_metric('total_in_degree', int_value=1)
-               # self.storage.add_entity_degree(o, 1)
-
-            if (isinstance(s, str) and isinstance(o, str) and 
-                s.startswith(('http://', 'https://')) and 
-                o.startswith(('http://', 'https://'))):
-                s_vocab = self._extract_vocabulary(s)
-                o_vocab = self._extract_vocabulary(o)
-
-                if s_vocab != "invalid" and o_vocab != "invalid":
-            
-                   if s_vocab != o_vocab:
-                      self.storage.add_vocabulary_relation(s_vocab, o_vocab)
-                      self.storage.update_metric('external_links', int_value=1)
-                   else:
-                      self.storage.update_metric('internal_links', int_value=1)
-
-            if p == 'http://www.w3.org/1999/02/22-rdf-syntax-ns#type':
-                vocab = self._extract_vocabulary(o)
-                self.storage.add_class_count(vocab, o)
-                self.storage.update_metric('classes', set_item=o)
-            
-            if p:
-                vocab = self._extract_vocabulary(p)
-                self.storage.add_property_count(vocab, p)
-            
-            if p and o:
-                source_vocab = self._extract_vocabulary(p)
-                if isinstance(o, str) and o.startswith(('http://', 'https://')):
-                    target_vocab = self._extract_vocabulary(o)
-                    if source_vocab != target_vocab and source_vocab != "invalid" and target_vocab != "invalid":
-                        self.storage.add_vocabulary_relation(source_vocab, target_vocab)
-            
+            self._process_row(row)
             processed_count += 1
             
             
@@ -443,6 +550,7 @@ class TripleProcessor:
                     break
 
        
+        self.storage.commit()
         processing_time = time.time() - start_time
         current_mem_after = self.memory_monitor.get_client_memory()
         memory_used = current_mem_after - (self.memory_monitor.last_memory or 0)
@@ -478,7 +586,7 @@ class TripleProcessor:
             f"Memory: {current_mem_after:.2f}GB ({final_pressure:.0%}) | "
             f"Overhead: {memory_used*1024:.1f}MB | "
             f"Time: {processing_time:.2f}s | "
-            f"Rate: {processed_count/processing_time/1000:.1f}k tps | "
+            f"Rate: {(processed_count/processing_time/1000) if processing_time > 0 else 0:.1f}k tps | "
             f"Next batch: {self.current_batch_size:,}"
             f"{' (DISK)' if self.storage.db_path != ':memory:' else ''}"
             f"{' (EMERGENCY MODE)' if emergency_triggered else ''}"
@@ -519,95 +627,64 @@ class TripleProcessor:
     return total_processed
   
   def _process_emergency_chunk(self, chunk):
-    
+    # FIX: emergency mode now uses exactly the same per-triple logic as the normal path
+    # (before, it counted "literals" by looking for quote characters and skipped the
+    # property->object vocabulary relations, so results depended on memory pressure).
     for row in chunk:
-        
-        s = row.get('s', {}).get('value') if isinstance(row.get('s'), dict) else row.get('s')
-        p = row.get('p', {}).get('value') if isinstance(row.get('p'), dict) else row.get('p')
-        o = row.get('o', {}).get('value') if isinstance(row.get('o'), dict) else row.get('o')
-
-        
-       # self.storage.update_metric('triples', int_value=1)
-        if s: self.storage.update_metric('subjects', set_item=s)
-        if p: self.storage.update_metric('predicates', set_item=p)
-        if o: self.storage.update_metric('objects', set_item=o)
-        
-        
-        #if isinstance(row.get('s'), dict) and row['s'].get('type') == 'bnode':
-         #   self.storage.update_metric('blank_nodes', set_item=row['s']['value'])
-        #if isinstance(row.get('o'), dict) and row['o'].get('type') == 'bnode':
-           # self.storage.update_metric('blank_nodes', set_item=row['o']['value'])
-
-        
-        if isinstance(o, str) and ('"' in o or "'" in o):
-            self.storage.update_metric('literals', int_value=1)
-        
-        
-        if isinstance(s, str) and s.startswith(('http://', 'https://')):
-           # self.storage.update_metric('entities', set_item=s)
-            self.storage.update_metric('total_out_degree', int_value=1)
-            #self.storage.add_entity_degree(s, 1)
-            
-        if isinstance(o, str) and o.startswith(('http://', 'https://')):
-            #self.storage.update_metric('entities', set_item=o)
-            self.storage.update_metric('total_in_degree', int_value=1)
-            #self.storage.add_entity_degree(o, 1)
-
-       
-        if (isinstance(s, str) and isinstance(o, str) and 
-            s.startswith(('http://', 'https://')) and 
-            o.startswith(('http://', 'https://'))):
-            s_vocab = self._extract_vocabulary(s)
-            o_vocab = self._extract_vocabulary(o)
-
-            if s_vocab != "invalid" and o_vocab != "invalid":
-            
-              if s_vocab != o_vocab:
-                 self.storage.add_vocabulary_relation(s_vocab, o_vocab)
-                 self.storage.update_metric('external_links', int_value=1)
-              else:
-                 self.storage.update_metric('internal_links', int_value=1)
-      
-        if p == 'http://www.w3.org/1999/02/22-rdf-syntax-ns#type':
-            vocab = self._extract_vocabulary(o)
-            self.storage.add_class_count(vocab, o)
-            self.storage.update_metric('classes', set_item=o)
-        
-        
-        if p:
-            vocab = self._extract_vocabulary(p)
-            self.storage.add_property_count(vocab, p)
-        
-        
-       # if p and o:
-         #   source_vocab = self._extract_vocabulary(p)
-        #    if isinstance(o, str) and o.startswith(('http://', 'https://')):
-         #       target_vocab = self._extract_vocabulary(o)
-          #      if source_vocab != target_vocab and source_vocab != "invalid" and target_vocab != "invalid":
-          #          self.storage.add_vocabulary_relation(source_vocab, target_vocab)
-    
-    
-    
+        self._process_row(row)
+    self.storage.commit()
     gc.collect()
     if hasattr(self.storage, 'conn'):
         self.storage.conn.execute("PRAGMA shrink_memory")
 
-  def _extract_vocabulary(self, uri: str) -> str:
-    if not uri or not isinstance(uri, str):
-        return "invalid"
-    try:
-       
-        import re
-        cleaned_uri = re.sub(r'[\s\[\]]', '', uri)
-        
-        if "#" in cleaned_uri:
-            return cleaned_uri.split("#")[0] + "#"
-        if "/" in cleaned_uri:
-            parts = cleaned_uri.split("/")
-            return "/".join(parts[:3]) + "/" if len(parts) > 3 else cleaned_uri
-        return cleaned_uri
-    except:
-        return "invalid"
+  @staticmethod
+  def _term(row: Dict, var: str):
+    """Return (value, type) of a SPARQL JSON binding. type is 'uri', 'literal',
+    'typed-literal' or 'bnode'. Using the real term type instead of
+    value.startswith('http') stops literals such as "http://..." being treated as IRIs."""
+    term = row.get(var)
+    if isinstance(term, dict):
+        return term.get('value'), term.get('type')
+    if isinstance(term, str):
+        return term, ('uri' if term.startswith(('http://', 'https://')) else 'literal')
+    return None, None
+
+  def _process_row(self, row: Dict):
+    s, s_type = self._term(row, 's')
+    p, _ = self._term(row, 'p')
+    o, o_type = self._term(row, 'o')
+
+    s_is_iri = s_type == 'uri'
+    o_is_iri = o_type == 'uri'
+
+    # Degree counts: triples whose subject / object is an IRI.
+    if s_is_iri:
+        self.storage.update_metric('total_out_degree', int_value=1)
+    if o_is_iri:
+        self.storage.update_metric('total_in_degree', int_value=1)
+
+   
+    if s_is_iri and o_is_iri and p != RDF_TYPE:
+        s_domain = extract_domain(s)
+        o_domain = extract_domain(o)
+        if s_domain != "invalid" and o_domain != "invalid":
+            if s_domain != o_domain:
+                self.storage.update_metric('external_links', int_value=1)
+            else:
+                self.storage.update_metric('internal_links', int_value=1)
+
+    # Class usage (only IRI classes).
+    if p == RDF_TYPE and o_is_iri:
+        self.storage.add_class_count(extract_namespace(o), o)
+
+    # Property usage + vocabulary network (namespace of property -> namespace of IRI object).
+    if p:
+        p_vocab = extract_namespace(p)
+        self.storage.add_property_count(p_vocab, p)
+        if o_is_iri:
+            o_vocab = extract_namespace(o)
+            if p_vocab != "invalid" and o_vocab != "invalid" and p_vocab != o_vocab:
+                self.storage.add_vocabulary_relation(p_vocab, o_vocab)
 
   def get_final_counts(self) -> Dict:
         return self.storage.get_final_counts()
@@ -619,9 +696,10 @@ class TripleProcessor:
 
 def analyze_vocabulary_network(vocabulary_relations: Dict[str, set[str]]) -> Dict[str, Any]:
     G = nx.DiGraph()
-    
-    for source, targets in vocabulary_relations.items():
-        for target in targets:
+
+  
+    for source in sorted(vocabulary_relations):
+        for target in sorted(vocabulary_relations[source]):
             G.add_edge(source, target)
     
     if G.number_of_nodes() == 0:
@@ -650,7 +728,8 @@ def analyze_vocabulary_network(vocabulary_relations: Dict[str, set[str]]) -> Dic
         for centrality_type in ["closeness", "betweenness"]:
             if centrality_type + "_centrality" in centralities:
                 centrality_data = centralities[centrality_type + "_centrality"]
-                sorted_items = sorted(centrality_data.items(), key=lambda x: x[1], reverse=True)[:20]
+                
+                sorted_items = sorted(centrality_data.items(), key=lambda x: (-x[1], x[0]))[:20]
                 results["centralities"][centrality_type] = dict(sorted_items)
     
     return results
@@ -686,10 +765,11 @@ def process_metrics(visualizer=None) -> Dict[str, Any]:
            
         }
     }
-    
 
-    
-    for metric in ["triples_per_graph", "subjects_per_graph", "predicates_per_graph", 
+    emit_progress({"type": "stage", "stage": "counts",
+                   "message": "Server-side counts (direct SPARQL queries)"})
+
+    for metric in ["triples_per_graph", "subjects_per_graph", "predicates_per_graph",
                   "objects_per_graph", "literals_per_graph"]:
         try:
             data = query_fuseki(QUERIES[metric])
@@ -714,13 +794,17 @@ def process_metrics(visualizer=None) -> Dict[str, Any]:
             print(f"Error processing {metric}: {str(e)}")
 
    
-    for metric in ["total_triples", "unique_subjects", "unique_predicates", 
-                  "unique_objects", "total_literals", "blank_nodes", 
-                  
-                  "class_hierarchy_depth", "property_hierarchy_depth"]:
+    for metric in ["total_triples", "unique_subjects", "unique_predicates",
+                  "unique_objects", "total_literals", "blank_nodes"]:
         try:
             data = query_fuseki(QUERIES[metric])
             if not data or "results" not in data:
+                # Leave the metric out instead of silently reporting 0.
+                print(f"Could not compute {metric}; it will be left out of the output")
+                if metric == "blank_nodes":
+                    metrics[metric]["blankNodeCount"] = None
+                else:
+                    metrics[metric] = None
                 continue
 
             bindings = data["results"]["bindings"]
@@ -736,27 +820,46 @@ def process_metrics(visualizer=None) -> Dict[str, Any]:
                 result = bindings[0]
                 value = result.get("count", result.get("totalLiterals", {})).get("value", 0)
                 metrics[metric] = int(value) if value else 0
-            elif metric in ["class_hierarchy_depth", "property_hierarchy_depth"]:
-                result = bindings[0]
-                depth = result.get("maxClassDepth" if metric == "class_hierarchy_depth" else "maxPropertyDepth", {})
-                metrics[metric] = int(depth.get("value", 0))
 
         except Exception as e:
             print(f"Error processing {metric}: {str(e)}")
 
+    emit_progress({"type": "stage", "stage": "hierarchy",
+                   "message": "Hierarchy depths (class, property, SKOS concept)"})
+    for metric, predicate, inverse in [("class_hierarchy_depth", RDFS_SUBCLASSOF, None),
+                                       ("property_hierarchy_depth", RDFS_SUBPROPERTYOF, None),
+                                       ("concept_hierarchy_depth", SKOS_BROADER, SKOS_NARROWER)]:
+        try:
+            depth = compute_hierarchy_depth(predicate, inverse)
+            if depth is None:
+                print(f"Could not compute {metric}; it will be left out of the output")
+            metrics[metric] = depth
+        except Exception as e:
+            print(f"Error processing {metric}: {str(e)}")
+            metrics[metric] = None
+
     
     print("\nbatch processing")
+    emit_progress({"type": "stage", "stage": "batches",
+                   "message": "Client-side analysis in memory-adaptive batches",
+                   "total_triples": metrics["total_triples"]})
     processor = None
 
     try:
-        processor = TripleProcessor(max_memory_mb=800)
+        processor = TripleProcessor(max_memory_mb=MAX_MEMORY_MB)
         
-        batch_query_fuseki(
+        processed_total = batch_query_fuseki(
             query_template="SELECT ?g ?s ?p ?o WHERE { GRAPH ?g { ?s ?p ?o } }",
             processor=processor,
-            initial_batch_size=100000 
+            initial_batch_size=100000
         )
         
+        if metrics["total_triples"] and processed_total != metrics["total_triples"]:
+            print(f"WARNING: batch processing saw {processed_total:,} triples but the dataset has "
+                  f"{metrics['total_triples']:,}; batch-based metrics may be incomplete")
+        else:
+            print(f"Completeness check passed: {processed_total:,} triples processed")
+
         batch_results = processor.get_final_counts()
     
         metrics["vcs"] = batch_results["vcs"]
@@ -767,24 +870,13 @@ def process_metrics(visualizer=None) -> Dict[str, Any]:
         metrics["external_links"] = batch_results["metrics"]["external_links"]
         metrics["total_out_degree"] = batch_results["metrics"]["total_out_degree"]
         metrics["total_in_degree"] = batch_results["metrics"]["total_in_degree"]
-
-
-        all_vocabularies = set()
         
-       
-        for entry in batch_results["vcs"]:
-            all_vocabularies.add(entry["vocabulary"])
-            
-       
-        for entry in batch_results["vps"]:
-            all_vocabularies.add(entry["vocabulary"])
-            
-       
-        for source, targets in batch_results["vocabulary_relations"].items():
-            all_vocabularies.add(source)
-            all_vocabularies.update(targets)
+        all_vocabularies = set()
+        for entry in batch_results["vcs"] + batch_results["vps"]:
+            if entry["vocabulary"] != "invalid":
+                all_vocabularies.add(entry["vocabulary"])
 
-       
+        metrics["vocabularies"] = sorted(all_vocabularies)
         metrics["distinct_vocabularies"] = len(all_vocabularies)
         
         if batch_results["vocabulary_relations"]:
@@ -795,454 +887,326 @@ def process_metrics(visualizer=None) -> Dict[str, Any]:
             print("No vocabulary relations found for network analysis")
    
     finally:
-        processor.close()  
+        if processor is not None:
+            processor.close()
        
 
     return metrics
 
-def create_void_metadata(dataset_uri, metrics):
+def _int_literal(value):
+    return Literal(int(value), datatype=XSD.integer)
+
+
+def _decimal_literal(value):
     
+    return Literal(f"{float(value):.6f}", datatype=XSD.decimal)
+
+
+def _top_centrality_vocabs(network, top_n=5):
+    centralities = network.get("centralities", {})
+    closeness = centralities.get("closeness", {})
+    betweenness = centralities.get("betweenness", {})
+    top = set()
+    for scores in (closeness, betweenness):
+        for vocab, _ in sorted(scores.items(), key=lambda x: (-x[1], x[0]))[:top_n]:
+            top.add(vocab)
+    return sorted(top), closeness, betweenness
+
+
+def create_void_metadata(dataset_uri, metrics):
+
     g = Graph()
     g.bind("void", VOID)
     g.bind("myvoid", MYVOID)
-    g.bind("qb", QB)
     g.bind("xsd", XSD)
-    
+
     ds = dataset_uri
     g.add((ds, RDF.type, VOID.Dataset))
-    
-    # Basic metrics
-    for prop, value in [
-        (VOID.triples, "total_triples"),
-        (VOID.distinctSubjects, "unique_subjects"),
-        (VOID.distinctPredicates, "unique_predicates"),
-        (VOID.distinctObjects, "unique_objects"),
-        (VOID.literals, "total_literals")
-    ]:
-        if value in metrics:
-            g.add((ds, prop, Literal(metrics[value], datatype=XSD.integer)))
-    
-  
-    if "blank_nodes" in metrics and "blankNodeCount" in metrics["blank_nodes"]:
-        g.add((ds, MYVOID.blankNodeCount, Literal(metrics["blank_nodes"]["blankNodeCount"], datatype=XSD.integer)))
-    
-  
-    if "distinct_vocabularies" in metrics:
-        g.add((ds, MYVOID.distinctVocabularies, Literal(metrics["distinct_vocabularies"], datatype=XSD.integer)))
-    
-   
-    if "class_hierarchy_depth" in metrics:
-        g.add((ds, MYVOID.classHierarchyDepth, Literal(metrics["class_hierarchy_depth"], datatype=XSD.integer)))
-    if "property_hierarchy_depth" in metrics:
-        g.add((ds, MYVOID.propertyHierarchyDepth, Literal(metrics["property_hierarchy_depth"], datatype=XSD.integer)))
-    
- 
-    if "internal_links" in metrics:
-        g.add((ds, MYVOID.internalLinks, Literal(metrics["internal_links"], datatype=XSD.integer)))
-    if "external_links" in metrics:
-        g.add((ds, MYVOID.externalLinks, Literal(metrics["external_links"], datatype=XSD.integer)))
-    
-   
-    if "total_out_degree" in metrics:
-        g.add((ds, MYVOID.totalOutDegree, Literal(metrics["total_out_degree"], datatype=XSD.integer)))
-    if "total_in_degree" in metrics:
-        g.add((ds, MYVOID.totalInDegree, Literal(metrics["total_in_degree"], datatype=XSD.integer)))
-   
-    
-    if "vcs" in metrics:
-        class_partition = BNode()
-        g.add((ds, VOID.classPartition, class_partition))
-        g.add((class_partition, RDF.type, VOID.Dataset))
-        
-        for entry in metrics["vcs"]:
-            part = BNode()
-            g.add((class_partition, VOID['partition'], part))
-            g.add((part, RDF.type, VOID.Dataset))
-            g.add((part, VOID['class'], URIRef(entry["class"]))) 
-            #g.add((part, VOID.entities, Literal(entry["usageCount"], datatype=XSD.integer)))
-            g.add((part, MYVOID.classUsageCount, Literal(entry["usageCount"], datatype=XSD.integer)))
-    
-  
-    if "vps" in metrics:
-        property_partition = BNode()
-        g.add((ds, VOID.propertyPartition, property_partition))
-        g.add((property_partition, RDF.type, VOID.Dataset))
-        
-        for entry in metrics["vps"]:
-            part = BNode()
-            g.add((property_partition, VOID['partition'], part))
-            g.add((part, RDF.type, VOID.Dataset))
-            g.add((part, VOID.property, URIRef(entry["property"])))
-            g.add((part, VOID.entities, Literal(entry["usageCount"], datatype=XSD.integer)))
 
-    if "distinct_classes" in metrics:
-        g.add((ds, MYVOID.distinctClasses, Literal(metrics["distinct_classes"], datatype=XSD.integer)))
-    
-  
-    
-    if "vocabulary_network" in metrics and "graph_metrics" in metrics["vocabulary_network"]:
-        network = metrics["vocabulary_network"]
-        graph_metrics = network["graph_metrics"]
-        
-       
-        #for prop, value in [
-            #(MYVOID.numberOfVocabularyNodes, "number_of_nodes"),
-           # (MYVOID.numberOfVocabularyEdges, "number_of_edges")
-       # ]:
-          #  if value in graph_metrics:
-              #  g.add((ds, prop, Literal(graph_metrics[value], datatype=XSD.integer)))
-        
-       
-        if "centralities" in network:
-            closeness = network["centralities"].get("closeness", {})
-            betweenness = network["centralities"].get("betweenness", {})
+    def add_int(subject, prop, key):
+        value = metrics.get(key)
+        if value is not None:
+            g.add((subject, prop, _int_literal(value)))
 
-           
-            top_n = 5 
-            
-          
-            top_closeness = sorted(closeness.items(), key=lambda x: x[1], reverse=True)[:top_n]
-            
-            
-            top_betweenness = sorted(betweenness.items(), key=lambda x: x[1], reverse=True)[:top_n]
-            
-           
-            all_top_vocabs = set()
-            
-           
-            for vocab, _ in top_closeness:
-                all_top_vocabs.add(vocab)
-            
-           
-            for vocab, _ in top_betweenness:
-                all_top_vocabs.add(vocab)
-            
-           
-            for vocab in all_top_vocabs:
-                closeness_value = closeness.get(vocab, 0.0)
-                betweenness_value = betweenness.get(vocab, 0.0)
-                
-                obs = BNode()
-                g.add((ds, MYVOID.vocabularyCentralityObservation, obs))
-                g.add((obs, RDF.type, MYVOID.VocabularyCentrality))
-                g.add((obs, MYVOID.vocabulary, Literal(vocab)))
-                
-                g.add((obs, MYVOID.closenessCentrality, 
-                       Literal(closeness_value, datatype=XSD.decimal)))
-                g.add((obs, MYVOID.betweennessCentrality,
-                       Literal(betweenness_value, datatype=XSD.decimal)))
+   
+    add_int(ds, VOID.triples, "total_triples")
+    add_int(ds, VOID.distinctSubjects, "unique_subjects")
+    add_int(ds, VOID.properties, "unique_predicates")
+    add_int(ds, VOID.distinctObjects, "unique_objects")
+    add_int(ds, VOID.classes, "distinct_classes")
+
+   
+    add_int(ds, MYVOID.literals, "total_literals")
+    blank_nodes = metrics.get("blank_nodes", {}).get("blankNodeCount")
+    if blank_nodes is not None:
+        g.add((ds, MYVOID.blankNodeCount, _int_literal(blank_nodes)))
+    add_int(ds, MYVOID.distinctVocabularies, "distinct_vocabularies")
+    add_int(ds, MYVOID.classHierarchyDepth, "class_hierarchy_depth")
+    add_int(ds, MYVOID.propertyHierarchyDepth, "property_hierarchy_depth")
+    add_int(ds, MYVOID.conceptHierarchyDepth, "concept_hierarchy_depth")
+    add_int(ds, MYVOID.internalLinks, "internal_links")
+    add_int(ds, MYVOID.externalLinks, "external_links")
+    add_int(ds, MYVOID.totalOutDegree, "total_out_degree")
+    add_int(ds, MYVOID.totalInDegree, "total_in_degree")
+
     
-    if "per_graph_metrics" in metrics:
-        for graph_uri, count in metrics["per_graph_metrics"]["triples"].items():
-            graph_node = URIRef(graph_uri)
-            g.add((graph_node, RDF.type, VOID.Dataset))
-            g.add((graph_node, VOID.triples, Literal(count, datatype=XSD.integer)))
-            
-            
-            for metric_type in ["subjects", "predicates", "objects", "literals", "blank_nodes"]:
-                if metric_type in metrics["per_graph_metrics"] and graph_uri in metrics["per_graph_metrics"][metric_type]:
-                    prop = {
-                        "subjects": VOID.distinctSubjects,
-                        "predicates": VOID.distinctPredicates,
-                        "objects": VOID.distinctObjects,
-                        "literals": VOID.literals
-                        
-                    }[metric_type]
-                    g.add((graph_node, prop, Literal(
-                        metrics["per_graph_metrics"][metric_type][graph_uri], 
-                        datatype=XSD.integer
-                    )))
-            
-            
-            g.add((ds, VOID.subset, graph_node))
+    for vocab in metrics.get("vocabularies", []):
+        g.add((ds, VOID.vocabulary, URIRef(vocab)))
+
     
+    for entry in metrics.get("vcs", []):
+        part = BNode()
+        g.add((ds, VOID.classPartition, part))
+        g.add((part, RDF.type, VOID.Dataset))
+        g.add((part, VOID["class"], URIRef(entry["class"])))
+        g.add((part, MYVOID.classUsageCount, _int_literal(entry["usageCount"])))
+
+    # FIX: a property's usage count is a number of TRIPLES, so the VoID term is
+    # void:triples (void:entities means number of distinct entities).
+    for entry in metrics.get("vps", []):
+        part = BNode()
+        g.add((ds, VOID.propertyPartition, part))
+        g.add((part, RDF.type, VOID.Dataset))
+        g.add((part, VOID.property, URIRef(entry["property"])))
+        g.add((part, VOID.triples, _int_literal(entry["usageCount"])))
+
+    network = metrics.get("vocabulary_network") or {}
+    if "centralities" in network:
+        top_vocabs, closeness, betweenness = _top_centrality_vocabs(network)
+        for vocab in top_vocabs:
+            obs = BNode()
+            g.add((ds, MYVOID.vocabularyCentralityObservation, obs))
+            g.add((obs, RDF.type, MYVOID.VocabularyCentrality))
+            g.add((obs, MYVOID.vocabulary, URIRef(vocab)))  # FIX: IRI, not a plain string
+            g.add((obs, MYVOID.closenessCentrality, _decimal_literal(closeness.get(vocab, 0.0))))
+            g.add((obs, MYVOID.betweennessCentrality, _decimal_literal(betweenness.get(vocab, 0.0))))
+
+    per_graph = metrics.get("per_graph_metrics", {})
+    per_graph_props = {
+        "subjects": VOID.distinctSubjects,
+        "predicates": VOID.properties,
+        "objects": VOID.distinctObjects,
+        "literals": MYVOID.literals,
+    }
+    for graph_uri, count in per_graph.get("triples", {}).items():
+        graph_node = URIRef(graph_uri)
+        g.add((ds, VOID.subset, graph_node))
+        g.add((graph_node, RDF.type, VOID.Dataset))
+        g.add((graph_node, VOID.triples, _int_literal(count)))
+        for metric_type, prop in per_graph_props.items():
+            counts = per_graph.get(metric_type, {})
+            if counts:  # query succeeded; a graph missing from the GROUP BY result has 0
+                g.add((graph_node, prop, _int_literal(counts.get(graph_uri, 0))))
+
     return g
 
+
 def create_data_cube(dataset_uri, metrics):
-    
-    g = Graph()
-    
    
+    g = Graph()
     g.bind("qb", QB)
     g.bind("metric", METRIC)
     g.bind("xsd", XSD)
     g.bind("dcterms", DCTERMS)
     g.bind("rdfs", RDFS)
-    
-    
-    dsd_uri = URIRef(f"{DATA_CUBE_BASE}dsd")
-    g.add((dsd_uri, RDF.type, QB.DataStructureDefinition))
-    
-   
+
     dimensions = {
         "graph": URIRef(f"{DATA_CUBE_BASE}dimension/graph"),
         "metric_type": URIRef(f"{DATA_CUBE_BASE}dimension/metricType"),
         "vocabulary": URIRef(f"{DATA_CUBE_BASE}dimension/vocabulary"),
         "class": URIRef(f"{DATA_CUBE_BASE}dimension/class"),
-        "property": URIRef(f"{DATA_CUBE_BASE}dimension/property")
+        "property": URIRef(f"{DATA_CUBE_BASE}dimension/property"),
     }
-    
-   
+    for key, label in [("graph", "Graph"), ("metric_type", "Metric Type"),
+                       ("vocabulary", "Vocabulary"), ("class", "Class"),
+                       ("property", "Property")]:
+        g.add((dimensions[key], RDF.type, RDF.Property))
+        g.add((dimensions[key], RDF.type, QB.DimensionProperty))
+        g.add((dimensions[key], RDFS.label, Literal(label)))
+        g.add((dimensions[key], RDFS.range, RDFS.Resource))
+
     count_measure = URIRef(f"{DATA_CUBE_BASE}measure/count")
     value_measure = URIRef(f"{DATA_CUBE_BASE}measure/value")
-    
-   
-    for dim_uri, label in [
-        (dimensions["graph"], "Graph"),
-        (dimensions["metric_type"], "Metric Type"),
-        (dimensions["vocabulary"], "Vocabulary"),
-        (dimensions["class"], "Class"),
-        (dimensions["property"], "Property")
-    ]:
-        g.add((dsd_uri, QB.component, dim_uri))
-        g.add((dim_uri, RDF.type, QB.DimensionProperty))
-        g.add((dim_uri, RDFS.label, Literal(label)))
-    
-   
-    for measure_uri, label, datatype in [
-        (count_measure, "Count", XSD.integer),
-        (value_measure, "Value", XSD.decimal)
-    ]:
-        g.add((dsd_uri, QB.component, measure_uri))
+    for measure_uri, label, datatype in [(count_measure, "Count", XSD.integer),
+                                         (value_measure, "Value", XSD.decimal)]:
+        g.add((measure_uri, RDF.type, RDF.Property))
         g.add((measure_uri, RDF.type, QB.MeasureProperty))
         g.add((measure_uri, RDFS.label, Literal(label)))
-        g.add((measure_uri, QB.datatype, datatype))
-    
-    
+        g.add((measure_uri, RDFS.range, datatype))
+
     metric_types = {
-       
-        "total_triples": URIRef(f"{DATA_CUBE_BASE}metricType/totalTriples"),
-        "distinct_subjects": URIRef(f"{DATA_CUBE_BASE}metricType/distinctSubjects"),
-        "distinct_predicates": URIRef(f"{DATA_CUBE_BASE}metricType/distinctPredicates"),
-        "distinct_objects": URIRef(f"{DATA_CUBE_BASE}metricType/distinctObjects"),
-        "distinct_classes": URIRef(f"{DATA_CUBE_BASE}metricType/distinctClasses"),
-        "total_literals": URIRef(f"{DATA_CUBE_BASE}metricType/totalLiterals"),
-        "blank_nodes": URIRef(f"{DATA_CUBE_BASE}metricType/blankNodes"),
-        "total_out_degree": URIRef(f"{DATA_CUBE_BASE}metricType/totalOutDegree"),
-        "total_in_degree": URIRef(f"{DATA_CUBE_BASE}metricType/totalInDegree"),
-        "internal_links": URIRef(f"{DATA_CUBE_BASE}metricType/internalLinks"),
-        "external_links": URIRef(f"{DATA_CUBE_BASE}metricType/externalLinks"),
-        
-        
-        "graph_triples": URIRef(f"{DATA_CUBE_BASE}metricType/graphTriples"),
-        "graph_subjects": URIRef(f"{DATA_CUBE_BASE}metricType/graphSubjects"),
-        "graph_predicates": URIRef(f"{DATA_CUBE_BASE}metricType/graphPredicates"),
-        "graph_objects": URIRef(f"{DATA_CUBE_BASE}metricType/graphObjects"),
-        "graph_literals": URIRef(f"{DATA_CUBE_BASE}metricType/graphLiterals"),
-        
-        
-        "class_usage": URIRef(f"{DATA_CUBE_BASE}metricType/classUsage"),
-        "property_usage": URIRef(f"{DATA_CUBE_BASE}metricType/propertyUsage"),
-        "class_hierarchy_depth": URIRef(f"{DATA_CUBE_BASE}metricType/classHierarchyDepth"),
-        "property_hierarchy_depth": URIRef(f"{DATA_CUBE_BASE}metricType/propertyHierarchyDepth"),
-        "distinct_vocabularies": URIRef(f"{DATA_CUBE_BASE}metricType/distinctVocabularies"),
-        
-        
-        "closeness_centrality": URIRef(f"{DATA_CUBE_BASE}metricType/closenessCentrality"),
-        "betweenness_centrality": URIRef(f"{DATA_CUBE_BASE}metricType/betweennessCentrality")
+        "total_triples": "totalTriples",
+        "distinct_subjects": "distinctSubjects",
+        "distinct_predicates": "distinctPredicates",
+        "distinct_objects": "distinctObjects",
+        "distinct_classes": "distinctClasses",
+        "total_literals": "totalLiterals",
+        "blank_nodes": "blankNodes",
+        "total_out_degree": "totalOutDegree",
+        "total_in_degree": "totalInDegree",
+        "internal_links": "internalLinks",
+        "external_links": "externalLinks",
+        "graph_triples": "graphTriples",
+        "graph_subjects": "graphSubjects",
+        "graph_predicates": "graphPredicates",
+        "graph_objects": "graphObjects",
+        "graph_literals": "graphLiterals",
+        "class_usage": "classUsage",
+        "property_usage": "propertyUsage",
+        "class_hierarchy_depth": "classHierarchyDepth",
+        "property_hierarchy_depth": "propertyHierarchyDepth",
+        "concept_hierarchy_depth": "conceptHierarchyDepth",
+        "distinct_vocabularies": "distinctVocabularies",
+        "closeness_centrality": "closenessCentrality",
+        "betweenness_centrality": "betweennessCentrality",
     }
-    
-   
-    datasets = {
-        "structural": URIRef(f"{DATA_CUBE_BASE}dataset/structural"),
-        "per_graph": URIRef(f"{DATA_CUBE_BASE}dataset/perGraph"),
-        "usage_hierarchy": URIRef(f"{DATA_CUBE_BASE}dataset/usageHierarchy"),
-        "vocabulary_network": URIRef(f"{DATA_CUBE_BASE}dataset/vocabularyNetwork")
+    metric_types = {k: URIRef(f"{DATA_CUBE_BASE}metricType/{v}") for k, v in metric_types.items()}
+    for uri in metric_types.values():
+        g.add((uri, RDF.type, RDFS.Resource))
+        g.add((uri, RDFS.label, Literal(uri.rsplit("/", 1)[-1])))
+
+    # cube key -> (URI suffix, label, dimension keys in order, measure)
+    cube_defs = {
+        "structural": ("structural", "Dataset-Level Structural Metrics", ["metric_type"], count_measure),
+        "per_graph": ("perGraph", "Per-Graph Analytical Metrics", ["graph", "metric_type"], count_measure),
+        "class_usage": ("classUsage", "Class Usage Counts", ["vocabulary", "class", "metric_type"], count_measure),
+        "property_usage": ("propertyUsage", "Property Usage Counts", ["vocabulary", "property", "metric_type"], count_measure),
+        "hierarchy": ("hierarchy", "Hierarchy and Vocabulary Metrics", ["metric_type"], count_measure),
+        "vocabulary_network": ("vocabularyNetwork", "Inter-Vocabulary Network Metrics", ["vocabulary", "metric_type"], value_measure),
     }
-    
-    for dataset_uri, label in [
-        (datasets["structural"], "Dataset-Level Structural Metrics"),
-        (datasets["per_graph"], "Per-Graph Analytical Metrics"),
-        (datasets["usage_hierarchy"], "Usage Counts and Hierarchy Metrics"),
-        (datasets["vocabulary_network"], "Inter-Vocabulary Network Metrics")
-    ]:
-        g.add((dataset_uri, RDF.type, QB.DataSet))
-        g.add((dataset_uri, RDFS.label, Literal(label)))
-        g.add((dataset_uri, DCTERMS.created, Literal(datetime.now().isoformat(), datatype=XSD.dateTime)))
-        g.add((dataset_uri, QB.structure, dsd_uri))
-    
-   
+    created = Literal(datetime.now().isoformat(), datatype=XSD.dateTime)
+    datasets = {}
+    cube_measure = {}
+    cube_dims = {}
+    for key, (suffix, label, dim_keys, measure_uri) in cube_defs.items():
+        cube_ds = URIRef(f"{DATA_CUBE_BASE}dataset/{suffix}")
+        dsd = URIRef(f"{DATA_CUBE_BASE}dsd/{suffix}")
+        g.add((dsd, RDF.type, QB.DataStructureDefinition))
+        for order, dim_key in enumerate(dim_keys, start=1):
+            spec = BNode()
+            g.add((dsd, QB.component, spec))
+            g.add((spec, RDF.type, QB.ComponentSpecification))
+            g.add((spec, QB.dimension, dimensions[dim_key]))
+            g.add((spec, QB.order, Literal(order, datatype=XSD.integer)))
+        spec = BNode()
+        g.add((dsd, QB.component, spec))
+        g.add((spec, RDF.type, QB.ComponentSpecification))
+        g.add((spec, QB.measure, measure_uri))
+
+        g.add((cube_ds, RDF.type, QB.DataSet))
+        g.add((cube_ds, RDFS.label, Literal(label)))
+        g.add((cube_ds, DCTERMS.created, created))
+        g.add((cube_ds, DCTERMS.source, dataset_uri))
+        g.add((cube_ds, QB.structure, dsd))
+        datasets[key] = cube_ds
+        cube_measure[key] = measure_uri
+        cube_dims[key] = dim_keys
+
     obs_counter = 0
-    
-    def create_observation_id():
+
+    def as_term(value):
+        if isinstance(value, URIRef):
+            return value
+        if isinstance(value, str) and value.startswith(("http://", "https://", "urn:")):
+            return URIRef(value)
+        return Literal(value)
+
+    def add_observation(cube_key, dims, measure_value):
         nonlocal obs_counter
+        if measure_value is None:
+            return
+        missing = set(cube_dims[cube_key]) - set(dims)
+        if missing:
+            raise ValueError(f"Observation in {cube_key} is missing dimensions {missing}")
         obs_counter += 1
-        return URIRef(f"{DATA_CUBE_BASE}observation/{obs_counter}")
-    
-    def add_observation(dataset, dimensions_dict, measure_uri, measure_value):
-        obs_uri = create_observation_id()
+        obs_uri = URIRef(f"{DATA_CUBE_BASE}observation/{obs_counter}")
         g.add((obs_uri, RDF.type, QB.Observation))
-        g.add((obs_uri, QB.dataSet, dataset))
-        
-        for dim_uri, value in dimensions_dict.items():
-            if value is not None:
-                if isinstance(value, str) and value.startswith(('http://', 'https://')):
-                    g.add((obs_uri, dim_uri, URIRef(value)))
-                else:
-                    g.add((obs_uri, dim_uri, Literal(value)))
-        
-        g.add((obs_uri, measure_uri, Literal(measure_value)))
-        return obs_uri
-    
-    
+        g.add((obs_uri, QB.dataSet, datasets[cube_key]))
+        for dim_key, value in dims.items():
+            g.add((obs_uri, dimensions[dim_key], as_term(value)))
+        measure_uri = cube_measure[cube_key]
+        if measure_uri == count_measure:
+            g.add((obs_uri, measure_uri, _int_literal(measure_value)))
+        else:
+            g.add((obs_uri, measure_uri, _decimal_literal(measure_value)))
+
     structural_metrics = {
-        "total_triples": metrics.get("total_triples", 0),
-        "distinct_subjects": metrics.get("unique_subjects", 0),
-        "distinct_predicates": metrics.get("unique_predicates", 0),
-        "distinct_objects": metrics.get("unique_objects", 0),
-        "total_literals": metrics.get("total_literals", 0),
-        "distinct_classes": metrics.get("distinct_classes", 0),
-        "blank_nodes": metrics.get("blank_nodes", {}).get("blankNodeCount", 0),
-        "total_out_degree": metrics.get("total_out_degree", 0),
-        "total_in_degree": metrics.get("total_in_degree", 0),
-        "internal_links": metrics.get("internal_links", 0),
-        "external_links": metrics.get("external_links", 0)
+        "total_triples": metrics.get("total_triples"),
+        "distinct_subjects": metrics.get("unique_subjects"),
+        "distinct_predicates": metrics.get("unique_predicates"),
+        "distinct_objects": metrics.get("unique_objects"),
+        "total_literals": metrics.get("total_literals"),
+        "distinct_classes": metrics.get("distinct_classes"),
+        "blank_nodes": metrics.get("blank_nodes", {}).get("blankNodeCount"),
+        "total_out_degree": metrics.get("total_out_degree"),
+        "total_in_degree": metrics.get("total_in_degree"),
+        "internal_links": metrics.get("internal_links"),
+        "external_links": metrics.get("external_links"),
     }
-    
     for metric_key, value in structural_metrics.items():
-        if value:
-            add_observation(
-                dataset=datasets["structural"],
-                dimensions_dict={
-                    dimensions["metric_type"]: metric_types[metric_key]
-                },
-                measure_uri=count_measure,
-                measure_value=value
-            )
-    
-    
-    if "per_graph_metrics" in metrics:
-        graph_metric_mapping = {
-            "triples": "graph_triples",
-            "subjects": "graph_subjects", 
-            "predicates": "graph_predicates",
-            "objects": "graph_objects",
-            "literals": "graph_literals"
-        }
-        
-        for graph_uri in metrics["per_graph_metrics"]["triples"].keys():
-            for metric_type, metric_key in graph_metric_mapping.items():
-                if (metric_type in metrics["per_graph_metrics"] and 
-                    graph_uri in metrics["per_graph_metrics"][metric_type]):
-                    
-                    add_observation(
-                        dataset=datasets["per_graph"],
-                        dimensions_dict={
-                            dimensions["graph"]: graph_uri,
-                            dimensions["metric_type"]: metric_types[metric_key]
-                        },
-                        measure_uri=count_measure,
-                        measure_value=metrics["per_graph_metrics"][metric_type][graph_uri]
-                    )
-    
-    
-    
-   
-    if "vcs" in metrics:
-        for entry in metrics["vcs"]:
-            add_observation(
-                dataset=datasets["usage_hierarchy"],
-                dimensions_dict={
-                    dimensions["vocabulary"]: entry["vocabulary"],
-                    dimensions["class"]: entry["class"],
-                    dimensions["metric_type"]: metric_types["class_usage"]
-                },
-                measure_uri=count_measure,
-                measure_value=entry["usageCount"]
-            )
-    
-     
-    if "vps" in metrics:
-        for entry in metrics["vps"]:
-            add_observation(
-                dataset=datasets["usage_hierarchy"],
-                dimensions_dict={
-                    dimensions["vocabulary"]: entry["vocabulary"],
-                    dimensions["property"]: entry["property"],
-                    dimensions["metric_type"]: metric_types["property_usage"]
-                },
-                measure_uri=count_measure,
-                measure_value=entry["usageCount"]
-            )
-    
-    
-    hierarchy_metrics = {
-        "class_hierarchy_depth": metrics.get("class_hierarchy_depth", 0),
-        "property_hierarchy_depth": metrics.get("property_hierarchy_depth", 0),
-        "distinct_vocabularies": metrics.get("distinct_vocabularies", 0)
+        add_observation("structural", {"metric_type": metric_types[metric_key]}, value)
+
+    per_graph = metrics.get("per_graph_metrics", {})
+    graph_metric_mapping = {
+        "triples": "graph_triples",
+        "subjects": "graph_subjects",
+        "predicates": "graph_predicates",
+        "objects": "graph_objects",
+        "literals": "graph_literals",
     }
-    
-    for metric_key, value in hierarchy_metrics.items():
-        if value:
-            add_observation(
-                dataset=datasets["usage_hierarchy"],
-                dimensions_dict={
-                    dimensions["metric_type"]: metric_types[metric_key]
-                },
-                measure_uri=count_measure,
-                measure_value=value
-            )
-    
-   
-    
-    if "vocabulary_network" in metrics and "centralities" in metrics["vocabulary_network"]:
-        centralities = metrics["vocabulary_network"]["centralities"]
-        closeness = centralities.get("closeness", {})
-        betweenness = centralities.get("betweenness", {})
-        
-        
-        top_n = 5
-        
-        top_closeness = sorted(closeness.items(), key=lambda x: x[1], reverse=True)[:top_n]
-        top_betweenness = sorted(betweenness.items(), key=lambda x: x[1], reverse=True)[:top_n]
-        
-        all_top_vocabs = set()
-        for vocab, _ in top_closeness:
-            all_top_vocabs.add(vocab)
-        for vocab, _ in top_betweenness:
-            all_top_vocabs.add(vocab)
-        
-        for vocab in all_top_vocabs:
-            closeness_value = closeness.get(vocab, 0.0)
-            betweenness_value = betweenness.get(vocab, 0.0)
-            
-            
-            if closeness_value > 0:
-                add_observation(
-                    dataset=datasets["vocabulary_network"],
-                    dimensions_dict={
-                        dimensions["vocabulary"]: vocab,
-                        dimensions["metric_type"]: metric_types["closeness_centrality"]
-                    },
-                    measure_uri=value_measure,
-                    measure_value=closeness_value
-                )
-            
-            
-            if betweenness_value > 0:
-                add_observation(
-                    dataset=datasets["vocabulary_network"],
-                    dimensions_dict={
-                        dimensions["vocabulary"]: vocab,
-                        dimensions["metric_type"]: metric_types["betweenness_centrality"]
-                    },
-                    measure_uri=value_measure,
-                    measure_value=betweenness_value
-                )
-    
+    for graph_uri in per_graph.get("triples", {}):
+        for metric_type, metric_key in graph_metric_mapping.items():
+            counts = per_graph.get(metric_type, {})
+            value = counts.get(graph_uri, 0) if counts else None
+            add_observation("per_graph",
+                            {"graph": graph_uri, "metric_type": metric_types[metric_key]},
+                            value)
+
+    for entry in metrics.get("vcs", []):
+        add_observation("class_usage",
+                        {"vocabulary": entry["vocabulary"], "class": entry["class"],
+                         "metric_type": metric_types["class_usage"]},
+                        entry["usageCount"])
+
+    for entry in metrics.get("vps", []):
+        add_observation("property_usage",
+                        {"vocabulary": entry["vocabulary"], "property": entry["property"],
+                         "metric_type": metric_types["property_usage"]},
+                        entry["usageCount"])
+
+    for metric_key in ["class_hierarchy_depth", "property_hierarchy_depth",
+                       "concept_hierarchy_depth", "distinct_vocabularies"]:
+        add_observation("hierarchy", {"metric_type": metric_types[metric_key]},
+                        metrics.get(metric_key))
+
+    network = metrics.get("vocabulary_network") or {}
+    if "centralities" in network:
+        top_vocabs, closeness, betweenness = _top_centrality_vocabs(network)
+        for vocab in top_vocabs:
+            add_observation("vocabulary_network",
+                            {"vocabulary": vocab, "metric_type": metric_types["closeness_centrality"]},
+                            closeness.get(vocab, 0.0))
+            add_observation("vocabulary_network",
+                            {"vocabulary": vocab, "metric_type": metric_types["betweenness_centrality"]},
+                            betweenness.get(vocab, 0.0))
+
     print("Data Cube creation completed!")
     return g
 
 def upload_to_fuseki(file_path: str, graph_name: str):
+    if not FUSEKI_UPLOAD_URL:
+        print("Upload skipped: FUSEKI_UPLOAD_URL is not set")
+        return
     try:
         with open(file_path, 'rb') as f:
-            response = requests.post(
+           
+            response = requests.put(
                 f"{FUSEKI_UPLOAD_URL}?graph={graph_name}",
                 data=f,
                 headers={"Content-Type": "text/turtle"},
-                timeout=30
+                timeout=600
             )
-        if response.status_code == 201:
+        if response.status_code in (200, 201, 204):
             print(f"Uploaded {file_path} to {graph_name}")
         else:
             print(f"Upload failed: {response.status_code} - {response.text}")
@@ -1262,7 +1226,14 @@ def main():
 
         if not metrics:
             print("Failed to get metrics. Exiting.")
+            emit_progress({"type": "error", "message": "Failed to get metrics"})
             return
+
+        
+        with open("metrics.json", "w", encoding="utf-8") as f:
+            json.dump({"endpoint": FUSEKI_QUERY_URL, "max_memory_mb": MAX_MEMORY_MB,
+                       "selected_graphs": SELECTED_GRAPHS, "metrics": metrics},
+                      f, indent=2, default=lambda o: sorted(o) if isinstance(o, set) else str(o))
 
     
 
@@ -1277,17 +1248,30 @@ def main():
 
         
         
-        upload_to_fuseki("void.ttl", METADATA_BASE + "main")
-        upload_to_fuseki("cube.ttl", DATA_CUBE_BASE + "main")
+       #upload_to_fuseki("void.ttl", METADATA_BASE + "main")
+        #upload_to_fuseki("cube.ttl", DATA_CUBE_BASE + "main")
 
         print("\nAnalysis completed successfully!")
+        emit_progress({"type": "done", "message": "Analysis completed"})
 
     except Exception as e:
         print(f"\nError during processing: {str(e)}")
         traceback.print_exc()
+        emit_progress({"type": "error", "message": str(e)})
     finally:
         print("Cleanup completed. Exiting program.")
 
 
 if __name__ == "__main__":
+    import argparse
+    parser = argparse.ArgumentParser(description="Profile the named graphs of a SPARQL endpoint.")
+    parser.add_argument("--endpoint", required=True,
+                        help="SPARQL query URL, e.g. http://localhost:3030/<dataset>/query")
+    parser.add_argument("--memory", type=int, help=f"client memory limit in MB (default: {MAX_MEMORY_MB})")
+    parser.add_argument("--graph", action="append",
+                        help="named graph IRI to analyse; repeat for several (default: all data graphs)")
+    parser.add_argument("--progress-file", help="write live progress events (JSON lines) to this file")
+    args = parser.parse_args()
+    configure(endpoint=args.endpoint, max_memory_mb=args.memory,
+              graphs=args.graph, progress_file=args.progress_file)
     main()

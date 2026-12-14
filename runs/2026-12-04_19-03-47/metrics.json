@@ -1,0 +1,776 @@
+{
+  "endpoint": "http://localhost:3030/RDF_SAMPLE_DATASETS/query",
+  "max_memory_mb": 1024,
+  "selected_graphs": [
+    "http://example.org/graphs/cpa21_data",
+    "http://example.org/graphs/cpc21-cpa21_mapping",
+    "http://example.org/graphs/cpc21-isic4_mapping",
+    "http://example.org/graphs/cpc21_data",
+    "http://example.org/graphs/dalicc",
+    "http://example.org/graphs/ekaw-2016-complete",
+    "http://example.org/graphs/eswc-2017-complete",
+    "http://example.org/graphs/international_organizations",
+    "http://example.org/graphs/isic4-nace2_mapping",
+    "http://example.org/graphs/isic4_data",
+    "http://example.org/graphs/iswc-2017-complete",
+    "http://example.org/graphs/iswc-2018-complete",
+    "http://example.org/graphs/iswc-2019-complete"
+  ],
+  "metrics": {
+    "total_triples": 220596,
+    "unique_subjects": 36429,
+    "unique_predicates": 87,
+    "unique_objects": 80866,
+    "total_literals": 69154,
+    "distinct_classes": 30,
+    "vcs": [
+      {
+        "vocabulary": "http://www.w3.org/2004/02/skos/core#",
+        "class": "http://www.w3.org/2004/02/skos/core#Concept",
+        "usageCount": 10884
+      },
+      {
+        "vocabulary": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#",
+        "class": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#AffiliationDuringEvent",
+        "usageCount": 4445
+      },
+      {
+        "vocabulary": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#",
+        "class": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#Person",
+        "usageCount": 4068
+      },
+      {
+        "vocabulary": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#",
+        "class": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#RoleDuringEvent",
+        "usageCount": 3681
+      },
+      {
+        "vocabulary": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#",
+        "class": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#ListItem",
+        "usageCount": 3328
+      },
+      {
+        "vocabulary": "http://www.w3.org/ns/odrl/2/",
+        "class": "http://www.w3.org/ns/odrl/2/Permission",
+        "usageCount": 3112
+      },
+      {
+        "vocabulary": "http://www.w3.org/ns/odrl/2/",
+        "class": "http://www.w3.org/ns/odrl/2/Duty",
+        "usageCount": 2490
+      },
+      {
+        "vocabulary": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#",
+        "class": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#Organisation",
+        "usageCount": 2388
+      },
+      {
+        "vocabulary": "http://www.w3.org/ns/odrl/2/",
+        "class": "http://www.w3.org/ns/odrl/2/Prohibition",
+        "usageCount": 979
+      },
+      {
+        "vocabulary": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#",
+        "class": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#List",
+        "usageCount": 926
+      },
+      {
+        "vocabulary": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#",
+        "class": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#InProceedings",
+        "usageCount": 879
+      },
+      {
+        "vocabulary": "http://www.w3.org/ns/odrl/2/",
+        "class": "http://www.w3.org/ns/odrl/2/Set",
+        "usageCount": 344
+      },
+      {
+        "vocabulary": "http://www.w3.org/ns/odrl/2/",
+        "class": "http://www.w3.org/ns/odrl/2/AssetCollection",
+        "usageCount": 343
+      },
+      {
+        "vocabulary": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#",
+        "class": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#Talk",
+        "usageCount": 306
+      },
+      {
+        "vocabulary": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#",
+        "class": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#OrganisedEvent",
+        "usageCount": 258
+      },
+      {
+        "vocabulary": "https://schema.coypu.org/global#",
+        "class": "https://schema.coypu.org/global#InternationalOrganization",
+        "usageCount": 209
+      },
+      {
+        "vocabulary": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#",
+        "class": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#Session",
+        "usageCount": 84
+      },
+      {
+        "vocabulary": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#",
+        "class": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#Workshop",
+        "usageCount": 78
+      },
+      {
+        "vocabulary": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#",
+        "class": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#Track",
+        "usageCount": 40
+      },
+      {
+        "vocabulary": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#",
+        "class": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#SocialEvent",
+        "usageCount": 35
+      },
+      {
+        "vocabulary": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#",
+        "class": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#AcademicEvent",
+        "usageCount": 18
+      },
+      {
+        "vocabulary": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#",
+        "class": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#Tutorial",
+        "usageCount": 13
+      },
+      {
+        "vocabulary": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#",
+        "class": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#Meal",
+        "usageCount": 12
+      },
+      {
+        "vocabulary": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#",
+        "class": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#Break",
+        "usageCount": 12
+      },
+      {
+        "vocabulary": "http://xmlns.com/foaf/0.1/",
+        "class": "http://xmlns.com/foaf/0.1/Person",
+        "usageCount": 8
+      },
+      {
+        "vocabulary": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#",
+        "class": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#Conference",
+        "usageCount": 7
+      },
+      {
+        "vocabulary": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#",
+        "class": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#Proceedings",
+        "usageCount": 5
+      },
+      {
+        "vocabulary": "http://rdfs.org/ns/void#",
+        "class": "http://rdfs.org/ns/void#Dataset",
+        "usageCount": 5
+      },
+      {
+        "vocabulary": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#",
+        "class": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#Panel",
+        "usageCount": 5
+      },
+      {
+        "vocabulary": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#",
+        "class": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#PublishingRole",
+        "usageCount": 2
+      }
+    ],
+    "vps": [
+      {
+        "vocabulary": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+        "property": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+        "usageCount": 38964
+      },
+      {
+        "vocabulary": "http://www.w3.org/2000/01/rdf-schema#",
+        "property": "http://www.w3.org/2000/01/rdf-schema#label",
+        "usageCount": 17385
+      },
+      {
+        "vocabulary": "http://www.w3.org/2004/02/skos/core#",
+        "property": "http://www.w3.org/2004/02/skos/core#inScheme",
+        "usageCount": 10884
+      },
+      {
+        "vocabulary": "http://www.w3.org/2004/02/skos/core#",
+        "property": "http://www.w3.org/2004/02/skos/core#notation",
+        "usageCount": 10884
+      },
+      {
+        "vocabulary": "http://www.w3.org/2004/02/skos/core#",
+        "property": "http://www.w3.org/2004/02/skos/core#prefLabel",
+        "usageCount": 10884
+      },
+      {
+        "vocabulary": "http://www.w3.org/2004/02/skos/core#",
+        "property": "http://www.w3.org/2004/02/skos/core#broader",
+        "usageCount": 10108
+      },
+      {
+        "vocabulary": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#",
+        "property": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#during",
+        "usageCount": 8126
+      },
+      {
+        "vocabulary": "http://www.w3.org/2004/02/skos/core#",
+        "property": "http://www.w3.org/2004/02/skos/core#closeMatch",
+        "usageCount": 7768
+      },
+      {
+        "vocabulary": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#",
+        "property": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#name",
+        "usageCount": 6603
+      },
+      {
+        "vocabulary": "http://www.w3.org/ns/odrl/2/",
+        "property": "http://www.w3.org/ns/odrl/2/action",
+        "usageCount": 6581
+      },
+      {
+        "vocabulary": "http://rdf-vocabulary.ddialliance.org/xkos#",
+        "property": "http://rdf-vocabulary.ddialliance.org/xkos#depth",
+        "usageCount": 5522
+      },
+      {
+        "vocabulary": "https://schema.coypu.org/global#",
+        "property": "https://schema.coypu.org/global#memberOf",
+        "usageCount": 4771
+      },
+      {
+        "vocabulary": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#",
+        "property": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#hasAffiliation",
+        "usageCount": 4445
+      },
+      {
+        "vocabulary": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#",
+        "property": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#isAffiliationOf",
+        "usageCount": 4445
+      },
+      {
+        "vocabulary": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#",
+        "property": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#withOrganisation",
+        "usageCount": 4445
+      },
+      {
+        "vocabulary": "http://www.w3.org/2002/07/owl#",
+        "property": "http://www.w3.org/2002/07/owl#sameAs",
+        "usageCount": 4440
+      },
+      {
+        "vocabulary": "http://xmlns.com/foaf/0.1/",
+        "property": "http://xmlns.com/foaf/0.1/mbox_sha1sum",
+        "usageCount": 4226
+      },
+      {
+        "vocabulary": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#",
+        "property": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#holdsRole",
+        "usageCount": 3681
+      },
+      {
+        "vocabulary": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#",
+        "property": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#isHeldBy",
+        "usageCount": 3681
+      },
+      {
+        "vocabulary": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#",
+        "property": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#withRole",
+        "usageCount": 3681
+      },
+      {
+        "vocabulary": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#",
+        "property": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#hasContent",
+        "usageCount": 3328
+      },
+      {
+        "vocabulary": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#",
+        "property": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#hasItem",
+        "usageCount": 3328
+      },
+      {
+        "vocabulary": "http://purl.org/dc/elements/1.1/",
+        "property": "http://purl.org/dc/elements/1.1/creator",
+        "usageCount": 3328
+      },
+      {
+        "vocabulary": "http://purl.org/dc/terms/",
+        "property": "http://purl.org/dc/terms/alternative",
+        "usageCount": 3297
+      },
+      {
+        "vocabulary": "http://www.w3.org/ns/odrl/2/",
+        "property": "http://www.w3.org/ns/odrl/2/permission",
+        "usageCount": 3112
+      },
+      {
+        "vocabulary": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#",
+        "property": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#keyword",
+        "usageCount": 2805
+      },
+      {
+        "vocabulary": "http://www.w3.org/ns/odrl/2/",
+        "property": "http://www.w3.org/ns/odrl/2/duty",
+        "usageCount": 2490
+      },
+      {
+        "vocabulary": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#",
+        "property": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#next",
+        "usageCount": 2449
+      },
+      {
+        "vocabulary": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#",
+        "property": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#previous",
+        "usageCount": 2449
+      },
+      {
+        "vocabulary": "http://xmlns.com/foaf/0.1/",
+        "property": "http://xmlns.com/foaf/0.1/made",
+        "usageCount": 2146
+      },
+      {
+        "vocabulary": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#",
+        "property": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#withDocument",
+        "usageCount": 1521
+      },
+      {
+        "vocabulary": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#",
+        "property": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#isSubEventOf",
+        "usageCount": 1242
+      },
+      {
+        "vocabulary": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#",
+        "property": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#hasSubEvent",
+        "usageCount": 1242
+      },
+      {
+        "vocabulary": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#",
+        "property": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#familyName",
+        "usageCount": 1005
+      },
+      {
+        "vocabulary": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#",
+        "property": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#givenName",
+        "usageCount": 1002
+      },
+      {
+        "vocabulary": "http://www.w3.org/ns/odrl/2/",
+        "property": "http://www.w3.org/ns/odrl/2/prohibition",
+        "usageCount": 979
+      },
+      {
+        "vocabulary": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#",
+        "property": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#hasAuthorList",
+        "usageCount": 926
+      },
+      {
+        "vocabulary": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#",
+        "property": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#hasFirstItem",
+        "usageCount": 879
+      },
+      {
+        "vocabulary": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#",
+        "property": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#hasLastItem",
+        "usageCount": 879
+      },
+      {
+        "vocabulary": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#",
+        "property": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#isPartOf",
+        "usageCount": 879
+      },
+      {
+        "vocabulary": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#",
+        "property": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#title",
+        "usageCount": 879
+      },
+      {
+        "vocabulary": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#",
+        "property": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#hasPart",
+        "usageCount": 879
+      },
+      {
+        "vocabulary": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#",
+        "property": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#abstract",
+        "usageCount": 856
+      },
+      {
+        "vocabulary": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#",
+        "property": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#endDate",
+        "usageCount": 607
+      },
+      {
+        "vocabulary": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#",
+        "property": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#startDate",
+        "usageCount": 607
+      },
+      {
+        "vocabulary": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#",
+        "property": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#description",
+        "usageCount": 591
+      },
+      {
+        "vocabulary": "http://purl.org/dc/terms/",
+        "property": "http://purl.org/dc/terms/type",
+        "usageCount": 373
+      },
+      {
+        "vocabulary": "http://www.w3.org/2004/02/skos/core#",
+        "property": "http://www.w3.org/2004/02/skos/core#altLabel",
+        "usageCount": 373
+      },
+      {
+        "vocabulary": "http://purl.org/dc/terms/",
+        "property": "http://purl.org/dc/terms/title",
+        "usageCount": 350
+      },
+      {
+        "vocabulary": "http://creativecommons.org/ns#",
+        "property": "http://creativecommons.org/ns#jurisdiction",
+        "usageCount": 344
+      },
+      {
+        "vocabulary": "http://www.w3.org/ns/odrl/2/",
+        "property": "http://www.w3.org/ns/odrl/2/target",
+        "usageCount": 344
+      },
+      {
+        "vocabulary": "http://www.w3.org/2000/01/rdf-schema#",
+        "property": "http://www.w3.org/2000/01/rdf-schema#sameAs",
+        "usageCount": 344
+      },
+      {
+        "vocabulary": "http://dalicc.net/ns#",
+        "property": "http://dalicc.net/ns#validityType",
+        "usageCount": 342
+      },
+      {
+        "vocabulary": "http://purl.org/dc/terms/",
+        "property": "http://purl.org/dc/terms/publisher",
+        "usageCount": 341
+      },
+      {
+        "vocabulary": "http://creativecommons.org/ns#",
+        "property": "http://creativecommons.org/ns#legalcode",
+        "usageCount": 340
+      },
+      {
+        "vocabulary": "http://dalicc.net/ns#",
+        "property": "http://dalicc.net/ns#WarrantyDisclaimer",
+        "usageCount": 326
+      },
+      {
+        "vocabulary": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#",
+        "property": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#relatesToEvent",
+        "usageCount": 306
+      },
+      {
+        "vocabulary": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#",
+        "property": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#isEventRelatedTo",
+        "usageCount": 306
+      },
+      {
+        "vocabulary": "http://dalicc.net/ns#",
+        "property": "http://dalicc.net/ns#LiabilityLimitation",
+        "usageCount": 302
+      },
+      {
+        "vocabulary": "http://xmlns.com/foaf/0.1/",
+        "property": "http://xmlns.com/foaf/0.1/logo",
+        "usageCount": 295
+      },
+      {
+        "vocabulary": "http://xmlns.com/foaf/0.1/",
+        "property": "http://xmlns.com/foaf/0.1/img",
+        "usageCount": 286
+      },
+      {
+        "vocabulary": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#",
+        "property": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#location",
+        "usageCount": 214
+      },
+      {
+        "vocabulary": "http://purl.org/dc/terms/",
+        "property": "http://purl.org/dc/terms/source",
+        "usageCount": 52
+      },
+      {
+        "vocabulary": "http://creativecommons.org/ns#",
+        "property": "http://creativecommons.org/ns#attributionName",
+        "usageCount": 34
+      },
+      {
+        "vocabulary": "http://dalicc.net/ns#",
+        "property": "http://dalicc.net/ns#additionalClauses",
+        "usageCount": 8
+      },
+      {
+        "vocabulary": "http://xmlns.com/foaf/0.1/",
+        "property": "http://xmlns.com/foaf/0.1/familyName",
+        "usageCount": 8
+      },
+      {
+        "vocabulary": "http://xmlns.com/foaf/0.1/",
+        "property": "http://xmlns.com/foaf/0.1/name",
+        "usageCount": 8
+      },
+      {
+        "vocabulary": "http://purl.org/dc/terms/",
+        "property": "http://purl.org/dc/terms/creator",
+        "usageCount": 8
+      },
+      {
+        "vocabulary": "http://xmlns.com/foaf/0.1/",
+        "property": "http://xmlns.com/foaf/0.1/givenname",
+        "usageCount": 7
+      },
+      {
+        "vocabulary": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#",
+        "property": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#acronym",
+        "usageCount": 5
+      },
+      {
+        "vocabulary": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#",
+        "property": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#hasProceedings",
+        "usageCount": 5
+      },
+      {
+        "vocabulary": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#",
+        "property": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#hasSeries",
+        "usageCount": 5
+      },
+      {
+        "vocabulary": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#",
+        "property": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#isProceedingsOf",
+        "usageCount": 5
+      },
+      {
+        "vocabulary": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#",
+        "property": "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#isSeriesOf",
+        "usageCount": 5
+      },
+      {
+        "vocabulary": "http://purl.org/dc/terms/",
+        "property": "http://purl.org/dc/terms/created",
+        "usageCount": 5
+      },
+      {
+        "vocabulary": "http://www.w3.org/ns/prov#",
+        "property": "http://www.w3.org/ns/prov#hadPrimarySource",
+        "usageCount": 5
+      },
+      {
+        "vocabulary": "http://dalicc.net/ns#",
+        "property": "http://dalicc.net/ns#WarrantyOrLiabilityAcceptance",
+        "usageCount": 3
+      },
+      {
+        "vocabulary": "http://schema.org/",
+        "property": "http://schema.org/endDate",
+        "usageCount": 2
+      },
+      {
+        "vocabulary": "http://schema.org/",
+        "property": "http://schema.org/startDate",
+        "usageCount": 2
+      },
+      {
+        "vocabulary": "http://purl.org/dc/terms/",
+        "property": "http://purl.org/dc/terms/hasVersion",
+        "usageCount": 2
+      },
+      {
+        "vocabulary": "http://creativecommons.org/ns#",
+        "property": "http://creativecommons.org/ns#License",
+        "usageCount": 2
+      },
+      {
+        "vocabulary": "http://www.w3.org/ns/odrl/2/",
+        "property": "http://www.w3.org/ns/odrl/2/assignee",
+        "usageCount": 2
+      },
+      {
+        "vocabulary": "http://www.w3.org/2002/12/cal/icaltzd#",
+        "property": "http://www.w3.org/2002/12/cal/icaltzd#dtend",
+        "usageCount": 2
+      },
+      {
+        "vocabulary": "http://www.w3.org/2002/12/cal/icaltzd#",
+        "property": "http://www.w3.org/2002/12/cal/icaltzd#dtstart",
+        "usageCount": 2
+      },
+      {
+        "vocabulary": "http://www.w3.org/2002/12/cal/icaltzd#",
+        "property": "http://www.w3.org/2002/12/cal/icaltzd#location",
+        "usageCount": 2
+      },
+      {
+        "vocabulary": "http://dalicc.net/ns#",
+        "property": "http://dalicc.net/ns#PromotionSpecification",
+        "usageCount": 1
+      },
+      {
+        "vocabulary": "http://xmlns.com/foaf/0.1/",
+        "property": "http://xmlns.com/foaf/0.1/givenName",
+        "usageCount": 1
+      }
+    ],
+    "distinct_vocabularies": 17,
+    "blank_nodes": {
+      "blankNodeCount": 6925
+    },
+    "class_hierarchy_depth": 0,
+    "property_hierarchy_depth": 0,
+    "vocabulary_network": {
+      "graph_metrics": {
+        "number_of_nodes": 669,
+        "number_of_edges": 696,
+        "is_directed": true,
+        "is_connected": false,
+        "number_strongly_connected_components": 669,
+        "number_weakly_connected_components": 3
+      },
+      "centralities": {
+        "closeness": {
+          "https://w3id.org/scholarlydata/person/": 0.0053464499572284,
+          "http://dalicc.net/ns#": 0.0047904191616766475,
+          "http://opensource.org/licenses/": 0.003421727972626176,
+          "http://www.apache.org/licenses/": 0.003421727972626176,
+          "http://www.nationalarchives.gov.uk/doc/non-commercial-government-licence/version/2/": 0.003421727972626176,
+          "http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/": 0.003421727972626176,
+          "http://www.nationalarchives.gov.uk/doc/open-supreme-court-licence/version/1/": 0.003421727972626176,
+          "http://www.nationalarchives.gov.uk/documents/information-management/": 0.003421727972626176,
+          "https://creativecommons.org/licenses/by-nc-nd/4.0/": 0.003421727972626176,
+          "https://creativecommons.org/licenses/by-nc-sa/4.0/": 0.003421727972626176,
+          "https://creativecommons.org/licenses/by-nc/4.0/": 0.003421727972626176,
+          "https://creativecommons.org/licenses/by-nd/4.0/": 0.003421727972626176,
+          "https://creativecommons.org/licenses/by-sa/4.0/": 0.003421727972626176,
+          "https://creativecommons.org/licenses/by/4.0/": 0.003421727972626176,
+          "https://creativecommons.org/publicdomain/zero/1.0/": 0.003421727972626176,
+          "https://lobbycanada.gc.ca/eic/site/012.nsf/eng/": 0.003421727972626176,
+          "https://open.canada.ca/en/": 0.003421727972626176,
+          "https://www.gnu.org/licenses/": 0.003421727972626176,
+          "https://www.gnu.org/licenses/old-licenses/": 0.003421727972626176,
+          "https://www.mozilla.org/en-US/MPL/2.0/": 0.003421727972626176
+        },
+        "betweenness": {
+          "http://creativecommons.org/ns#": 0.0,
+          "http://dalicc.net/licenselibrary/": 0.0,
+          "http://dalicc.net/ns#": 0.0,
+          "http://data.semanticweb.org/conference/": 0.0,
+          "http://data.semanticweb.org/conference/ekaw/": 0.0,
+          "http://data.semanticweb.org/conference/ekaw/2016/": 0.0,
+          "http://data.semanticweb.org/conference/ekaw/2016/talk/": 0.0,
+          "http://data.semanticweb.org/conference/iswc/": 0.0,
+          "http://data.semanticweb.org/organization/": 0.0,
+          "http://data.semanticweb.org/person/": 0.0,
+          "http://i.creativecommons.org/l/by/4.0/": 0.0,
+          "http://opensource.org/licenses/": 0.0,
+          "http://purl.org/dc/dcmitype/": 0.0,
+          "http://purl.org/dc/elements/1.1/": 0.0,
+          "http://purl.org/dc/terms/": 0.0,
+          "http://rdfs.org/ns/void#": 0.0,
+          "http://rosenlaw.com/": 0.0,
+          "http://www.apache.org/licenses/": 0.0,
+          "http://www.bpiresearch.com/BPMO/2004/03/03/cdl/Countries#": 0.0,
+          "http://www.cecill.info/licences/": 0.0
+        }
+      }
+    },
+    "internal_links": 92291,
+    "external_links": 6308,
+    "total_out_degree": 204334,
+    "total_in_degree": 144517,
+    "per_graph_metrics": {
+      "triples": {
+        "http://example.org/graphs/cpa21_data": 33132,
+        "http://example.org/graphs/iswc-2019-complete": 30052,
+        "http://example.org/graphs/iswc-2017-complete": 28047,
+        "http://example.org/graphs/dalicc": 27817,
+        "http://example.org/graphs/iswc-2018-complete": 27644,
+        "http://example.org/graphs/eswc-2017-complete": 23053,
+        "http://example.org/graphs/cpc21_data": 22970,
+        "http://example.org/graphs/ekaw-2016-complete": 11278,
+        "http://example.org/graphs/international_organizations": 5771,
+        "http://example.org/graphs/cpc21-cpa21_mapping": 4109,
+        "http://example.org/graphs/isic4_data": 3064,
+        "http://example.org/graphs/cpc21-isic4_mapping": 2663,
+        "http://example.org/graphs/isic4-nace2_mapping": 996
+      },
+      "subjects": {
+        "http://example.org/graphs/dalicc": 7268,
+        "http://example.org/graphs/cpa21_data": 5522,
+        "http://example.org/graphs/iswc-2019-complete": 5016,
+        "http://example.org/graphs/iswc-2017-complete": 4999,
+        "http://example.org/graphs/iswc-2018-complete": 4656,
+        "http://example.org/graphs/cpc21_data": 4596,
+        "http://example.org/graphs/eswc-2017-complete": 3950,
+        "http://example.org/graphs/cpc21-cpa21_mapping": 3216,
+        "http://example.org/graphs/cpc21-isic4_mapping": 2446,
+        "http://example.org/graphs/ekaw-2016-complete": 1933,
+        "http://example.org/graphs/isic4-nace2_mapping": 766,
+        "http://example.org/graphs/isic4_data": 766,
+        "http://example.org/graphs/international_organizations": 436
+      },
+      "predicates": {
+        "http://example.org/graphs/iswc-2019-complete": 48,
+        "http://example.org/graphs/ekaw-2016-complete": 47,
+        "http://example.org/graphs/eswc-2017-complete": 46,
+        "http://example.org/graphs/iswc-2017-complete": 45,
+        "http://example.org/graphs/iswc-2018-complete": 45,
+        "http://example.org/graphs/dalicc": 28,
+        "http://example.org/graphs/cpa21_data": 6,
+        "http://example.org/graphs/cpc21_data": 5,
+        "http://example.org/graphs/international_organizations": 5,
+        "http://example.org/graphs/isic4_data": 4,
+        "http://example.org/graphs/cpc21-cpa21_mapping": 1,
+        "http://example.org/graphs/cpc21-isic4_mapping": 1,
+        "http://example.org/graphs/isic4-nace2_mapping": 1
+      },
+      "objects": {
+        "http://example.org/graphs/iswc-2017-complete": 13278,
+        "http://example.org/graphs/iswc-2019-complete": 12404,
+        "http://example.org/graphs/cpa21_data": 12223,
+        "http://example.org/graphs/iswc-2018-complete": 11676,
+        "http://example.org/graphs/dalicc": 10500,
+        "http://example.org/graphs/cpc21_data": 10067,
+        "http://example.org/graphs/eswc-2017-complete": 8623,
+        "http://example.org/graphs/ekaw-2016-complete": 5235,
+        "http://example.org/graphs/cpc21-cpa21_mapping": 2905,
+        "http://example.org/graphs/isic4_data": 1355,
+        "http://example.org/graphs/international_organizations": 1000,
+        "http://example.org/graphs/isic4-nace2_mapping": 996,
+        "http://example.org/graphs/cpc21-isic4_mapping": 374
+      },
+      "literals": {
+        "http://example.org/graphs/cpa21_data": 16566,
+        "http://example.org/graphs/iswc-2019-complete": 10133,
+        "http://example.org/graphs/cpc21_data": 9192,
+        "http://example.org/graphs/iswc-2017-complete": 8537,
+        "http://example.org/graphs/iswc-2018-complete": 7459,
+        "http://example.org/graphs/eswc-2017-complete": 6965,
+        "http://example.org/graphs/dalicc": 4666,
+        "http://example.org/graphs/ekaw-2016-complete": 3522,
+        "http://example.org/graphs/isic4_data": 1532,
+        "http://example.org/graphs/international_organizations": 582
+      }
+    },
+    "concept_hierarchy_depth": 6,
+    "vocabularies": [
+      "http://creativecommons.org/ns#",
+      "http://dalicc.net/ns#",
+      "http://purl.org/dc/elements/1.1/",
+      "http://purl.org/dc/terms/",
+      "http://rdf-vocabulary.ddialliance.org/xkos#",
+      "http://rdfs.org/ns/void#",
+      "http://schema.org/",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+      "http://www.w3.org/2000/01/rdf-schema#",
+      "http://www.w3.org/2002/07/owl#",
+      "http://www.w3.org/2002/12/cal/icaltzd#",
+      "http://www.w3.org/2004/02/skos/core#",
+      "http://www.w3.org/ns/odrl/2/",
+      "http://www.w3.org/ns/prov#",
+      "http://xmlns.com/foaf/0.1/",
+      "https://schema.coypu.org/global#",
+      "https://w3id.org/scholarlydata/ontology/conference-ontology.owl#"
+    ]
+  }
+}

@@ -5,7 +5,8 @@ import psutil
 from typing import Dict, List, Set, Any, Tuple
 
 class SQLiteIntermediateStore:
-    def __init__(self, db_path=":memory:", max_memory_mb=800, spill_threshold=0.85):
+    def __init__(self, max_memory_mb, db_path=":memory:", spill_threshold=0.85):
+       
        
         self.max_memory_mb = max_memory_mb
         self.spill_threshold = spill_threshold
@@ -13,6 +14,7 @@ class SQLiteIntermediateStore:
         self.conn = sqlite3.connect(db_path)
         self._create_tables()
         self.process = psutil.Process(os.getpid())
+        self._ops_since_check = 0
         
     def _create_tables(self):
        
@@ -75,8 +77,15 @@ class SQLiteIntermediateStore:
         
         self.conn.commit()
     
+    def commit(self):
+        self.conn.commit()
+
     def _check_memory(self) -> bool:
-        
+        # Reading the process RSS on every single write is expensive; check every 5000 writes.
+        self._ops_since_check += 1
+        if self._ops_since_check < 5000:
+            return False
+        self._ops_since_check = 0
         current_mem = self.process.memory_info().rss / (1024 ** 2)  # MB
         
         
@@ -98,6 +107,7 @@ class SQLiteIntermediateStore:
             print(f"Memory threshold exceeded, spilling to disk ")
             
            
+            self.conn.commit()  # flush pending writes before copying
             disk_conn = sqlite3.connect(temp_path)
             
            
@@ -126,7 +136,6 @@ class SQLiteIntermediateStore:
         VALUES (?, ?, ?)
         ON CONFLICT(vocab, class_uri) DO UPDATE SET count = count + ?
         """, (vocab, class_uri, count, count))
-        self.conn.commit()
     
     def add_property_count(self, vocab: str, property_uri: str, count: int = 1):
         self._check_memory()
@@ -136,7 +145,6 @@ class SQLiteIntermediateStore:
         VALUES (?, ?, ?)
         ON CONFLICT(vocab, property_uri) DO UPDATE SET count = count + ?
         """, (vocab, property_uri, count, count))
-        self.conn.commit()
     
     def add_vocabulary_relation(self, source_vocab: str, target_vocab: str):
         self._check_memory()
@@ -145,7 +153,6 @@ class SQLiteIntermediateStore:
         INSERT OR IGNORE INTO vocabulary_relations (source_vocab, target_vocab)
         VALUES (?, ?)
         """, (source_vocab, target_vocab))
-        self.conn.commit()
     
     def add_entity_degree(self, entity_uri: str, degree: int = 1):
         self._check_memory()
@@ -155,7 +162,6 @@ class SQLiteIntermediateStore:
         VALUES (?, ?)
         ON CONFLICT(entity_uri) DO UPDATE SET degree = degree + ?
         """, (entity_uri, degree, degree))
-        self.conn.commit()
     
     def update_metric(self, metric_name: str, int_value: int = None, set_item: str = None):
         self._check_memory()
@@ -174,15 +180,9 @@ class SQLiteIntermediateStore:
             VALUES (?, ?)
             """, (metric_name, set_item))
             
-            cursor.execute("""
-            UPDATE metrics SET set_count = (
-                SELECT COUNT(*) FROM metrics_sets WHERE metric_name = ?
-            ) WHERE metric_name = ?
-            """, (metric_name, metric_name))
-        
-        self.conn.commit()
     
     def get_final_counts(self) -> Dict[str, Any]:
+        self.conn.commit()
         cursor = self.conn.cursor()
         
         cursor.execute("SELECT vocab, class_uri, count FROM class_counts ORDER BY count DESC")
@@ -208,6 +208,9 @@ class SQLiteIntermediateStore:
         metrics = {}
         for row in cursor.fetchall():
             metrics[row[0]] = row[1] if row[1] is not None else row[2]
+        cursor.execute("SELECT metric_name, COUNT(*) FROM metrics_sets GROUP BY metric_name")
+        for name, n in cursor.fetchall():
+            metrics.setdefault(name, n)
         
         cursor.execute("SELECT SUM(degree) FROM entity_degrees")
         total_degree = cursor.fetchone()[0] or 0

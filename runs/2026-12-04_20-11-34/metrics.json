@@ -1,0 +1,485 @@
+{
+  "endpoint": "https://api.triplydb.com/datasets/academy/pokemon/services/pokemon/sparql",
+  "max_memory_mb": 1024,
+  "selected_graphs": [
+    "https://triplydb.com/academy/pokemon/graphs/data",
+    "https://triplydb.com/academy/pokemon/graphs/vocab"
+  ],
+  "metrics": {
+    "total_triples": 28773,
+    "unique_subjects": 1892,
+    "unique_predicates": 49,
+    "unique_objects": 13640,
+    "total_literals": 23172,
+    "distinct_classes": 25,
+    "vcs": [
+      {
+        "vocabulary": "http://schema.org/",
+        "class": "http://schema.org/AudioObject",
+        "usageCount": 986
+      },
+      {
+        "vocabulary": "https://triplydb.com/academy/pokemon/vocab/",
+        "class": "https://triplydb.com/academy/pokemon/vocab/Pok\u00e9mon",
+        "usageCount": 493
+      },
+      {
+        "vocabulary": "https://triplydb.com/academy/pokemon/vocab/",
+        "class": "https://triplydb.com/academy/pokemon/vocab/Species",
+        "usageCount": 354
+      },
+      {
+        "vocabulary": "http://www.w3.org/2002/07/owl#",
+        "class": "http://www.w3.org/2002/07/owl#DatatypeProperty",
+        "usageCount": 28
+      },
+      {
+        "vocabulary": "http://www.w3.org/2000/01/rdf-schema#",
+        "class": "http://www.w3.org/2000/01/rdf-schema#Class",
+        "usageCount": 6
+      },
+      {
+        "vocabulary": "http://www.w3.org/2002/07/owl#",
+        "class": "http://www.w3.org/2002/07/owl#ObjectProperty",
+        "usageCount": 3
+      },
+      {
+        "vocabulary": "http://rdfs.org/ns/void#",
+        "class": "http://rdfs.org/ns/void#Dataset",
+        "usageCount": 1
+      },
+      {
+        "vocabulary": "https://triplydb.com/academy/pokemon/vocab/",
+        "class": "https://triplydb.com/academy/pokemon/vocab/bug",
+        "usageCount": 1
+      },
+      {
+        "vocabulary": "https://triplydb.com/academy/pokemon/vocab/",
+        "class": "https://triplydb.com/academy/pokemon/vocab/dark",
+        "usageCount": 1
+      },
+      {
+        "vocabulary": "https://triplydb.com/academy/pokemon/vocab/",
+        "class": "https://triplydb.com/academy/pokemon/vocab/dragon",
+        "usageCount": 1
+      },
+      {
+        "vocabulary": "https://triplydb.com/academy/pokemon/vocab/",
+        "class": "https://triplydb.com/academy/pokemon/vocab/electric",
+        "usageCount": 1
+      },
+      {
+        "vocabulary": "https://triplydb.com/academy/pokemon/vocab/",
+        "class": "https://triplydb.com/academy/pokemon/vocab/fighting",
+        "usageCount": 1
+      },
+      {
+        "vocabulary": "https://triplydb.com/academy/pokemon/vocab/",
+        "class": "https://triplydb.com/academy/pokemon/vocab/fire",
+        "usageCount": 1
+      },
+      {
+        "vocabulary": "https://triplydb.com/academy/pokemon/vocab/",
+        "class": "https://triplydb.com/academy/pokemon/vocab/flying",
+        "usageCount": 1
+      },
+      {
+        "vocabulary": "https://triplydb.com/academy/pokemon/vocab/",
+        "class": "https://triplydb.com/academy/pokemon/vocab/ghost",
+        "usageCount": 1
+      },
+      {
+        "vocabulary": "https://triplydb.com/academy/pokemon/vocab/",
+        "class": "https://triplydb.com/academy/pokemon/vocab/grass",
+        "usageCount": 1
+      },
+      {
+        "vocabulary": "https://triplydb.com/academy/pokemon/vocab/",
+        "class": "https://triplydb.com/academy/pokemon/vocab/ground",
+        "usageCount": 1
+      },
+      {
+        "vocabulary": "https://triplydb.com/academy/pokemon/vocab/",
+        "class": "https://triplydb.com/academy/pokemon/vocab/ice",
+        "usageCount": 1
+      },
+      {
+        "vocabulary": "https://triplydb.com/academy/pokemon/vocab/",
+        "class": "https://triplydb.com/academy/pokemon/vocab/normal",
+        "usageCount": 1
+      },
+      {
+        "vocabulary": "https://triplydb.com/academy/pokemon/vocab/",
+        "class": "https://triplydb.com/academy/pokemon/vocab/poison",
+        "usageCount": 1
+      },
+      {
+        "vocabulary": "https://triplydb.com/academy/pokemon/vocab/",
+        "class": "https://triplydb.com/academy/pokemon/vocab/psychic",
+        "usageCount": 1
+      },
+      {
+        "vocabulary": "https://triplydb.com/academy/pokemon/vocab/",
+        "class": "https://triplydb.com/academy/pokemon/vocab/rock",
+        "usageCount": 1
+      },
+      {
+        "vocabulary": "https://triplydb.com/academy/pokemon/vocab/",
+        "class": "https://triplydb.com/academy/pokemon/vocab/steel",
+        "usageCount": 1
+      },
+      {
+        "vocabulary": "https://triplydb.com/academy/pokemon/vocab/",
+        "class": "https://triplydb.com/academy/pokemon/vocab/water",
+        "usageCount": 1
+      },
+      {
+        "vocabulary": "http://www.w3.org/2002/07/owl#",
+        "class": "http://www.w3.org/2002/07/owl#Ontology",
+        "usageCount": 1
+      }
+    ],
+    "vps": [
+      {
+        "vocabulary": "https://triplydb.com/academy/pokemon/vocab/",
+        "property": "https://triplydb.com/academy/pokemon/vocab/description",
+        "usageCount": 2958
+      },
+      {
+        "vocabulary": "https://triplydb.com/academy/pokemon/vocab/",
+        "property": "https://triplydb.com/academy/pokemon/vocab/name",
+        "usageCount": 2958
+      },
+      {
+        "vocabulary": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+        "property": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+        "usageCount": 1889
+      },
+      {
+        "vocabulary": "http://www.w3.org/2000/01/rdf-schema#",
+        "property": "http://www.w3.org/2000/01/rdf-schema#label",
+        "usageCount": 1888
+      },
+      {
+        "vocabulary": "http://schema.org/",
+        "property": "http://schema.org/audio",
+        "usageCount": 986
+      },
+      {
+        "vocabulary": "http://schema.org/",
+        "property": "http://schema.org/contentUrl",
+        "usageCount": 986
+      },
+      {
+        "vocabulary": "http://schema.org/",
+        "property": "http://schema.org/encodingFormat",
+        "usageCount": 986
+      },
+      {
+        "vocabulary": "http://www.w3.org/2002/07/owl#",
+        "property": "http://www.w3.org/2002/07/owl#sameAs",
+        "usageCount": 918
+      },
+      {
+        "vocabulary": "https://triplydb.com/academy/pokemon/vocab/",
+        "property": "https://triplydb.com/academy/pokemon/vocab/type",
+        "usageCount": 716
+      },
+      {
+        "vocabulary": "http://open.vocab.org/terms/",
+        "property": "http://open.vocab.org/terms/canonicalUri",
+        "usageCount": 493
+      },
+      {
+        "vocabulary": "http://xmlns.com/foaf/0.1/",
+        "property": "http://xmlns.com/foaf/0.1/depiction",
+        "usageCount": 493
+      },
+      {
+        "vocabulary": "http://xmlns.com/foaf/0.1/",
+        "property": "http://xmlns.com/foaf/0.1/isPrimaryTopicOf",
+        "usageCount": 493
+      },
+      {
+        "vocabulary": "https://triplydb.com/academy/pokemon/vocab/",
+        "property": "https://triplydb.com/academy/pokemon/vocab/baseAttack",
+        "usageCount": 493
+      },
+      {
+        "vocabulary": "https://triplydb.com/academy/pokemon/vocab/",
+        "property": "https://triplydb.com/academy/pokemon/vocab/baseDefense",
+        "usageCount": 493
+      },
+      {
+        "vocabulary": "https://triplydb.com/academy/pokemon/vocab/",
+        "property": "https://triplydb.com/academy/pokemon/vocab/baseExp",
+        "usageCount": 493
+      },
+      {
+        "vocabulary": "https://triplydb.com/academy/pokemon/vocab/",
+        "property": "https://triplydb.com/academy/pokemon/vocab/baseHP",
+        "usageCount": 493
+      },
+      {
+        "vocabulary": "https://triplydb.com/academy/pokemon/vocab/",
+        "property": "https://triplydb.com/academy/pokemon/vocab/baseSpAtk",
+        "usageCount": 493
+      },
+      {
+        "vocabulary": "https://triplydb.com/academy/pokemon/vocab/",
+        "property": "https://triplydb.com/academy/pokemon/vocab/baseSpDef",
+        "usageCount": 493
+      },
+      {
+        "vocabulary": "https://triplydb.com/academy/pokemon/vocab/",
+        "property": "https://triplydb.com/academy/pokemon/vocab/baseSpeed",
+        "usageCount": 493
+      },
+      {
+        "vocabulary": "https://triplydb.com/academy/pokemon/vocab/",
+        "property": "https://triplydb.com/academy/pokemon/vocab/colour",
+        "usageCount": 493
+      },
+      {
+        "vocabulary": "https://triplydb.com/academy/pokemon/vocab/",
+        "property": "https://triplydb.com/academy/pokemon/vocab/cry",
+        "usageCount": 493
+      },
+      {
+        "vocabulary": "https://triplydb.com/academy/pokemon/vocab/",
+        "property": "https://triplydb.com/academy/pokemon/vocab/effortAttack",
+        "usageCount": 493
+      },
+      {
+        "vocabulary": "https://triplydb.com/academy/pokemon/vocab/",
+        "property": "https://triplydb.com/academy/pokemon/vocab/effortDefense",
+        "usageCount": 493
+      },
+      {
+        "vocabulary": "https://triplydb.com/academy/pokemon/vocab/",
+        "property": "https://triplydb.com/academy/pokemon/vocab/effortHP",
+        "usageCount": 493
+      },
+      {
+        "vocabulary": "https://triplydb.com/academy/pokemon/vocab/",
+        "property": "https://triplydb.com/academy/pokemon/vocab/effortSpAtk",
+        "usageCount": 493
+      },
+      {
+        "vocabulary": "https://triplydb.com/academy/pokemon/vocab/",
+        "property": "https://triplydb.com/academy/pokemon/vocab/effortSpDef",
+        "usageCount": 493
+      },
+      {
+        "vocabulary": "https://triplydb.com/academy/pokemon/vocab/",
+        "property": "https://triplydb.com/academy/pokemon/vocab/effortSpeed",
+        "usageCount": 493
+      },
+      {
+        "vocabulary": "https://triplydb.com/academy/pokemon/vocab/",
+        "property": "https://triplydb.com/academy/pokemon/vocab/femaleRatio",
+        "usageCount": 493
+      },
+      {
+        "vocabulary": "https://triplydb.com/academy/pokemon/vocab/",
+        "property": "https://triplydb.com/academy/pokemon/vocab/genderThreshold",
+        "usageCount": 493
+      },
+      {
+        "vocabulary": "https://triplydb.com/academy/pokemon/vocab/",
+        "property": "https://triplydb.com/academy/pokemon/vocab/happiness",
+        "usageCount": 493
+      },
+      {
+        "vocabulary": "https://triplydb.com/academy/pokemon/vocab/",
+        "property": "https://triplydb.com/academy/pokemon/vocab/length",
+        "usageCount": 493
+      },
+      {
+        "vocabulary": "https://triplydb.com/academy/pokemon/vocab/",
+        "property": "https://triplydb.com/academy/pokemon/vocab/maleRatio",
+        "usageCount": 493
+      },
+      {
+        "vocabulary": "https://triplydb.com/academy/pokemon/vocab/",
+        "property": "https://triplydb.com/academy/pokemon/vocab/nationalNumber",
+        "usageCount": 493
+      },
+      {
+        "vocabulary": "https://triplydb.com/academy/pokemon/vocab/",
+        "property": "https://triplydb.com/academy/pokemon/vocab/rareness",
+        "usageCount": 493
+      },
+      {
+        "vocabulary": "https://triplydb.com/academy/pokemon/vocab/",
+        "property": "https://triplydb.com/academy/pokemon/vocab/species",
+        "usageCount": 493
+      },
+      {
+        "vocabulary": "https://triplydb.com/academy/pokemon/vocab/",
+        "property": "https://triplydb.com/academy/pokemon/vocab/stepsToHatch",
+        "usageCount": 493
+      },
+      {
+        "vocabulary": "https://triplydb.com/academy/pokemon/vocab/",
+        "property": "https://triplydb.com/academy/pokemon/vocab/weight",
+        "usageCount": 493
+      },
+      {
+        "vocabulary": "https://triplydb.com/academy/pokemon/vocab/",
+        "property": "https://triplydb.com/academy/pokemon/vocab/hoennNumber",
+        "usageCount": 386
+      },
+      {
+        "vocabulary": "https://triplydb.com/academy/pokemon/vocab/",
+        "property": "https://triplydb.com/academy/pokemon/vocab/sinnohNumber",
+        "usageCount": 151
+      },
+      {
+        "vocabulary": "http://www.w3.org/2000/01/rdf-schema#",
+        "property": "http://www.w3.org/2000/01/rdf-schema#isDefinedBy",
+        "usageCount": 37
+      },
+      {
+        "vocabulary": "http://www.w3.org/2000/01/rdf-schema#",
+        "property": "http://www.w3.org/2000/01/rdf-schema#comment",
+        "usageCount": 35
+      },
+      {
+        "vocabulary": "http://www.w3.org/2000/01/rdf-schema#",
+        "property": "http://www.w3.org/2000/01/rdf-schema#domain",
+        "usageCount": 31
+      },
+      {
+        "vocabulary": "http://www.w3.org/2000/01/rdf-schema#",
+        "property": "http://www.w3.org/2000/01/rdf-schema#range",
+        "usageCount": 31
+      },
+      {
+        "vocabulary": "http://rdfs.org/ns/void#",
+        "property": "http://rdfs.org/ns/void#exampleResource",
+        "usageCount": 5
+      },
+      {
+        "vocabulary": "http://schemas.talis.com/2005/dir/schema#",
+        "property": "http://schemas.talis.com/2005/dir/schema#etag",
+        "usageCount": 3
+      },
+      {
+        "vocabulary": "http://purl.org/dc/terms/",
+        "property": "http://purl.org/dc/terms/title",
+        "usageCount": 2
+      },
+      {
+        "vocabulary": "http://rdfs.org/ns/void#",
+        "property": "http://rdfs.org/ns/void#source",
+        "usageCount": 1
+      },
+      {
+        "vocabulary": "http://purl.org/dc/terms/",
+        "property": "http://purl.org/dc/terms/creator",
+        "usageCount": 1
+      },
+      {
+        "vocabulary": "http://purl.org/dc/terms/",
+        "property": "http://purl.org/dc/terms/description",
+        "usageCount": 1
+      }
+    ],
+    "distinct_vocabularies": 10,
+    "blank_nodes": {
+      "blankNodeCount": 0
+    },
+    "class_hierarchy_depth": 0,
+    "property_hierarchy_depth": 0,
+    "vocabulary_network": {
+      "graph_metrics": {
+        "number_of_nodes": 17,
+        "number_of_edges": 18,
+        "is_directed": true,
+        "is_connected": false,
+        "number_strongly_connected_components": 16,
+        "number_weakly_connected_components": 2
+      },
+      "centralities": {
+        "closeness": {
+          "https://triplydb.com/academy/pokemon/id/type/": 0.16666666666666666,
+          "http://www.upokecenter.com/dexws/": 0.14285714285714285,
+          "https://triplydb.com/academy/pokemon/vocab/": 0.125,
+          "https://triplydb.com/academy/pokemon/id/species/": 0.11249999999999999,
+          "http://dbpedia.org/resource/": 0.09375,
+          "http://rdf.freebase.com/ns/": 0.09375,
+          "https://triplydb.com/academy/pokemon/.well-known/genid/": 0.09375,
+          "https://triplydb.com/academy/pokemon/id/pokemon/": 0.09375,
+          "http://rdfs.org/ns/void#": 0.08333333333333333,
+          "http://schema.org/": 0.08333333333333333,
+          "http://www.w3.org/2001/XMLSchema#": 0.08333333333333333,
+          "http://www.w3.org/2002/07/owl#": 0.08333333333333333,
+          "http://kierdavis.indefero.net/p/schemamaker/": 0.0625,
+          "http://www.w3.org/1999/02/22-rdf-syntax-ns#": 0.0625,
+          "http://www.w3.org/2000/01/rdf-schema#": 0.0625,
+          "http://purl.org/dc/terms/": 0.0,
+          "http://xmlns.com/foaf/0.1/": 0.0
+        },
+        "betweenness": {
+          "http://www.w3.org/1999/02/22-rdf-syntax-ns#": 0.03333333333333333,
+          "http://rdfs.org/ns/void#": 0.01875,
+          "http://www.w3.org/2002/07/owl#": 0.016666666666666666,
+          "https://triplydb.com/academy/pokemon/vocab/": 0.014583333333333334,
+          "http://schema.org/": 0.008333333333333333,
+          "http://www.w3.org/2000/01/rdf-schema#": 0.004166666666666667,
+          "http://dbpedia.org/resource/": 0.0,
+          "http://kierdavis.indefero.net/p/schemamaker/": 0.0,
+          "http://purl.org/dc/terms/": 0.0,
+          "http://rdf.freebase.com/ns/": 0.0,
+          "http://www.upokecenter.com/dexws/": 0.0,
+          "http://www.w3.org/2001/XMLSchema#": 0.0,
+          "http://xmlns.com/foaf/0.1/": 0.0,
+          "https://triplydb.com/academy/pokemon/.well-known/genid/": 0.0,
+          "https://triplydb.com/academy/pokemon/id/pokemon/": 0.0,
+          "https://triplydb.com/academy/pokemon/id/species/": 0.0,
+          "https://triplydb.com/academy/pokemon/id/type/": 0.0
+        }
+      }
+    },
+    "internal_links": 2271,
+    "external_links": 1441,
+    "total_out_degree": 28773,
+    "total_in_degree": 5601,
+    "per_graph_metrics": {
+      "triples": {
+        "https://triplydb.com/academy/pokemon/graphs/data": 28588,
+        "https://triplydb.com/academy/pokemon/graphs/vocab": 185
+      },
+      "subjects": {
+        "https://triplydb.com/academy/pokemon/graphs/data": 1861,
+        "https://triplydb.com/academy/pokemon/graphs/vocab": 31
+      },
+      "predicates": {
+        "https://triplydb.com/academy/pokemon/graphs/data": 47,
+        "https://triplydb.com/academy/pokemon/graphs/vocab": 6
+      },
+      "objects": {
+        "https://triplydb.com/academy/pokemon/graphs/data": 13570,
+        "https://triplydb.com/academy/pokemon/graphs/vocab": 73
+      },
+      "literals": {
+        "https://triplydb.com/academy/pokemon/graphs/data": 23111,
+        "https://triplydb.com/academy/pokemon/graphs/vocab": 61
+      }
+    },
+    "concept_hierarchy_depth": 0,
+    "vocabularies": [
+      "http://open.vocab.org/terms/",
+      "http://purl.org/dc/terms/",
+      "http://rdfs.org/ns/void#",
+      "http://schema.org/",
+      "http://schemas.talis.com/2005/dir/schema#",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+      "http://www.w3.org/2000/01/rdf-schema#",
+      "http://www.w3.org/2002/07/owl#",
+      "http://xmlns.com/foaf/0.1/",
+      "https://triplydb.com/academy/pokemon/vocab/"
+    ]
+  }
+}

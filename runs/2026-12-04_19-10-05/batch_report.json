@@ -1,0 +1,47 @@
+[
+  {
+    "batch_number": 1,
+    "batch_size": 100000,
+    "memory_usage_gb": 0.40273284912109375,
+    "actual_overhead_gb": 0.40273284912109375,
+    "overhead_per_triple_gb": 4.027328491210937e-06,
+    "total_memory_gb": 1.1876411437988281,
+    "timestamp": "2026-12-04T19:10:19.907831",
+    "processing_time": 1.341365098953247,
+    "emergency_mode": false,
+    "triples_per_sec": 74550.9183726611,
+    "spilled_to_disk": false,
+    "current_batch_size": 120000,
+    "memory_pressure": 0.40273284912109375
+  },
+  {
+    "batch_number": 2,
+    "batch_size": 120000,
+    "memory_usage_gb": 0.4647712707519531,
+    "actual_overhead_gb": 0.062038421630859375,
+    "overhead_per_triple_gb": 5.169868469238282e-07,
+    "total_memory_gb": 1.2496795654296875,
+    "timestamp": "2026-12-04T19:10:27.577296",
+    "processing_time": 1.8665168285369873,
+    "emergency_mode": false,
+    "triples_per_sec": 64290.87494167324,
+    "spilled_to_disk": false,
+    "current_batch_size": 125000,
+    "memory_pressure": 0.4647712707519531
+  },
+  {
+    "batch_number": 3,
+    "batch_size": 596,
+    "memory_usage_gb": 0.22130584716796875,
+    "actual_overhead_gb": 0,
+    "overhead_per_triple_gb": 0.0,
+    "total_memory_gb": 1.0071945190429688,
+    "timestamp": "2026-12-04T19:10:28.026575",
+    "processing_time": 0.021717309951782227,
+    "emergency_mode": false,
+    "triples_per_sec": 27443.546245979207,
+    "spilled_to_disk": false,
+    "current_batch_size": 125000,
+    "memory_pressure": 0.22130584716796875
+  }
+]

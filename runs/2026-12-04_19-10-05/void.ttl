@@ -1,0 +1,538 @@
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix myvoid: <http://example.org/void-extensions#> .
+@prefix odrl: <http://www.w3.org/ns/odrl/2/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix void: <http://rdfs.org/ns/void#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://example.org/dataset> a void:Dataset ;
+    myvoid:blankNodeCount 6925 ;
+    myvoid:classHierarchyDepth 0 ;
+    myvoid:conceptHierarchyDepth 6 ;
+    myvoid:distinctVocabularies 17 ;
+    myvoid:externalLinks 6308 ;
+    myvoid:internalLinks 92291 ;
+    myvoid:literals 69154 ;
+    myvoid:propertyHierarchyDepth 0 ;
+    myvoid:totalInDegree 144517 ;
+    myvoid:totalOutDegree 204334 ;
+    myvoid:vocabularyCentralityObservation [ a myvoid:VocabularyCentrality ;
+            myvoid:betweennessCentrality 0.000000 ;
+            myvoid:closenessCentrality 0.000000 ;
+            myvoid:vocabulary <http://data.semanticweb.org/conference/ekaw/> ],
+        [ a myvoid:VocabularyCentrality ;
+            myvoid:betweennessCentrality 0.000000 ;
+            myvoid:closenessCentrality 0.000000 ;
+            myvoid:vocabulary <http://dalicc.net/licenselibrary/> ],
+        [ a myvoid:VocabularyCentrality ;
+            myvoid:betweennessCentrality 0.000000 ;
+            myvoid:closenessCentrality 0.000000 ;
+            myvoid:vocabulary <http://data.semanticweb.org/conference/> ],
+        [ a myvoid:VocabularyCentrality ;
+            myvoid:betweennessCentrality 0.000000 ;
+            myvoid:closenessCentrality 0.004790 ;
+            myvoid:vocabulary <http://dalicc.net/ns#> ],
+        [ a myvoid:VocabularyCentrality ;
+            myvoid:betweennessCentrality 0.000000 ;
+            myvoid:closenessCentrality 0.003422 ;
+            myvoid:vocabulary <http://www.nationalarchives.gov.uk/doc/non-commercial-government-licence/version/2/> ],
+        [ a myvoid:VocabularyCentrality ;
+            myvoid:betweennessCentrality 0.000000 ;
+            myvoid:closenessCentrality 0.003422 ;
+            myvoid:vocabulary <http://opensource.org/licenses/> ],
+        [ a myvoid:VocabularyCentrality ;
+            myvoid:betweennessCentrality 0.000000 ;
+            myvoid:closenessCentrality 0.005346 ;
+            myvoid:vocabulary <https://w3id.org/scholarlydata/person/> ],
+        [ a myvoid:VocabularyCentrality ;
+            myvoid:betweennessCentrality 0.000000 ;
+            myvoid:closenessCentrality 0.000000 ;
+            myvoid:vocabulary <http://creativecommons.org/ns#> ],
+        [ a myvoid:VocabularyCentrality ;
+            myvoid:betweennessCentrality 0.000000 ;
+            myvoid:closenessCentrality 0.003422 ;
+            myvoid:vocabulary <http://www.apache.org/licenses/> ] ;
+    void:classPartition [ a void:Dataset ;
+            myvoid:classUsageCount 926 ;
+            void:class <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#List> ],
+        [ a void:Dataset ;
+            myvoid:classUsageCount 4068 ;
+            void:class <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#Person> ],
+        [ a void:Dataset ;
+            myvoid:classUsageCount 209 ;
+            void:class <https://schema.coypu.org/global#InternationalOrganization> ],
+        [ a void:Dataset ;
+            myvoid:classUsageCount 3681 ;
+            void:class <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#RoleDuringEvent> ],
+        [ a void:Dataset ;
+            myvoid:classUsageCount 12 ;
+            void:class <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#Meal> ],
+        [ a void:Dataset ;
+            myvoid:classUsageCount 3112 ;
+            void:class odrl:Permission ],
+        [ a void:Dataset ;
+            myvoid:classUsageCount 40 ;
+            void:class <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#Track> ],
+        [ a void:Dataset ;
+            myvoid:classUsageCount 979 ;
+            void:class odrl:Prohibition ],
+        [ a void:Dataset ;
+            myvoid:classUsageCount 12 ;
+            void:class <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#Break> ],
+        [ a void:Dataset ;
+            myvoid:classUsageCount 258 ;
+            void:class <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#OrganisedEvent> ],
+        [ a void:Dataset ;
+            myvoid:classUsageCount 879 ;
+            void:class <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#InProceedings> ],
+        [ a void:Dataset ;
+            myvoid:classUsageCount 18 ;
+            void:class <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#AcademicEvent> ],
+        [ a void:Dataset ;
+            myvoid:classUsageCount 35 ;
+            void:class <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#SocialEvent> ],
+        [ a void:Dataset ;
+            myvoid:classUsageCount 2 ;
+            void:class <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#PublishingRole> ],
+        [ a void:Dataset ;
+            myvoid:classUsageCount 306 ;
+            void:class <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#Talk> ],
+        [ a void:Dataset ;
+            myvoid:classUsageCount 8 ;
+            void:class foaf:Person ],
+        [ a void:Dataset ;
+            myvoid:classUsageCount 7 ;
+            void:class <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#Conference> ],
+        [ a void:Dataset ;
+            myvoid:classUsageCount 84 ;
+            void:class <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#Session> ],
+        [ a void:Dataset ;
+            myvoid:classUsageCount 4445 ;
+            void:class <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#AffiliationDuringEvent> ],
+        [ a void:Dataset ;
+            myvoid:classUsageCount 343 ;
+            void:class odrl:AssetCollection ],
+        [ a void:Dataset ;
+            myvoid:classUsageCount 13 ;
+            void:class <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#Tutorial> ],
+        [ a void:Dataset ;
+            myvoid:classUsageCount 5 ;
+            void:class void:Dataset ],
+        [ a void:Dataset ;
+            myvoid:classUsageCount 2490 ;
+            void:class odrl:Duty ],
+        [ a void:Dataset ;
+            myvoid:classUsageCount 10884 ;
+            void:class skos:Concept ],
+        [ a void:Dataset ;
+            myvoid:classUsageCount 3328 ;
+            void:class <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#ListItem> ],
+        [ a void:Dataset ;
+            myvoid:classUsageCount 5 ;
+            void:class <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#Panel> ],
+        [ a void:Dataset ;
+            myvoid:classUsageCount 78 ;
+            void:class <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#Workshop> ],
+        [ a void:Dataset ;
+            myvoid:classUsageCount 5 ;
+            void:class <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#Proceedings> ],
+        [ a void:Dataset ;
+            myvoid:classUsageCount 2388 ;
+            void:class <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#Organisation> ],
+        [ a void:Dataset ;
+            myvoid:classUsageCount 344 ;
+            void:class odrl:Set ] ;
+    void:classes 30 ;
+    void:distinctObjects 80866 ;
+    void:distinctSubjects 36429 ;
+    void:properties 87 ;
+    void:propertyPartition [ a void:Dataset ;
+            void:property owl:sameAs ;
+            void:triples 4440 ],
+        [ a void:Dataset ;
+            void:property <http://creativecommons.org/ns#jurisdiction> ;
+            void:triples 344 ],
+        [ a void:Dataset ;
+            void:property <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#isSeriesOf> ;
+            void:triples 5 ],
+        [ a void:Dataset ;
+            void:property skos:broader ;
+            void:triples 10108 ],
+        [ a void:Dataset ;
+            void:property odrl:target ;
+            void:triples 344 ],
+        [ a void:Dataset ;
+            void:property <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#hasLastItem> ;
+            void:triples 879 ],
+        [ a void:Dataset ;
+            void:property dc:creator ;
+            void:triples 3328 ],
+        [ a void:Dataset ;
+            void:property dcterms:created ;
+            void:triples 5 ],
+        [ a void:Dataset ;
+            void:property rdfs:label ;
+            void:triples 17385 ],
+        [ a void:Dataset ;
+            void:property <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#isSubEventOf> ;
+            void:triples 1242 ],
+        [ a void:Dataset ;
+            void:property <http://creativecommons.org/ns#legalcode> ;
+            void:triples 340 ],
+        [ a void:Dataset ;
+            void:property <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#hasPart> ;
+            void:triples 879 ],
+        [ a void:Dataset ;
+            void:property odrl:permission ;
+            void:triples 3112 ],
+        [ a void:Dataset ;
+            void:property foaf:name ;
+            void:triples 8 ],
+        [ a void:Dataset ;
+            void:property dcterms:creator ;
+            void:triples 8 ],
+        [ a void:Dataset ;
+            void:property <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#startDate> ;
+            void:triples 607 ],
+        [ a void:Dataset ;
+            void:property skos:closeMatch ;
+            void:triples 7768 ],
+        [ a void:Dataset ;
+            void:property <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#isProceedingsOf> ;
+            void:triples 5 ],
+        [ a void:Dataset ;
+            void:property <https://schema.coypu.org/global#memberOf> ;
+            void:triples 4771 ],
+        [ a void:Dataset ;
+            void:property <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#hasItem> ;
+            void:triples 3328 ],
+        [ a void:Dataset ;
+            void:property <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#isEventRelatedTo> ;
+            void:triples 306 ],
+        [ a void:Dataset ;
+            void:property <http://www.w3.org/2002/12/cal/icaltzd#dtend> ;
+            void:triples 2 ],
+        [ a void:Dataset ;
+            void:property skos:notation ;
+            void:triples 10884 ],
+        [ a void:Dataset ;
+            void:property odrl:prohibition ;
+            void:triples 979 ],
+        [ a void:Dataset ;
+            void:property <http://schema.org/startDate> ;
+            void:triples 2 ],
+        [ a void:Dataset ;
+            void:property foaf:img ;
+            void:triples 286 ],
+        [ a void:Dataset ;
+            void:property foaf:familyName ;
+            void:triples 8 ],
+        [ a void:Dataset ;
+            void:property <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#endDate> ;
+            void:triples 607 ],
+        [ a void:Dataset ;
+            void:property foaf:logo ;
+            void:triples 295 ],
+        [ a void:Dataset ;
+            void:property <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#during> ;
+            void:triples 8126 ],
+        [ a void:Dataset ;
+            void:property <http://creativecommons.org/ns#attributionName> ;
+            void:triples 34 ],
+        [ a void:Dataset ;
+            void:property <http://dalicc.net/ns#WarrantyOrLiabilityAcceptance> ;
+            void:triples 3 ],
+        [ a void:Dataset ;
+            void:property <http://dalicc.net/ns#LiabilityLimitation> ;
+            void:triples 302 ],
+        [ a void:Dataset ;
+            void:property <http://dalicc.net/ns#WarrantyDisclaimer> ;
+            void:triples 326 ],
+        [ a void:Dataset ;
+            void:property <http://creativecommons.org/ns#License> ;
+            void:triples 2 ],
+        [ a void:Dataset ;
+            void:property <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#description> ;
+            void:triples 591 ],
+        [ a void:Dataset ;
+            void:property skos:prefLabel ;
+            void:triples 10884 ],
+        [ a void:Dataset ;
+            void:property skos:altLabel ;
+            void:triples 373 ],
+        [ a void:Dataset ;
+            void:property <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#abstract> ;
+            void:triples 856 ],
+        [ a void:Dataset ;
+            void:property dcterms:title ;
+            void:triples 350 ],
+        [ a void:Dataset ;
+            void:property <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#isHeldBy> ;
+            void:triples 3681 ],
+        [ a void:Dataset ;
+            void:property <http://rdf-vocabulary.ddialliance.org/xkos#depth> ;
+            void:triples 5522 ],
+        [ a void:Dataset ;
+            void:property <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#givenName> ;
+            void:triples 1002 ],
+        [ a void:Dataset ;
+            void:property <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#hasProceedings> ;
+            void:triples 5 ],
+        [ a void:Dataset ;
+            void:property dcterms:publisher ;
+            void:triples 341 ],
+        [ a void:Dataset ;
+            void:property <http://schema.org/endDate> ;
+            void:triples 2 ],
+        [ a void:Dataset ;
+            void:property <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#keyword> ;
+            void:triples 2805 ],
+        [ a void:Dataset ;
+            void:property <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#withRole> ;
+            void:triples 3681 ],
+        [ a void:Dataset ;
+            void:property dcterms:hasVersion ;
+            void:triples 2 ],
+        [ a void:Dataset ;
+            void:property <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#location> ;
+            void:triples 214 ],
+        [ a void:Dataset ;
+            void:property <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#hasSubEvent> ;
+            void:triples 1242 ],
+        [ a void:Dataset ;
+            void:property rdf:type ;
+            void:triples 38964 ],
+        [ a void:Dataset ;
+            void:property rdfs:sameAs ;
+            void:triples 344 ],
+        [ a void:Dataset ;
+            void:property foaf:givenname ;
+            void:triples 7 ],
+        [ a void:Dataset ;
+            void:property dcterms:source ;
+            void:triples 52 ],
+        [ a void:Dataset ;
+            void:property odrl:duty ;
+            void:triples 2490 ],
+        [ a void:Dataset ;
+            void:property <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#hasContent> ;
+            void:triples 3328 ],
+        [ a void:Dataset ;
+            void:property <http://dalicc.net/ns#additionalClauses> ;
+            void:triples 8 ],
+        [ a void:Dataset ;
+            void:property <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#withDocument> ;
+            void:triples 1521 ],
+        [ a void:Dataset ;
+            void:property <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#isAffiliationOf> ;
+            void:triples 4445 ],
+        [ a void:Dataset ;
+            void:property odrl:action ;
+            void:triples 6581 ],
+        [ a void:Dataset ;
+            void:property <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#acronym> ;
+            void:triples 5 ],
+        [ a void:Dataset ;
+            void:property <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#title> ;
+            void:triples 879 ],
+        [ a void:Dataset ;
+            void:property foaf:mbox_sha1sum ;
+            void:triples 4226 ],
+        [ a void:Dataset ;
+            void:property <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#hasSeries> ;
+            void:triples 5 ],
+        [ a void:Dataset ;
+            void:property <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#hasAffiliation> ;
+            void:triples 4445 ],
+        [ a void:Dataset ;
+            void:property <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#previous> ;
+            void:triples 2449 ],
+        [ a void:Dataset ;
+            void:property skos:inScheme ;
+            void:triples 10884 ],
+        [ a void:Dataset ;
+            void:property <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#withOrganisation> ;
+            void:triples 4445 ],
+        [ a void:Dataset ;
+            void:property <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#isPartOf> ;
+            void:triples 879 ],
+        [ a void:Dataset ;
+            void:property <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#familyName> ;
+            void:triples 1005 ],
+        [ a void:Dataset ;
+            void:property <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#hasFirstItem> ;
+            void:triples 879 ],
+        [ a void:Dataset ;
+            void:property <http://www.w3.org/2002/12/cal/icaltzd#dtstart> ;
+            void:triples 2 ],
+        [ a void:Dataset ;
+            void:property <http://dalicc.net/ns#PromotionSpecification> ;
+            void:triples 1 ],
+        [ a void:Dataset ;
+            void:property <http://www.w3.org/2002/12/cal/icaltzd#location> ;
+            void:triples 2 ],
+        [ a void:Dataset ;
+            void:property prov:hadPrimarySource ;
+            void:triples 5 ],
+        [ a void:Dataset ;
+            void:property dcterms:alternative ;
+            void:triples 3297 ],
+        [ a void:Dataset ;
+            void:property odrl:assignee ;
+            void:triples 2 ],
+        [ a void:Dataset ;
+            void:property <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#hasAuthorList> ;
+            void:triples 926 ],
+        [ a void:Dataset ;
+            void:property foaf:givenName ;
+            void:triples 1 ],
+        [ a void:Dataset ;
+            void:property dcterms:type ;
+            void:triples 373 ],
+        [ a void:Dataset ;
+            void:property <http://dalicc.net/ns#validityType> ;
+            void:triples 342 ],
+        [ a void:Dataset ;
+            void:property foaf:made ;
+            void:triples 2146 ],
+        [ a void:Dataset ;
+            void:property <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#holdsRole> ;
+            void:triples 3681 ],
+        [ a void:Dataset ;
+            void:property <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#name> ;
+            void:triples 6603 ],
+        [ a void:Dataset ;
+            void:property <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#relatesToEvent> ;
+            void:triples 306 ],
+        [ a void:Dataset ;
+            void:property <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#next> ;
+            void:triples 2449 ] ;
+    void:subset <http://example.org/graphs/cpa21_data>,
+        <http://example.org/graphs/cpc21-cpa21_mapping>,
+        <http://example.org/graphs/cpc21-isic4_mapping>,
+        <http://example.org/graphs/cpc21_data>,
+        <http://example.org/graphs/dalicc>,
+        <http://example.org/graphs/ekaw-2016-complete>,
+        <http://example.org/graphs/eswc-2017-complete>,
+        <http://example.org/graphs/international_organizations>,
+        <http://example.org/graphs/isic4-nace2_mapping>,
+        <http://example.org/graphs/isic4_data>,
+        <http://example.org/graphs/iswc-2017-complete>,
+        <http://example.org/graphs/iswc-2018-complete>,
+        <http://example.org/graphs/iswc-2019-complete> ;
+    void:triples 220596 ;
+    void:vocabulary <http://creativecommons.org/ns#>,
+        <http://dalicc.net/ns#>,
+        dc:,
+        dcterms:,
+        <http://rdf-vocabulary.ddialliance.org/xkos#>,
+        void:,
+        <http://schema.org/>,
+        rdf:,
+        rdfs:,
+        owl:,
+        <http://www.w3.org/2002/12/cal/icaltzd#>,
+        skos:,
+        odrl:,
+        prov:,
+        foaf:,
+        <https://schema.coypu.org/global#>,
+        <https://w3id.org/scholarlydata/ontology/conference-ontology.owl#> .
+
+<http://example.org/graphs/cpa21_data> a void:Dataset ;
+    myvoid:literals 16566 ;
+    void:distinctObjects 12223 ;
+    void:distinctSubjects 5522 ;
+    void:properties 6 ;
+    void:triples 33132 .
+
+<http://example.org/graphs/cpc21-cpa21_mapping> a void:Dataset ;
+    myvoid:literals 0 ;
+    void:distinctObjects 2905 ;
+    void:distinctSubjects 3216 ;
+    void:properties 1 ;
+    void:triples 4109 .
+
+<http://example.org/graphs/cpc21-isic4_mapping> a void:Dataset ;
+    myvoid:literals 0 ;
+    void:distinctObjects 374 ;
+    void:distinctSubjects 2446 ;
+    void:properties 1 ;
+    void:triples 2663 .
+
+<http://example.org/graphs/cpc21_data> a void:Dataset ;
+    myvoid:literals 9192 ;
+    void:distinctObjects 10067 ;
+    void:distinctSubjects 4596 ;
+    void:properties 5 ;
+    void:triples 22970 .
+
+<http://example.org/graphs/dalicc> a void:Dataset ;
+    myvoid:literals 4666 ;
+    void:distinctObjects 10500 ;
+    void:distinctSubjects 7268 ;
+    void:properties 28 ;
+    void:triples 27817 .
+
+<http://example.org/graphs/ekaw-2016-complete> a void:Dataset ;
+    myvoid:literals 3522 ;
+    void:distinctObjects 5235 ;
+    void:distinctSubjects 1933 ;
+    void:properties 47 ;
+    void:triples 11278 .
+
+<http://example.org/graphs/eswc-2017-complete> a void:Dataset ;
+    myvoid:literals 6965 ;
+    void:distinctObjects 8623 ;
+    void:distinctSubjects 3950 ;
+    void:properties 46 ;
+    void:triples 23053 .
+
+<http://example.org/graphs/international_organizations> a void:Dataset ;
+    myvoid:literals 582 ;
+    void:distinctObjects 1000 ;
+    void:distinctSubjects 436 ;
+    void:properties 5 ;
+    void:triples 5771 .
+
+<http://example.org/graphs/isic4-nace2_mapping> a void:Dataset ;
+    myvoid:literals 0 ;
+    void:distinctObjects 996 ;
+    void:distinctSubjects 766 ;
+    void:properties 1 ;
+    void:triples 996 .
+
+<http://example.org/graphs/isic4_data> a void:Dataset ;
+    myvoid:literals 1532 ;
+    void:distinctObjects 1355 ;
+    void:distinctSubjects 766 ;
+    void:properties 4 ;
+    void:triples 3064 .
+
+<http://example.org/graphs/iswc-2017-complete> a void:Dataset ;
+    myvoid:literals 8537 ;
+    void:distinctObjects 13278 ;
+    void:distinctSubjects 4999 ;
+    void:properties 45 ;
+    void:triples 28047 .
+
+<http://example.org/graphs/iswc-2018-complete> a void:Dataset ;
+    myvoid:literals 7459 ;
+    void:distinctObjects 11676 ;
+    void:distinctSubjects 4656 ;
+    void:properties 45 ;
+    void:triples 27644 .
+
+<http://example.org/graphs/iswc-2019-complete> a void:Dataset ;
+    myvoid:literals 10133 ;
+    void:distinctObjects 12404 ;
+    void:distinctSubjects 5016 ;
+    void:properties 48 ;
+    void:triples 30052 .
+

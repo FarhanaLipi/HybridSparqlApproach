@@ -1,0 +1,59 @@
+analysing
+
+data collection
+
+batch processing
+Report will be saved to: C:\Users\farih\Desktop\New folder\updated\code\runs\2026-12-04_20-11-34\batch_report.json
+Low memory pressure (22%), increasing batch size to 120000
+
+Batch 1 (Size: 10000 triples)
+Memory Usage: 0.22 GB
+Actual Overhead: 0.221 GB
+Per-Triple Overhead: 22.13 MB per 1k triples
+Total Memory (Client+Server): 0.89 GB
+Processing Time: 0.14s
+Processing Rate: 73.8k tps
+Memory Pressure: 22%
+Spilled to Disk: No
+Next Batch Size: 120,000
+Processed batch 1 (10,000 of 10,000 triples) | Memory: 0.22GB (22%) | Overhead: 226.6MB | Time: 0.14s | Rate: 73.8k tps | Next batch: 120,000
+Processed batch up to OFFSET 10000 (Batch size: 10000, Processed: 10000)
+Low memory pressure (22%), increasing batch size to 125000
+
+Batch 2 (Size: 10000 triples)
+Memory Usage: 0.22 GB
+Actual Overhead: 0.004 GB
+Per-Triple Overhead: 0.37 MB per 1k triples
+Total Memory (Client+Server): 0.89 GB
+Processing Time: 0.05s
+Processing Rate: 190.5k tps
+Memory Pressure: 22%
+Spilled to Disk: No
+Next Batch Size: 125,000
+Processed batch 2 (10,000 of 10,000 triples) | Memory: 0.22GB (22%) | Overhead: 3.8MB | Time: 0.05s | Rate: 190.5k tps | Next batch: 125,000
+Processed batch up to OFFSET 20000 (Batch size: 10000, Processed: 10000)
+Low memory pressure (22%), increasing batch size to 125000
+
+Batch 3 (Size: 8773 triples)
+Memory Usage: 0.22 GB
+Actual Overhead: 0.000 GB
+Per-Triple Overhead: 0.00 MB per 1k triples
+Total Memory (Client+Server): 0.89 GB
+Processing Time: 0.08s
+Processing Rate: 104.5k tps
+Memory Pressure: 22%
+Spilled to Disk: No
+Next Batch Size: 125,000
+Processed batch 3 (8,773 of 8,773 triples) | Memory: 0.22GB (22%) | Overhead: -0.5MB | Time: 0.08s | Rate: 104.5k tps | Next batch: 125,000
+Processed batch up to OFFSET 28773 (Batch size: 8773, Processed: 8773)
+Completeness check passed: 28,773 triples processed
+
+vocab network
+
+Saved C:\Users\farih\Desktop\New folder\updated\code\runs\2026-12-04_20-11-34\batch_report.json
+
+Metadata
+Data Cube creation completed!
+
+Analysis completed successfully!
+Cleanup completed. Exiting program.

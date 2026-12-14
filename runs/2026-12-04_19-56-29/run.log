@@ -1,0 +1,31 @@
+analysing
+
+data collection
+
+batch processing
+Report will be saved to: C:\Users\farih\Desktop\New folder\updated\code\runs\2026-12-04_19-56-29\batch_report.json
+Low memory pressure (30%), increasing batch size to 120000
+
+Batch 1 (Size: 43937 triples)
+Memory Usage: 0.30 GB
+Actual Overhead: 0.296 GB
+Per-Triple Overhead: 6.75 MB per 1k triples
+Total Memory (Client+Server): 0.98 GB
+Processing Time: 0.83s
+Processing Rate: 52.9k tps
+Memory Pressure: 30%
+Spilled to Disk: No
+Next Batch Size: 120,000
+Processed batch 1 (43,937 of 43,937 triples) | Memory: 0.30GB (30%) | Overhead: 303.5MB | Time: 0.83s | Rate: 52.9k tps | Next batch: 120,000
+Processed batch up to OFFSET 43937 (Batch size: 43937, Processed: 43937)
+Completeness check passed: 43,937 triples processed
+
+vocab network
+
+Saved C:\Users\farih\Desktop\New folder\updated\code\runs\2026-12-04_19-56-29\batch_report.json
+
+Metadata
+Data Cube creation completed!
+
+Analysis completed successfully!
+Cleanup completed. Exiting program.

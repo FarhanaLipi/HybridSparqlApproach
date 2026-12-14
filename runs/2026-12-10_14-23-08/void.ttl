@@ -1,0 +1,310 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix myvoid: <http://example.org/void-extensions#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix void: <http://rdfs.org/ns/void#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://example.org/dataset> a void:Dataset ;
+    myvoid:blankNodeCount 0 ;
+    myvoid:classHierarchyDepth 0 ;
+    myvoid:conceptHierarchyDepth 0 ;
+    myvoid:distinctVocabularies 10 ;
+    myvoid:externalLinks 1441 ;
+    myvoid:internalLinks 2271 ;
+    myvoid:literals 23172 ;
+    myvoid:propertyHierarchyDepth 0 ;
+    myvoid:totalInDegree 5601 ;
+    myvoid:totalOutDegree 28773 ;
+    myvoid:vocabularyCentralityObservation [ a myvoid:VocabularyCentrality ;
+            myvoid:betweennessCentrality 0.000000 ;
+            myvoid:closenessCentrality 0.112500 ;
+            myvoid:vocabulary <https://triplydb.com/academy/pokemon/id/species/> ],
+        [ a myvoid:VocabularyCentrality ;
+            myvoid:betweennessCentrality 0.008333 ;
+            myvoid:closenessCentrality 0.083333 ;
+            myvoid:vocabulary <http://schema.org/> ],
+        [ a myvoid:VocabularyCentrality ;
+            myvoid:betweennessCentrality 0.016667 ;
+            myvoid:closenessCentrality 0.083333 ;
+            myvoid:vocabulary owl: ],
+        [ a myvoid:VocabularyCentrality ;
+            myvoid:betweennessCentrality 0.018750 ;
+            myvoid:closenessCentrality 0.083333 ;
+            myvoid:vocabulary void: ],
+        [ a myvoid:VocabularyCentrality ;
+            myvoid:betweennessCentrality 0.000000 ;
+            myvoid:closenessCentrality 0.142857 ;
+            myvoid:vocabulary <http://www.upokecenter.com/dexws/> ],
+        [ a myvoid:VocabularyCentrality ;
+            myvoid:betweennessCentrality 0.014583 ;
+            myvoid:closenessCentrality 0.125000 ;
+            myvoid:vocabulary <https://triplydb.com/academy/pokemon/vocab/> ],
+        [ a myvoid:VocabularyCentrality ;
+            myvoid:betweennessCentrality 0.000000 ;
+            myvoid:closenessCentrality 0.166667 ;
+            myvoid:vocabulary <https://triplydb.com/academy/pokemon/id/type/> ],
+        [ a myvoid:VocabularyCentrality ;
+            myvoid:betweennessCentrality 0.000000 ;
+            myvoid:closenessCentrality 0.093750 ;
+            myvoid:vocabulary <http://dbpedia.org/resource/> ],
+        [ a myvoid:VocabularyCentrality ;
+            myvoid:betweennessCentrality 0.033333 ;
+            myvoid:closenessCentrality 0.062500 ;
+            myvoid:vocabulary rdf: ] ;
+    void:classPartition [ a void:Dataset ;
+            myvoid:classUsageCount 1 ;
+            void:class <https://triplydb.com/academy/pokemon/vocab/steel> ],
+        [ a void:Dataset ;
+            myvoid:classUsageCount 6 ;
+            void:class rdfs:Class ],
+        [ a void:Dataset ;
+            myvoid:classUsageCount 354 ;
+            void:class <https://triplydb.com/academy/pokemon/vocab/Species> ],
+        [ a void:Dataset ;
+            myvoid:classUsageCount 1 ;
+            void:class <https://triplydb.com/academy/pokemon/vocab/fighting> ],
+        [ a void:Dataset ;
+            myvoid:classUsageCount 1 ;
+            void:class <https://triplydb.com/academy/pokemon/vocab/ghost> ],
+        [ a void:Dataset ;
+            myvoid:classUsageCount 986 ;
+            void:class <http://schema.org/AudioObject> ],
+        [ a void:Dataset ;
+            myvoid:classUsageCount 1 ;
+            void:class <https://triplydb.com/academy/pokemon/vocab/bug> ],
+        [ a void:Dataset ;
+            myvoid:classUsageCount 493 ;
+            void:class <https://triplydb.com/academy/pokemon/vocab/Pokémon> ],
+        [ a void:Dataset ;
+            myvoid:classUsageCount 1 ;
+            void:class void:Dataset ],
+        [ a void:Dataset ;
+            myvoid:classUsageCount 1 ;
+            void:class <https://triplydb.com/academy/pokemon/vocab/rock> ],
+        [ a void:Dataset ;
+            myvoid:classUsageCount 3 ;
+            void:class owl:ObjectProperty ],
+        [ a void:Dataset ;
+            myvoid:classUsageCount 1 ;
+            void:class <https://triplydb.com/academy/pokemon/vocab/dark> ],
+        [ a void:Dataset ;
+            myvoid:classUsageCount 1 ;
+            void:class <https://triplydb.com/academy/pokemon/vocab/grass> ],
+        [ a void:Dataset ;
+            myvoid:classUsageCount 1 ;
+            void:class <https://triplydb.com/academy/pokemon/vocab/electric> ],
+        [ a void:Dataset ;
+            myvoid:classUsageCount 1 ;
+            void:class <https://triplydb.com/academy/pokemon/vocab/ground> ],
+        [ a void:Dataset ;
+            myvoid:classUsageCount 1 ;
+            void:class <https://triplydb.com/academy/pokemon/vocab/flying> ],
+        [ a void:Dataset ;
+            myvoid:classUsageCount 1 ;
+            void:class <https://triplydb.com/academy/pokemon/vocab/ice> ],
+        [ a void:Dataset ;
+            myvoid:classUsageCount 1 ;
+            void:class <https://triplydb.com/academy/pokemon/vocab/water> ],
+        [ a void:Dataset ;
+            myvoid:classUsageCount 1 ;
+            void:class owl:Ontology ],
+        [ a void:Dataset ;
+            myvoid:classUsageCount 28 ;
+            void:class owl:DatatypeProperty ],
+        [ a void:Dataset ;
+            myvoid:classUsageCount 1 ;
+            void:class <https://triplydb.com/academy/pokemon/vocab/psychic> ],
+        [ a void:Dataset ;
+            myvoid:classUsageCount 1 ;
+            void:class <https://triplydb.com/academy/pokemon/vocab/normal> ],
+        [ a void:Dataset ;
+            myvoid:classUsageCount 1 ;
+            void:class <https://triplydb.com/academy/pokemon/vocab/fire> ],
+        [ a void:Dataset ;
+            myvoid:classUsageCount 1 ;
+            void:class <https://triplydb.com/academy/pokemon/vocab/poison> ],
+        [ a void:Dataset ;
+            myvoid:classUsageCount 1 ;
+            void:class <https://triplydb.com/academy/pokemon/vocab/dragon> ] ;
+    void:classes 25 ;
+    void:distinctObjects 13640 ;
+    void:distinctSubjects 1892 ;
+    void:properties 49 ;
+    void:propertyPartition [ a void:Dataset ;
+            void:property <https://triplydb.com/academy/pokemon/vocab/femaleRatio> ;
+            void:triples 493 ],
+        [ a void:Dataset ;
+            void:property <https://triplydb.com/academy/pokemon/vocab/baseSpDef> ;
+            void:triples 493 ],
+        [ a void:Dataset ;
+            void:property rdfs:domain ;
+            void:triples 31 ],
+        [ a void:Dataset ;
+            void:property owl:sameAs ;
+            void:triples 918 ],
+        [ a void:Dataset ;
+            void:property void:exampleResource ;
+            void:triples 5 ],
+        [ a void:Dataset ;
+            void:property rdfs:label ;
+            void:triples 1888 ],
+        [ a void:Dataset ;
+            void:property rdfs:range ;
+            void:triples 31 ],
+        [ a void:Dataset ;
+            void:property rdf:type ;
+            void:triples 1889 ],
+        [ a void:Dataset ;
+            void:property <https://triplydb.com/academy/pokemon/vocab/weight> ;
+            void:triples 493 ],
+        [ a void:Dataset ;
+            void:property dcterms:title ;
+            void:triples 2 ],
+        [ a void:Dataset ;
+            void:property dcterms:description ;
+            void:triples 1 ],
+        [ a void:Dataset ;
+            void:property <http://schema.org/contentUrl> ;
+            void:triples 986 ],
+        [ a void:Dataset ;
+            void:property <https://triplydb.com/academy/pokemon/vocab/effortSpAtk> ;
+            void:triples 493 ],
+        [ a void:Dataset ;
+            void:property <https://triplydb.com/academy/pokemon/vocab/nationalNumber> ;
+            void:triples 493 ],
+        [ a void:Dataset ;
+            void:property foaf:depiction ;
+            void:triples 493 ],
+        [ a void:Dataset ;
+            void:property <https://triplydb.com/academy/pokemon/vocab/baseSpAtk> ;
+            void:triples 493 ],
+        [ a void:Dataset ;
+            void:property <https://triplydb.com/academy/pokemon/vocab/effortSpDef> ;
+            void:triples 493 ],
+        [ a void:Dataset ;
+            void:property <https://triplydb.com/academy/pokemon/vocab/effortDefense> ;
+            void:triples 493 ],
+        [ a void:Dataset ;
+            void:property <https://triplydb.com/academy/pokemon/vocab/name> ;
+            void:triples 2958 ],
+        [ a void:Dataset ;
+            void:property <http://schemas.talis.com/2005/dir/schema#etag> ;
+            void:triples 3 ],
+        [ a void:Dataset ;
+            void:property <http://open.vocab.org/terms/canonicalUri> ;
+            void:triples 493 ],
+        [ a void:Dataset ;
+            void:property <https://triplydb.com/academy/pokemon/vocab/effortSpeed> ;
+            void:triples 493 ],
+        [ a void:Dataset ;
+            void:property <http://schema.org/audio> ;
+            void:triples 986 ],
+        [ a void:Dataset ;
+            void:property <https://triplydb.com/academy/pokemon/vocab/species> ;
+            void:triples 493 ],
+        [ a void:Dataset ;
+            void:property <https://triplydb.com/academy/pokemon/vocab/happiness> ;
+            void:triples 493 ],
+        [ a void:Dataset ;
+            void:property <https://triplydb.com/academy/pokemon/vocab/baseExp> ;
+            void:triples 493 ],
+        [ a void:Dataset ;
+            void:property <https://triplydb.com/academy/pokemon/vocab/colour> ;
+            void:triples 493 ],
+        [ a void:Dataset ;
+            void:property <https://triplydb.com/academy/pokemon/vocab/baseSpeed> ;
+            void:triples 493 ],
+        [ a void:Dataset ;
+            void:property rdfs:comment ;
+            void:triples 35 ],
+        [ a void:Dataset ;
+            void:property <https://triplydb.com/academy/pokemon/vocab/baseDefense> ;
+            void:triples 493 ],
+        [ a void:Dataset ;
+            void:property <https://triplydb.com/academy/pokemon/vocab/type> ;
+            void:triples 716 ],
+        [ a void:Dataset ;
+            void:property <https://triplydb.com/academy/pokemon/vocab/baseHP> ;
+            void:triples 493 ],
+        [ a void:Dataset ;
+            void:property dcterms:creator ;
+            void:triples 1 ],
+        [ a void:Dataset ;
+            void:property <https://triplydb.com/academy/pokemon/vocab/effortHP> ;
+            void:triples 493 ],
+        [ a void:Dataset ;
+            void:property <https://triplydb.com/academy/pokemon/vocab/rareness> ;
+            void:triples 493 ],
+        [ a void:Dataset ;
+            void:property <https://triplydb.com/academy/pokemon/vocab/cry> ;
+            void:triples 493 ],
+        [ a void:Dataset ;
+            void:property <https://triplydb.com/academy/pokemon/vocab/description> ;
+            void:triples 2958 ],
+        [ a void:Dataset ;
+            void:property rdfs:isDefinedBy ;
+            void:triples 37 ],
+        [ a void:Dataset ;
+            void:property <https://triplydb.com/academy/pokemon/vocab/genderThreshold> ;
+            void:triples 493 ],
+        [ a void:Dataset ;
+            void:property <https://triplydb.com/academy/pokemon/vocab/stepsToHatch> ;
+            void:triples 493 ],
+        [ a void:Dataset ;
+            void:property <https://triplydb.com/academy/pokemon/vocab/baseAttack> ;
+            void:triples 493 ],
+        [ a void:Dataset ;
+            void:property <https://triplydb.com/academy/pokemon/vocab/sinnohNumber> ;
+            void:triples 151 ],
+        [ a void:Dataset ;
+            void:property void:source ;
+            void:triples 1 ],
+        [ a void:Dataset ;
+            void:property foaf:isPrimaryTopicOf ;
+            void:triples 493 ],
+        [ a void:Dataset ;
+            void:property <https://triplydb.com/academy/pokemon/vocab/length> ;
+            void:triples 493 ],
+        [ a void:Dataset ;
+            void:property <http://schema.org/encodingFormat> ;
+            void:triples 986 ],
+        [ a void:Dataset ;
+            void:property <https://triplydb.com/academy/pokemon/vocab/hoennNumber> ;
+            void:triples 386 ],
+        [ a void:Dataset ;
+            void:property <https://triplydb.com/academy/pokemon/vocab/effortAttack> ;
+            void:triples 493 ],
+        [ a void:Dataset ;
+            void:property <https://triplydb.com/academy/pokemon/vocab/maleRatio> ;
+            void:triples 493 ] ;
+    void:subset <https://triplydb.com/academy/pokemon/graphs/data>,
+        <https://triplydb.com/academy/pokemon/graphs/vocab> ;
+    void:triples 28773 ;
+    void:vocabulary <http://open.vocab.org/terms/>,
+        dcterms:,
+        void:,
+        <http://schema.org/>,
+        <http://schemas.talis.com/2005/dir/schema#>,
+        rdf:,
+        rdfs:,
+        owl:,
+        foaf:,
+        <https://triplydb.com/academy/pokemon/vocab/> .
+
+<https://triplydb.com/academy/pokemon/graphs/data> a void:Dataset ;
+    myvoid:literals 23111 ;
+    void:distinctObjects 13570 ;
+    void:distinctSubjects 1861 ;
+    void:properties 47 ;
+    void:triples 28588 .
+
+<https://triplydb.com/academy/pokemon/graphs/vocab> a void:Dataset ;
+    myvoid:literals 61 ;
+    void:distinctObjects 73 ;
+    void:distinctSubjects 31 ;
+    void:properties 6 ;
+    void:triples 185 .
+

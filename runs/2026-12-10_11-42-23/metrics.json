@@ -1,0 +1,462 @@
+{
+  "endpoint": "https://data.nobelprize.org/store/sparql",
+  "max_memory_mb": 1024,
+  "selected_graphs": [
+    "https://data.nobelprize.org/store/6",
+    "https://data.nobelprize.org/store/7"
+  ],
+  "metrics": {
+    "total_triples": 43937,
+    "unique_subjects": 4137,
+    "unique_predicates": 52,
+    "unique_objects": 19804,
+    "total_literals": 23434,
+    "distinct_classes": 16,
+    "vcs": [
+      {
+        "vocabulary": "http://dbpedia.org/ontology/",
+        "class": "http://dbpedia.org/ontology/Award",
+        "usageCount": 1658
+      },
+      {
+        "vocabulary": "http://data.nobelprize.org/terms/",
+        "class": "http://data.nobelprize.org/terms/LaureateAward",
+        "usageCount": 1022
+      },
+      {
+        "vocabulary": "http://data.nobelprize.org/terms/",
+        "class": "http://data.nobelprize.org/terms/Laureate",
+        "usageCount": 1003
+      },
+      {
+        "vocabulary": "http://dbpedia.org/ontology/",
+        "class": "http://dbpedia.org/ontology/City",
+        "usageCount": 988
+      },
+      {
+        "vocabulary": "http://xmlns.com/foaf/0.1/",
+        "class": "http://xmlns.com/foaf/0.1/Person",
+        "usageCount": 976
+      },
+      {
+        "vocabulary": "http://data.nobelprize.org/terms/",
+        "class": "http://data.nobelprize.org/terms/NobelPrize",
+        "usageCount": 636
+      },
+      {
+        "vocabulary": "http://dbpedia.org/ontology/",
+        "class": "http://dbpedia.org/ontology/University",
+        "usageCount": 349
+      },
+      {
+        "vocabulary": "http://dbpedia.org/ontology/",
+        "class": "http://dbpedia.org/ontology/Country",
+        "usageCount": 129
+      },
+      {
+        "vocabulary": "http://xmlns.com/foaf/0.1/",
+        "class": "http://xmlns.com/foaf/0.1/Organization",
+        "usageCount": 27
+      },
+      {
+        "vocabulary": "http://www.w3.org/ns/dcat#",
+        "class": "http://www.w3.org/ns/dcat#Distribution",
+        "usageCount": 3
+      },
+      {
+        "vocabulary": "http://www.w3.org/ns/dcat#",
+        "class": "http://www.w3.org/ns/dcat#Catalog",
+        "usageCount": 1
+      },
+      {
+        "vocabulary": "http://www.w3.org/ns/dcat#",
+        "class": "http://www.w3.org/ns/dcat#Dataset",
+        "usageCount": 1
+      },
+      {
+        "vocabulary": "http://purl.org/dc/terms/",
+        "class": "http://purl.org/dc/terms/PeriodOfTime",
+        "usageCount": 1
+      },
+      {
+        "vocabulary": "http://www.w3.org/2006/vcard/ns#",
+        "class": "http://www.w3.org/2006/vcard/ns#Individual",
+        "usageCount": 1
+      },
+      {
+        "vocabulary": "http://xmlns.com/foaf/0.1/",
+        "class": "http://xmlns.com/foaf/0.1/Agent",
+        "usageCount": 1
+      },
+      {
+        "vocabulary": "http://purl.org/dc/terms/",
+        "class": "http://purl.org/dc/terms/Standard",
+        "usageCount": 1
+      }
+    ],
+    "vps": [
+      {
+        "vocabulary": "http://www.w3.org/2000/01/rdf-schema#",
+        "property": "http://www.w3.org/2000/01/rdf-schema#label",
+        "usageCount": 10367
+      },
+      {
+        "vocabulary": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+        "property": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+        "usageCount": 6797
+      },
+      {
+        "vocabulary": "http://dbpedia.org/ontology/",
+        "property": "http://dbpedia.org/ontology/birthPlace",
+        "usageCount": 2063
+      },
+      {
+        "vocabulary": "http://data.nobelprize.org/terms/",
+        "property": "http://data.nobelprize.org/terms/laureate",
+        "usageCount": 2051
+      },
+      {
+        "vocabulary": "http://data.nobelprize.org/terms/",
+        "property": "http://data.nobelprize.org/terms/motivation",
+        "usageCount": 2047
+      },
+      {
+        "vocabulary": "http://data.nobelprize.org/terms/",
+        "property": "http://data.nobelprize.org/terms/year",
+        "usageCount": 1658
+      },
+      {
+        "vocabulary": "http://data.nobelprize.org/terms/",
+        "property": "http://data.nobelprize.org/terms/category",
+        "usageCount": 1658
+      },
+      {
+        "vocabulary": "http://dbpedia.org/ontology/",
+        "property": "http://dbpedia.org/ontology/deathPlace",
+        "usageCount": 1405
+      },
+      {
+        "vocabulary": "http://xmlns.com/foaf/0.1/",
+        "property": "http://xmlns.com/foaf/0.1/name",
+        "usageCount": 1054
+      },
+      {
+        "vocabulary": "http://purl.org/dc/terms/",
+        "property": "http://purl.org/dc/terms/hasPart",
+        "usageCount": 1029
+      },
+      {
+        "vocabulary": "http://purl.org/dc/terms/",
+        "property": "http://purl.org/dc/terms/isPartOf",
+        "usageCount": 1022
+      },
+      {
+        "vocabulary": "http://data.nobelprize.org/terms/",
+        "property": "http://data.nobelprize.org/terms/share",
+        "usageCount": 1022
+      },
+      {
+        "vocabulary": "http://data.nobelprize.org/terms/",
+        "property": "http://data.nobelprize.org/terms/sortOrder",
+        "usageCount": 1022
+      },
+      {
+        "vocabulary": "http://data.nobelprize.org/terms/",
+        "property": "http://data.nobelprize.org/terms/nobelPrize",
+        "usageCount": 1011
+      },
+      {
+        "vocabulary": "http://data.nobelprize.org/terms/",
+        "property": "http://data.nobelprize.org/terms/laureateAward",
+        "usageCount": 1011
+      },
+      {
+        "vocabulary": "http://dbpedia.org/property/",
+        "property": "http://dbpedia.org/property/dateOfBirth",
+        "usageCount": 976
+      },
+      {
+        "vocabulary": "http://xmlns.com/foaf/0.1/",
+        "property": "http://xmlns.com/foaf/0.1/birthday",
+        "usageCount": 976
+      },
+      {
+        "vocabulary": "http://xmlns.com/foaf/0.1/",
+        "property": "http://xmlns.com/foaf/0.1/gender",
+        "usageCount": 976
+      },
+      {
+        "vocabulary": "http://xmlns.com/foaf/0.1/",
+        "property": "http://xmlns.com/foaf/0.1/givenName",
+        "usageCount": 976
+      },
+      {
+        "vocabulary": "http://xmlns.com/foaf/0.1/",
+        "property": "http://xmlns.com/foaf/0.1/familyName",
+        "usageCount": 974
+      },
+      {
+        "vocabulary": "http://data.nobelprize.org/terms/",
+        "property": "http://data.nobelprize.org/terms/university",
+        "usageCount": 840
+      },
+      {
+        "vocabulary": "http://dbpedia.org/ontology/",
+        "property": "http://dbpedia.org/ontology/affiliation",
+        "usageCount": 830
+      },
+      {
+        "vocabulary": "http://dbpedia.org/property/",
+        "property": "http://dbpedia.org/property/dateOfDeath",
+        "usageCount": 683
+      },
+      {
+        "vocabulary": "http://data.nobelprize.org/terms/",
+        "property": "http://data.nobelprize.org/terms/categoryOrder",
+        "usageCount": 636
+      },
+      {
+        "vocabulary": "http://dbpedia.org/ontology/",
+        "property": "http://dbpedia.org/ontology/country",
+        "usageCount": 355
+      },
+      {
+        "vocabulary": "http://dbpedia.org/ontology/",
+        "property": "http://dbpedia.org/ontology/city",
+        "usageCount": 349
+      },
+      {
+        "vocabulary": "http://schema.org/",
+        "property": "http://schema.org/foundingLocation",
+        "usageCount": 52
+      },
+      {
+        "vocabulary": "http://purl.org/dc/terms/",
+        "property": "http://purl.org/dc/terms/created",
+        "usageCount": 26
+      },
+      {
+        "vocabulary": "http://schema.org/",
+        "property": "http://schema.org/foundingDate",
+        "usageCount": 26
+      },
+      {
+        "vocabulary": "http://purl.org/dc/terms/",
+        "property": "http://purl.org/dc/terms/title",
+        "usageCount": 6
+      },
+      {
+        "vocabulary": "http://www.w3.org/ns/dcat#",
+        "property": "http://www.w3.org/ns/dcat#theme",
+        "usageCount": 4
+      },
+      {
+        "vocabulary": "http://www.w3.org/ns/dcat#",
+        "property": "http://www.w3.org/ns/dcat#distribution",
+        "usageCount": 3
+      },
+      {
+        "vocabulary": "http://purl.org/dc/terms/",
+        "property": "http://purl.org/dc/terms/language",
+        "usageCount": 3
+      },
+      {
+        "vocabulary": "http://purl.org/dc/terms/",
+        "property": "http://purl.org/dc/terms/format",
+        "usageCount": 3
+      },
+      {
+        "vocabulary": "http://purl.org/dc/terms/",
+        "property": "http://purl.org/dc/terms/license",
+        "usageCount": 3
+      },
+      {
+        "vocabulary": "http://www.w3.org/ns/dcat#",
+        "property": "http://www.w3.org/ns/dcat#accessURL",
+        "usageCount": 3
+      },
+      {
+        "vocabulary": "http://purl.org/dc/terms/",
+        "property": "http://purl.org/dc/terms/description",
+        "usageCount": 2
+      },
+      {
+        "vocabulary": "http://purl.org/dc/terms/",
+        "property": "http://purl.org/dc/terms/publisher",
+        "usageCount": 2
+      },
+      {
+        "vocabulary": "http://www.w3.org/ns/adms#",
+        "property": "http://www.w3.org/ns/adms#status",
+        "usageCount": 2
+      },
+      {
+        "vocabulary": "http://purl.org/dc/terms/",
+        "property": "http://purl.org/dc/terms/conformsTo",
+        "usageCount": 2
+      },
+      {
+        "vocabulary": "http://www.w3.org/ns/dcat#",
+        "property": "http://www.w3.org/ns/dcat#dataset",
+        "usageCount": 1
+      },
+      {
+        "vocabulary": "http://purl.org/dc/terms/",
+        "property": "http://purl.org/dc/terms/issued",
+        "usageCount": 1
+      },
+      {
+        "vocabulary": "http://purl.org/dc/terms/",
+        "property": "http://purl.org/dc/terms/temporal",
+        "usageCount": 1
+      },
+      {
+        "vocabulary": "http://www.w3.org/ns/dcat#",
+        "property": "http://www.w3.org/ns/dcat#contactPoint",
+        "usageCount": 1
+      },
+      {
+        "vocabulary": "http://www.w3.org/ns/dcat#",
+        "property": "http://www.w3.org/ns/dcat#landingPage",
+        "usageCount": 1
+      },
+      {
+        "vocabulary": "http://purl.org/dc/terms/",
+        "property": "http://purl.org/dc/terms/accessRights",
+        "usageCount": 1
+      },
+      {
+        "vocabulary": "http://www.w3.org/ns/dcat#",
+        "property": "http://www.w3.org/ns/dcat#keyword",
+        "usageCount": 1
+      },
+      {
+        "vocabulary": "http://purl.org/dc/terms/",
+        "property": "http://purl.org/dc/terms/accrualPeriodicity",
+        "usageCount": 1
+      },
+      {
+        "vocabulary": "http://purl.org/dc/terms/",
+        "property": "http://purl.org/dc/terms/spatial",
+        "usageCount": 1
+      },
+      {
+        "vocabulary": "http://schema.org/",
+        "property": "http://schema.org/startDate",
+        "usageCount": 1
+      },
+      {
+        "vocabulary": "http://www.w3.org/2006/vcard/ns#",
+        "property": "http://www.w3.org/2006/vcard/ns#hasEmail",
+        "usageCount": 1
+      },
+      {
+        "vocabulary": "http://www.w3.org/2006/vcard/ns#",
+        "property": "http://www.w3.org/2006/vcard/ns#fn",
+        "usageCount": 1
+      }
+    ],
+    "distinct_vocabularies": 11,
+    "blank_nodes": {
+      "blankNodeCount": 65
+    },
+    "class_hierarchy_depth": 0,
+    "property_hierarchy_depth": 0,
+    "vocabulary_network": {
+      "graph_metrics": {
+        "number_of_nodes": 671,
+        "number_of_edges": 1310,
+        "is_directed": true,
+        "is_connected": false,
+        "number_strongly_connected_components": 671,
+        "number_weakly_connected_components": 2
+      },
+      "centralities": {
+        "closeness": {
+          "http://data.nobelprize.org/resource/city/": 0.0033582089552238806,
+          "http://data.nobelprize.org/resource/country/": 0.0033582089552238806,
+          "http://data.nobelprize.org/resource/laureateaward/Chemistry/1901/": 0.0033582089552238806,
+          "http://data.nobelprize.org/resource/laureateaward/Chemistry/1902/": 0.0033582089552238806,
+          "http://data.nobelprize.org/resource/laureateaward/Chemistry/1903/": 0.0033582089552238806,
+          "http://data.nobelprize.org/resource/laureateaward/Chemistry/1904/": 0.0033582089552238806,
+          "http://data.nobelprize.org/resource/laureateaward/Chemistry/1905/": 0.0033582089552238806,
+          "http://data.nobelprize.org/resource/laureateaward/Chemistry/1906/": 0.0033582089552238806,
+          "http://data.nobelprize.org/resource/laureateaward/Chemistry/1907/": 0.0033582089552238806,
+          "http://data.nobelprize.org/resource/laureateaward/Chemistry/1908/": 0.0033582089552238806,
+          "http://data.nobelprize.org/resource/laureateaward/Chemistry/1909/": 0.0033582089552238806,
+          "http://data.nobelprize.org/resource/laureateaward/Chemistry/1910/": 0.0033582089552238806,
+          "http://data.nobelprize.org/resource/laureateaward/Chemistry/1911/": 0.0033582089552238806,
+          "http://data.nobelprize.org/resource/laureateaward/Chemistry/1912/": 0.0033582089552238806,
+          "http://data.nobelprize.org/resource/laureateaward/Chemistry/1913/": 0.0033582089552238806,
+          "http://data.nobelprize.org/resource/laureateaward/Chemistry/1914/": 0.0033582089552238806,
+          "http://data.nobelprize.org/resource/laureateaward/Chemistry/1915/": 0.0033582089552238806,
+          "http://data.nobelprize.org/resource/laureateaward/Chemistry/1918/": 0.0033582089552238806,
+          "http://data.nobelprize.org/resource/laureateaward/Chemistry/1920/": 0.0033582089552238806,
+          "http://data.nobelprize.org/resource/laureateaward/Chemistry/1921/": 0.0033582089552238806
+        },
+        "betweenness": {
+          "http://creativecommons.org/publicdomain/zero/1.0/": 0.0,
+          "http://data.nobelprize.org/resource/category/": 0.0,
+          "http://data.nobelprize.org/resource/city/": 0.0,
+          "http://data.nobelprize.org/resource/country/": 0.0,
+          "http://data.nobelprize.org/resource/laureate/": 0.0,
+          "http://data.nobelprize.org/resource/laureateaward/Chemistry/1901/": 0.0,
+          "http://data.nobelprize.org/resource/laureateaward/Chemistry/1902/": 0.0,
+          "http://data.nobelprize.org/resource/laureateaward/Chemistry/1903/": 0.0,
+          "http://data.nobelprize.org/resource/laureateaward/Chemistry/1904/": 0.0,
+          "http://data.nobelprize.org/resource/laureateaward/Chemistry/1905/": 0.0,
+          "http://data.nobelprize.org/resource/laureateaward/Chemistry/1906/": 0.0,
+          "http://data.nobelprize.org/resource/laureateaward/Chemistry/1907/": 0.0,
+          "http://data.nobelprize.org/resource/laureateaward/Chemistry/1908/": 0.0,
+          "http://data.nobelprize.org/resource/laureateaward/Chemistry/1909/": 0.0,
+          "http://data.nobelprize.org/resource/laureateaward/Chemistry/1910/": 0.0,
+          "http://data.nobelprize.org/resource/laureateaward/Chemistry/1911/": 0.0,
+          "http://data.nobelprize.org/resource/laureateaward/Chemistry/1912/": 0.0,
+          "http://data.nobelprize.org/resource/laureateaward/Chemistry/1913/": 0.0,
+          "http://data.nobelprize.org/resource/laureateaward/Chemistry/1914/": 0.0,
+          "http://data.nobelprize.org/resource/laureateaward/Chemistry/1915/": 0.0
+        }
+      }
+    },
+    "internal_links": 13620,
+    "external_links": 20,
+    "total_out_degree": 43935,
+    "total_in_degree": 20438,
+    "per_graph_metrics": {
+      "triples": {
+        "https://data.nobelprize.org/store/6": 43881,
+        "https://data.nobelprize.org/store/7": 56
+      },
+      "subjects": {
+        "https://data.nobelprize.org/store/6": 4127,
+        "https://data.nobelprize.org/store/7": 10
+      },
+      "predicates": {
+        "https://data.nobelprize.org/store/6": 29,
+        "https://data.nobelprize.org/store/7": 26
+      },
+      "objects": {
+        "https://data.nobelprize.org/store/6": 19757,
+        "https://data.nobelprize.org/store/7": 47
+      },
+      "literals": {
+        "https://data.nobelprize.org/store/6": 23417,
+        "https://data.nobelprize.org/store/7": 17
+      }
+    },
+    "concept_hierarchy_depth": 0,
+    "vocabularies": [
+      "http://data.nobelprize.org/terms/",
+      "http://dbpedia.org/ontology/",
+      "http://dbpedia.org/property/",
+      "http://purl.org/dc/terms/",
+      "http://schema.org/",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+      "http://www.w3.org/2000/01/rdf-schema#",
+      "http://www.w3.org/2006/vcard/ns#",
+      "http://www.w3.org/ns/adms#",
+      "http://www.w3.org/ns/dcat#",
+      "http://xmlns.com/foaf/0.1/"
+    ]
+  }
+}

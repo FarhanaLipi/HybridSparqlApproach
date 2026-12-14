@@ -1,0 +1,118 @@
+{
+  "endpoint": "https://api.triplydb.com/datasets/academy/pokemon/services/pokemon/sparql",
+  "max_memory_mb": 1024,
+  "selected_graphs": [
+    "https://triplydb.com/academy/pokemon/graphs/vocab"
+  ],
+  "metrics": {
+    "total_triples": 185,
+    "unique_subjects": 31,
+    "unique_predicates": 6,
+    "unique_objects": 73,
+    "total_literals": 61,
+    "distinct_classes": 2,
+    "vcs": [
+      {
+        "vocabulary": "http://www.w3.org/2002/07/owl#",
+        "class": "http://www.w3.org/2002/07/owl#DatatypeProperty",
+        "usageCount": 28
+      },
+      {
+        "vocabulary": "http://www.w3.org/2002/07/owl#",
+        "class": "http://www.w3.org/2002/07/owl#ObjectProperty",
+        "usageCount": 3
+      }
+    ],
+    "vps": [
+      {
+        "vocabulary": "http://www.w3.org/2000/01/rdf-schema#",
+        "property": "http://www.w3.org/2000/01/rdf-schema#label",
+        "usageCount": 32
+      },
+      {
+        "vocabulary": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+        "property": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+        "usageCount": 31
+      },
+      {
+        "vocabulary": "http://www.w3.org/2000/01/rdf-schema#",
+        "property": "http://www.w3.org/2000/01/rdf-schema#domain",
+        "usageCount": 31
+      },
+      {
+        "vocabulary": "http://www.w3.org/2000/01/rdf-schema#",
+        "property": "http://www.w3.org/2000/01/rdf-schema#range",
+        "usageCount": 31
+      },
+      {
+        "vocabulary": "http://www.w3.org/2000/01/rdf-schema#",
+        "property": "http://www.w3.org/2000/01/rdf-schema#isDefinedBy",
+        "usageCount": 31
+      },
+      {
+        "vocabulary": "http://www.w3.org/2000/01/rdf-schema#",
+        "property": "http://www.w3.org/2000/01/rdf-schema#comment",
+        "usageCount": 29
+      }
+    ],
+    "distinct_vocabularies": 3,
+    "blank_nodes": {
+      "blankNodeCount": 0
+    },
+    "class_hierarchy_depth": 0,
+    "property_hierarchy_depth": 0,
+    "vocabulary_network": {
+      "graph_metrics": {
+        "number_of_nodes": 5,
+        "number_of_edges": 4,
+        "is_directed": true,
+        "is_connected": true,
+        "number_strongly_connected_components": 5,
+        "number_weakly_connected_components": 1
+      },
+      "centralities": {
+        "closeness": {
+          "http://www.w3.org/2002/07/owl#": 0.3333333333333333,
+          "http://www.w3.org/1999/02/22-rdf-syntax-ns#": 0.25,
+          "http://www.w3.org/2001/XMLSchema#": 0.25,
+          "https://triplydb.com/academy/pokemon/vocab/": 0.25,
+          "http://www.w3.org/2000/01/rdf-schema#": 0.0
+        },
+        "betweenness": {
+          "http://www.w3.org/1999/02/22-rdf-syntax-ns#": 0.08333333333333333,
+          "http://www.w3.org/2000/01/rdf-schema#": 0.0,
+          "http://www.w3.org/2001/XMLSchema#": 0.0,
+          "http://www.w3.org/2002/07/owl#": 0.0,
+          "https://triplydb.com/academy/pokemon/vocab/": 0.0
+        }
+      }
+    },
+    "internal_links": 65,
+    "external_links": 28,
+    "total_out_degree": 185,
+    "total_in_degree": 124,
+    "per_graph_metrics": {
+      "triples": {
+        "https://triplydb.com/academy/pokemon/graphs/vocab": 185
+      },
+      "subjects": {
+        "https://triplydb.com/academy/pokemon/graphs/vocab": 31
+      },
+      "predicates": {
+        "https://triplydb.com/academy/pokemon/graphs/vocab": 6
+      },
+      "objects": {
+        "https://triplydb.com/academy/pokemon/graphs/vocab": 73
+      },
+      "literals": {
+        "https://triplydb.com/academy/pokemon/graphs/vocab": 61
+      }
+    },
+    "concept_hierarchy_depth": 0,
+    "vocabularies": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+      "http://www.w3.org/2000/01/rdf-schema#",
+      "http://www.w3.org/2002/07/owl#"
+    ]
+  }
+}

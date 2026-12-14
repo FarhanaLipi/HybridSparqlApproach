@@ -1,0 +1,17 @@
+[
+  {
+    "batch_number": 1,
+    "batch_size": 43937,
+    "memory_usage_gb": 0.2935943603515625,
+    "actual_overhead_gb": 0.2935943603515625,
+    "overhead_per_triple_gb": 6.682166746741072e-06,
+    "total_memory_gb": 0.2935943603515625,
+    "timestamp": "2026-12-10T10:21:59.887350",
+    "processing_time": 1.6152687072753906,
+    "emergency_mode": false,
+    "triples_per_sec": 27201.04698500117,
+    "spilled_to_disk": false,
+    "current_batch_size": 120000,
+    "memory_pressure": 0.2935943603515625
+  }
+]

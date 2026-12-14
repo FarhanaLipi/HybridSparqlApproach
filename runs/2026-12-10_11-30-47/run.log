@@ -1,0 +1,98 @@
+analysing
+
+data collection
+
+batch processing
+Fuseki process not found on this machine; server memory will be reported as 0
+Report will be saved to: C:\Users\farih\Desktop\New folder\updated\code\runs\2026-12-10_11-30-47\batch_report.json
+Low memory pressure (29%), increasing batch size to 120000
+
+Batch 1 (Size: 43937 triples)
+Memory Usage: 0.29 GB
+Actual Overhead: 0.295 GB
+Per-Triple Overhead: 6.70 MB per 1k triples
+Total Memory (Client+Server): 0.29 GB
+Processing Time: 0.97s
+Processing Rate: 45.4k tps
+Memory Pressure: 29%
+Spilled to Disk: No
+Next Batch Size: 120,000
+Processed batch 1 (43,937 of 43,937 triples) | Memory: 0.29GB (29%) | Overhead: 301.6MB | Time: 0.97s | Rate: 45.4k tps | Next batch: 120,000
+Processed batch up to OFFSET 43937 (Batch size: 43937, Processed: 43937)
+
+Saved C:\Users\farih\Desktop\New folder\updated\code\runs\2026-12-10_11-30-47\batch_report.json
+
+Error during processing: HTTPSConnectionPool(host='data.nobelprize.org', port=443): Max retries exceeded with url: /store/sparql (Caused by NameResolutionError("<urllib3.connection.HTTPSConnection object at 0x00000246E1EC0D10>: Failed to resolve 'data.nobelprize.org' ([Errno 11001] getaddrinfo failed)"))
+Traceback (most recent call last):
+  File "C:\Users\farih\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connection.py", line 198, in _new_conn
+    sock = connection.create_connection(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\farih\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\util\connection.py", line 60, in create_connection
+    for res in socket.getaddrinfo(host, port, family, socket.SOCK_STREAM):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\farih\AppData\Local\Programs\Python\Python311\Lib\socket.py", line 962, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno 11001] getaddrinfo failed
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\farih\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\farih\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connectionpool.py", line 491, in _make_request
+    raise new_e
+  File "C:\Users\farih\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connectionpool.py", line 467, in _make_request
+    self._validate_conn(conn)
+  File "C:\Users\farih\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connectionpool.py", line 1099, in _validate_conn
+    conn.connect()
+  File "C:\Users\farih\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connection.py", line 616, in connect
+    self.sock = sock = self._new_conn()
+                       ^^^^^^^^^^^^^^^^
+  File "C:\Users\farih\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connection.py", line 205, in _new_conn
+    raise NameResolutionError(self.host, self, e) from e
+urllib3.exceptions.NameResolutionError: <urllib3.connection.HTTPSConnection object at 0x00000246E1EC0D10>: Failed to resolve 'data.nobelprize.org' ([Errno 11001] getaddrinfo failed)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\farih\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\adapters.py", line 486, in send
+    resp = conn.urlopen(
+           ^^^^^^^^^^^^^
+  File "C:\Users\farih\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\farih\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\util\retry.py", line 515, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='data.nobelprize.org', port=443): Max retries exceeded with url: /store/sparql (Caused by NameResolutionError("<urllib3.connection.HTTPSConnection object at 0x00000246E1EC0D10>: Failed to resolve 'data.nobelprize.org' ([Errno 11001] getaddrinfo failed)"))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\farih\Desktop\New folder\updated\code\trialrdfdatacube.py", line 1225, in main
+    metrics = process_metrics()
+              ^^^^^^^^^^^^^^^^^
+  File "C:\Users\farih\Desktop\New folder\updated\code\trialrdfdatacube.py", line 851, in process_metrics
+    processed_total = batch_query_fuseki(
+                      ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\farih\Desktop\New folder\updated\code\trialrdfdatacube.py", line 418, in batch_query_fuseki
+    response = requests.post(
+               ^^^^^^^^^^^^^^
+  File "C:\Users\farih\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\api.py", line 115, in post
+    return request("post", url, data=data, json=json, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\farih\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\api.py", line 59, in request
+    return session.request(method=method, url=url, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\farih\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\sessions.py", line 589, in request
+    resp = self.send(prep, **send_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\farih\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\sessions.py", line 703, in send
+    r = adapter.send(request, **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\farih\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\adapters.py", line 519, in send
+    raise ConnectionError(e, request=request)
+requests.exceptions.ConnectionError: HTTPSConnectionPool(host='data.nobelprize.org', port=443): Max retries exceeded with url: /store/sparql (Caused by NameResolutionError("<urllib3.connection.HTTPSConnection object at 0x00000246E1EC0D10>: Failed to resolve 'data.nobelprize.org' ([Errno 11001] getaddrinfo failed)"))
+Cleanup completed. Exiting program.
