@@ -1,3 +1,4 @@
+import hashlib
 import sqlite3
 import tempfile
 import os
@@ -74,7 +75,26 @@ class SQLiteIntermediateStore:
             PRIMARY KEY (metric_name, item)
         )
         """)
-        
+
+        # Vocabulary co-usage: which vocabularies describe each subject. A subject's
+        # triples are spread over many batches, so this has to persist for the whole
+        # run; it grows with the number of subjects and is what usually triggers the
+        # spill to disk. Subjects are stored as 64-bit hashes, vocabularies as ids.
+        cursor.execute("""
+        CREATE TABLE IF NOT EXISTS vocab_ids (
+            id INTEGER PRIMARY KEY,
+            vocab TEXT UNIQUE
+        )
+        """)
+        cursor.execute("""
+        CREATE TABLE IF NOT EXISTS subject_vocab (
+            subject INTEGER,
+            vocab_id INTEGER,
+            PRIMARY KEY (subject, vocab_id)
+        ) WITHOUT ROWID
+        """)
+        self._vocab_ids: Dict[str, int] = {}
+
         self.conn.commit()
     
     def commit(self):
@@ -154,6 +174,44 @@ class SQLiteIntermediateStore:
         VALUES (?, ?)
         """, (source_vocab, target_vocab))
     
+    def add_subject_vocab(self, subject: str, vocab: str):
+        """Record that `vocab` is used to describe `subject`."""
+        self._check_memory()
+        cursor = self.conn.cursor()
+        vocab_id = self._vocab_ids.get(vocab)
+        if vocab_id is None:
+            cursor.execute("INSERT OR IGNORE INTO vocab_ids (vocab) VALUES (?)", (vocab,))
+            cursor.execute("SELECT id FROM vocab_ids WHERE vocab = ?", (vocab,))
+            vocab_id = self._vocab_ids[vocab] = cursor.fetchone()[0]
+        subject_key = int.from_bytes(
+            hashlib.blake2b(subject.encode("utf-8"), digest_size=8).digest(), "big", signed=True)
+        cursor.execute("INSERT OR IGNORE INTO subject_vocab (subject, vocab_id) VALUES (?, ?)",
+                       (subject_key, vocab_id))
+
+    def get_vocab_cousage(self, exclude: Tuple[str, ...] = ()) -> Dict[str, Any]:
+        """Pairs of vocabularies used for the same subject, with the number of such
+        subjects, plus the number of subjects each vocabulary describes.
+        Runs inside SQLite (on disk after a spill), so memory stays bounded."""
+        self.conn.commit()
+        cursor = self.conn.cursor()
+        placeholders = ",".join("?" * len(exclude)) or "''"
+        cursor.execute(f"""
+        SELECT va.vocab, vb.vocab, COUNT(*)
+        FROM subject_vocab a
+        JOIN subject_vocab b ON a.subject = b.subject AND a.vocab_id < b.vocab_id
+        JOIN vocab_ids va ON va.id = a.vocab_id
+        JOIN vocab_ids vb ON vb.id = b.vocab_id
+        WHERE va.vocab NOT IN ({placeholders}) AND vb.vocab NOT IN ({placeholders})
+        GROUP BY a.vocab_id, b.vocab_id
+        """, exclude + exclude)
+        pairs = [(a, b, n) for a, b, n in cursor.fetchall()]
+        cursor.execute(f"""
+        SELECT v.vocab, COUNT(*) FROM subject_vocab s JOIN vocab_ids v ON v.id = s.vocab_id
+        WHERE v.vocab NOT IN ({placeholders}) GROUP BY s.vocab_id
+        """, exclude)
+        subjects_per_vocab = dict(cursor.fetchall())
+        return {"pairs": pairs, "subjects_per_vocab": subjects_per_vocab}
+
     def add_entity_degree(self, entity_uri: str, degree: int = 1):
         self._check_memory()
         cursor = self.conn.cursor()

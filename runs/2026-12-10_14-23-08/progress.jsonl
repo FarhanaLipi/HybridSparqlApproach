@@ -1,7 +1,0 @@
-{"type": "stage", "stage": "counts", "message": "Server-side counts (direct SPARQL queries)", "time": 1796908998.348504}
-{"type": "stage", "stage": "hierarchy", "message": "Hierarchy depths (class, property, SKOS concept)", "time": 1796909000.0067499}
-{"type": "stage", "stage": "batches", "message": "Client-side analysis in memory-adaptive batches", "total_triples": 28773, "time": 1796909000.4647384}
-{"type": "batch", "batch": 1, "processed_total": 10000, "batch_triples": 10000, "next_batch_size": 120000, "memory_mb": 224.8, "memory_limit_mb": 1024, "pressure": 0.21953201293945312, "emergency": false, "spilled": false, "seconds": 0.41782140731811523, "time": 1796909002.8985689}
-{"type": "batch", "batch": 2, "processed_total": 20000, "batch_triples": 10000, "next_batch_size": 125000, "memory_mb": 230.2, "memory_limit_mb": 1024, "pressure": 0.22480010986328125, "emergency": false, "spilled": false, "seconds": 0.23789024353027344, "time": 1796909003.73928}
-{"type": "batch", "batch": 3, "processed_total": 28773, "batch_triples": 8773, "next_batch_size": 125000, "memory_mb": 227.9, "memory_limit_mb": 1024, "pressure": 0.22258758544921875, "emergency": false, "spilled": false, "seconds": 0.2701399326324463, "time": 1796909004.5609257}
-{"type": "done", "message": "Analysis completed", "time": 1796909005.0196166}

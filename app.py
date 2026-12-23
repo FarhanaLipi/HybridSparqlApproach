@@ -134,6 +134,12 @@ def show_live(run_dir: Path, limit_mb: int):
     else:
         st.progress(0.0)
 
+    row_limit = next((e["server_row_limit"] for e in reversed(events)
+                      if e.get("server_row_limit")), None)
+    if row_limit:
+        st.caption(f"The endpoint returns at most {row_limit:,} rows per request, "
+                   "so batches are no larger than that.")
+
     if batches:
         with st.expander("Memory"):
             df = pd.DataFrame(batches)
@@ -178,6 +184,9 @@ def show_results(run_dir: Path):
     st.dataframe(pd.DataFrame([{"Metric": label, "Value": fmt(value)} for label, value in tiles]),
                  hide_index=True, use_container_width=False, width=360, height=36 * len(tiles) + 40,
                  column_config={"Value": st.column_config.TextColumn(width="small")})
+    if m.get("server_row_limit"):
+        st.caption(f"The endpoint returned at most {m['server_row_limit']:,} rows per request; "
+                   "batch sizes were limited to that.")
     missing = [label for label, value in tiles if value is None]
     if missing:
         st.caption("– not available: the endpoint did not return a complete answer for "
@@ -207,6 +216,8 @@ def show_results(run_dir: Path):
         table = pd.DataFrame({"closeness": pd.Series(cent.get("closeness", {})),
                               "betweenness": pd.Series(cent.get("betweenness", {}))}).fillna(0)
         if not table.empty:
+            if network.get("edges"):
+                st.caption("Two vocabularies are linked when they describe the same subject.")
             st.dataframe(table.sort_values("betweenness", ascending=False).round(4),
                          use_container_width=True)
         if m.get("vocabularies"):

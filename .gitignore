@@ -1,0 +1,10 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Output of analysis runs (created by the dashboard)
+runs/
+
+# Batch reports / temporary files written next to the scripts
+batch_report*.json

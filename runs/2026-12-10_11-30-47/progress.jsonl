@@ -1,5 +1,0 @@
-{"type": "stage", "stage": "counts", "message": "Server-side counts (direct SPARQL queries)", "time": 1796898663.098356}
-{"type": "stage", "stage": "hierarchy", "message": "Hierarchy depths (class, property, SKOS concept)", "time": 1796898667.1363432}
-{"type": "stage", "stage": "batches", "message": "Client-side analysis in memory-adaptive batches", "total_triples": 43937, "time": 1796898667.8716102}
-{"type": "batch", "batch": 1, "processed_total": 43937, "batch_triples": 43937, "next_batch_size": 120000, "memory_mb": 301.6, "memory_limit_mb": 1024, "pressure": 0.2945671081542969, "emergency": false, "spilled": false, "seconds": 0.968454122543335, "time": 1796898911.8018591}
-{"type": "error", "message": "HTTPSConnectionPool(host='data.nobelprize.org', port=443): Max retries exceeded with url: /store/sparql (Caused by NameResolutionError(\"<urllib3.connection.HTTPSConnection object at 0x00000246E1EC0D10>: Failed to resolve 'data.nobelprize.org' ([Errno 11001] getaddrinfo failed)\"))", "time": 1796898912.5864842}

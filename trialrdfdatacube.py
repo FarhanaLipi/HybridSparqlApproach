@@ -269,21 +269,25 @@ QUERIES = {
     """
 }
 
-def calculate_centralities(graph: nx.Graph, top_n: int = 10) -> Dict[str, Any]:
+def calculate_centralities(graph: nx.Graph, top_n: int = 10,
+                           distance: Optional[str] = None) -> Dict[str, Any]:
+    """distance: edge attribute used as path length (None = every edge counts 1)."""
     try:
         betweenness_kwargs = {}
         if graph.number_of_nodes() > 100:
             betweenness_kwargs = {'k': min(100, graph.number_of_nodes()), 'seed': 42}
-        
+
         return {
-            'closeness_centrality': nx.closeness_centrality(graph),
-            'betweenness_centrality': nx.betweenness_centrality(graph, **betweenness_kwargs)
+            'closeness_centrality': nx.closeness_centrality(graph, distance=distance),
+            'betweenness_centrality': nx.betweenness_centrality(graph, weight=distance,
+                                                                **betweenness_kwargs)
         }
     except Exception as e:
         print(f"Error calculating centralities: {str(e)}")
         return {}
 
-RDF_TYPE = "http://www.w3.org/1999/02/22-rdf-syntax-ns#type"
+RDF_NS = "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+RDF_TYPE = RDF_NS + "type"
 RDFS_SUBCLASSOF = "http://www.w3.org/2000/01/rdf-schema#subClassOf"
 RDFS_SUBPROPERTYOF = "http://www.w3.org/2000/01/rdf-schema#subPropertyOf"
 SKOS_BROADER = "http://www.w3.org/2004/02/skos/core#broader"
@@ -411,7 +415,12 @@ def query_fuseki(sparql_query: str) -> Optional[Dict]:
 def batch_query_fuseki(query_template: str, processor, initial_batch_size: int = 100000):
     offset = 0
     batch_size = initial_batch_size
-    
+    # Some endpoints return at most N rows per request, whatever LIMIT asks for.
+    # A short page can also just be the end of the data, so a cap is only
+    # confirmed when a short page is followed by another non-empty page.
+    server_row_limit = None
+    short_page_size = None
+
     while True:
         
         query = exclude_output_graphs(f"{query_template} LIMIT {batch_size} OFFSET {offset}")
@@ -432,6 +441,17 @@ def batch_query_fuseki(query_template: str, processor, initial_batch_size: int =
         if not bindings:
             break
 
+        if short_page_size is not None:
+            if server_row_limit is None or short_page_size < server_row_limit:
+                server_row_limit = short_page_size
+                print(f"Endpoint returns at most {server_row_limit:,} rows per request; "
+                      f"using that as the effective batch size")
+                emit_progress({"type": "info", "server_row_limit": server_row_limit,
+                               "message": f"Server limits pages to {server_row_limit:,} rows"})
+            short_page_size = None
+        if len(bindings) < batch_size:
+            short_page_size = len(bindings)
+
         batch = []
         for row in bindings:
             triple = {}
@@ -442,8 +462,11 @@ def batch_query_fuseki(query_template: str, processor, initial_batch_size: int =
 
        
         actual_processed = processor.process_batch(batch)
-        offset += actual_processed  
+        offset += actual_processed
         batch_size = processor.current_batch_size
+        if server_row_limit is not None:
+            batch_size = min(batch_size, server_row_limit)
+        processor.server_row_limit = server_row_limit
         print(f"Processed batch up to OFFSET {offset} (Batch size: {len(batch)}, Processed: {actual_processed})")
 
         last = processor.batch_reporter.reports[-1] if processor.batch_reporter.reports else {}
@@ -459,6 +482,7 @@ def batch_query_fuseki(query_template: str, processor, initial_batch_size: int =
             "emergency": last.get("emergency_mode", False),
             "spilled": last.get("spilled_to_disk", False),
             "seconds": last.get("processing_time"),
+            "server_row_limit": server_row_limit,
         })
 
     return offset
@@ -497,8 +521,9 @@ class TripleProcessor:
    
     self.memory_history = deque(maxlen=5) 
     self.batch_times = deque(maxlen=10)    
-    self.spill_count = 0                   
-        
+    self.spill_count = 0
+    self.server_row_limit = None  # set by batch_query_fuseki when the endpoint caps rows
+
 
   def process_batch(self, batch_results: List[Dict]):
     self.batch_count += 1
@@ -675,16 +700,18 @@ class TripleProcessor:
 
     # Class usage (only IRI classes).
     if p == RDF_TYPE and o_is_iri:
-        self.storage.add_class_count(extract_namespace(o), o)
+        class_vocab = extract_namespace(o)
+        self.storage.add_class_count(class_vocab, o)
+        if s_is_iri and class_vocab != "invalid":
+            self.storage.add_subject_vocab(s, class_vocab)
 
-    # Property usage + vocabulary network (namespace of property -> namespace of IRI object).
+    # Property usage + vocabulary co-usage (which vocabularies describe this subject).
+    # Blank-node subjects are skipped: their labels are not stable across batch requests.
     if p:
         p_vocab = extract_namespace(p)
         self.storage.add_property_count(p_vocab, p)
-        if o_is_iri:
-            o_vocab = extract_namespace(o)
-            if p_vocab != "invalid" and o_vocab != "invalid" and p_vocab != o_vocab:
-                self.storage.add_vocabulary_relation(p_vocab, o_vocab)
+        if s_is_iri and p_vocab != "invalid":
+            self.storage.add_subject_vocab(s, p_vocab)
 
   def get_final_counts(self) -> Dict:
         return self.storage.get_final_counts()
@@ -694,44 +721,44 @@ class TripleProcessor:
      self.batch_reporter.save_to_file()  
      
 
-def analyze_vocabulary_network(vocabulary_relations: Dict[str, set[str]]) -> Dict[str, Any]:
-    G = nx.DiGraph()
+def analyze_vocabulary_network(pairs, subjects_per_vocab: Dict[str, int]) -> Dict[str, Any]:
+    """Undirected vocabulary co-usage network: two vocabularies are linked when they are
+    used to describe the same subject; the edge weight is the number of such subjects.
+    Centralities use plain (unweighted) shortest paths; the weights are reported in
+    "edges". Weighted distances let a few very weak links dominate closeness."""
+    G = nx.Graph()
+    for vocab, n in subjects_per_vocab.items():
+        G.add_node(vocab, subjects=n)
+    for a, b, n in pairs:
+        G.add_edge(a, b, weight=n)
 
-  
-    for source in sorted(vocabulary_relations):
-        for target in sorted(vocabulary_relations[source]):
-            G.add_edge(source, target)
-    
-    if G.number_of_nodes() == 0:
+    if G.number_of_edges() == 0:
         return {}
-    
+
     graph_metrics = {
         "number_of_nodes": G.number_of_nodes(),
         "number_of_edges": G.number_of_edges(),
-        "is_directed": G.is_directed(),
-        "is_connected": nx.is_weakly_connected(G),
-        "number_strongly_connected_components": nx.number_strongly_connected_components(G),
-        "number_weakly_connected_components": nx.number_weakly_connected_components(G)
+        "is_directed": False,
+        "is_connected": nx.is_connected(G),
+        "number_connected_components": nx.number_connected_components(G),
+        "density": round(nx.density(G), 4),
     }
-    
+
     centralities = calculate_centralities(G)
-    
     results = {
         "graph_metrics": graph_metrics,
-        "centralities": {
-            "closeness": {},
-            "betweenness": {}
-        }
+        "definition": "co-usage: vocabularies linked when they describe the same subject "
+                      "(weight = shared subjects; unweighted shortest paths)",
+        "centralities": {"closeness": {}, "betweenness": {}},
+        "subjects_per_vocabulary": dict(sorted(subjects_per_vocab.items(), key=lambda x: -x[1])),
+        "edges": [{"source": a, "target": b, "subjects": n}
+                  for a, b, n in sorted(pairs, key=lambda x: -x[2])],
     }
-    
-    if centralities:
-        for centrality_type in ["closeness", "betweenness"]:
-            if centrality_type + "_centrality" in centralities:
-                centrality_data = centralities[centrality_type + "_centrality"]
-                
-                sorted_items = sorted(centrality_data.items(), key=lambda x: (-x[1], x[0]))[:20]
-                results["centralities"][centrality_type] = dict(sorted_items)
-    
+    for centrality_type in ["closeness", "betweenness"]:
+        data = centralities.get(centrality_type + "_centrality")
+        if data:
+            top = sorted(data.items(), key=lambda x: (-x[1], x[0]))[:20]
+            results["centralities"][centrality_type] = dict(top)
     return results
 
 def process_metrics(visualizer=None) -> Dict[str, Any]:
@@ -861,7 +888,8 @@ def process_metrics(visualizer=None) -> Dict[str, Any]:
             print(f"Completeness check passed: {processed_total:,} triples processed")
 
         batch_results = processor.get_final_counts()
-    
+        metrics["server_row_limit"] = processor.server_row_limit
+
         metrics["vcs"] = batch_results["vcs"]
         metrics["vps"] = batch_results["vps"]
         metrics["distinct_classes"] = len(batch_results["vcs"])
@@ -879,12 +907,17 @@ def process_metrics(visualizer=None) -> Dict[str, Any]:
         metrics["vocabularies"] = sorted(all_vocabularies)
         metrics["distinct_vocabularies"] = len(all_vocabularies)
         
-        if batch_results["vocabulary_relations"]:
-            print("\nvocab network")
-            network_metrics = analyze_vocabulary_network(batch_results["vocabulary_relations"])
+        # Vocabulary co-usage network over all vocabularies (rdf included, like in
+        # the other statistics).
+        cousage = processor.storage.get_vocab_cousage()
+        network_metrics = analyze_vocabulary_network(cousage["pairs"],
+                                                     cousage["subjects_per_vocab"])
+        if network_metrics:
+            print(f"\nvocab network: {network_metrics['graph_metrics']['number_of_nodes']} "
+                  f"vocabularies, {network_metrics['graph_metrics']['number_of_edges']} links")
             metrics["vocabulary_network"] = network_metrics
         else:
-            print("No vocabulary relations found for network analysis")
+            print("No vocabularies used together on the same subject; no network")
    
     finally:
         if processor is not None:
