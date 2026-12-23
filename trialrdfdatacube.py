@@ -4,7 +4,8 @@ import json
 import os
 from collections import defaultdict
 from rdflib import Graph, URIRef, Literal, Namespace, BNode
-from rdflib.namespace import RDF, RDFS, DC, XSD, VOID as rdflib_VOID, QB
+from rdflib.namespace import RDF, RDFS, DC, XSD, FOAF, VOID as rdflib_VOID, QB
+import hashlib
 import networkx as nx
 import statistics
 from datetime import datetime
@@ -199,13 +200,23 @@ def emit_progress(event: Dict[str, Any]):
 VOID = Namespace("http://rdfs.org/ns/void#")
 QB = Namespace("http://purl.org/linked-data/cube#")
 DS = Namespace("http://purl.org/vocab/dataset/schema#")
-MYVOID = Namespace("http://example.org/void-extensions#")
-METRIC = Namespace("http://example.org/metrics/")
+# Every IRI the profiler mints starts with BASE. The terms under MYVOID are
+# described in vocab.ttl; register BASE at https://w3id.org so it redirects there.
+BASE = "https://w3id.org/hybridsparql/"
+MYVOID = Namespace(BASE + "vocab#")
+METRIC = Namespace(BASE + "metric/")
 DCTERMS = Namespace("http://purl.org/dc/terms/")
 
 
-METADATA_BASE = "http://example.org/metadata/"
-DATA_CUBE_BASE = "http://example.org/data_cube/"
+METADATA_BASE = BASE + "metadata/"
+DATA_CUBE_BASE = BASE + "cube/"
+
+
+def dataset_identity(endpoint: str, graphs: Optional[List[str]]) -> URIRef:
+    """The same endpoint and graph selection always get the same IRI, so profiles
+    of one dataset taken at different times describe the same resource."""
+    key = endpoint + "\n" + "\n".join(sorted(graphs or []))
+    return URIRef(f"{BASE}dataset/{hashlib.sha1(key.encode('utf-8')).hexdigest()[:16]}")
 
 QUERIES = {
     "total_triples": "SELECT (COUNT(*) AS ?count) WHERE { GRAPH ?g { ?s ?p ?o } }",
@@ -881,10 +892,19 @@ def process_metrics(visualizer=None) -> Dict[str, Any]:
             initial_batch_size=100000
         )
         
-        if metrics["total_triples"] and processed_total != metrics["total_triples"]:
+        metrics["processed_triples"] = processed_total
+        if metrics["total_triples"] is None:
+            metrics["complete"] = None
+            print(f"Completeness unknown: {processed_total:,} triples processed, "
+                  "but the endpoint did not return a total to compare with")
+        elif processed_total != metrics["total_triples"]:
+            metrics["complete"] = False
             print(f"WARNING: batch processing saw {processed_total:,} triples but the dataset has "
                   f"{metrics['total_triples']:,}; batch-based metrics may be incomplete")
+            emit_progress({"type": "warning", "message":
+                           f"Processed {processed_total:,} of {metrics['total_triples']:,} triples"})
         else:
+            metrics["complete"] = True
             print(f"Completeness check passed: {processed_total:,} triples processed")
 
         batch_results = processor.get_final_counts()
@@ -946,15 +966,30 @@ def _top_centrality_vocabs(network, top_n=5):
     return sorted(top), closeness, betweenness
 
 
-def create_void_metadata(dataset_uri, metrics):
+def create_void_metadata(dataset_uri, metrics, profile_uri=None, endpoint=None, created=None):
 
     g = Graph()
     g.bind("void", VOID)
     g.bind("myvoid", MYVOID)
     g.bind("xsd", XSD)
+    g.bind("dcterms", DCTERMS)
+    g.bind("foaf", FOAF)
 
     ds = dataset_uri
     g.add((ds, RDF.type, VOID.Dataset))
+    if endpoint:
+        g.add((ds, VOID.sparqlEndpoint, URIRef(endpoint)))
+
+    # One description per run: when and how completely the dataset was profiled.
+    if profile_uri is not None:
+        g.add((profile_uri, RDF.type, VOID.DatasetDescription))
+        g.add((profile_uri, FOAF.primaryTopic, ds))
+        if created is not None:
+            g.add((profile_uri, DCTERMS.created, created))
+        if metrics.get("processed_triples") is not None:
+            g.add((profile_uri, MYVOID.processedTriples, _int_literal(metrics["processed_triples"])))
+        if metrics.get("complete") is not None:
+            g.add((profile_uri, MYVOID.complete, Literal(bool(metrics["complete"]))))
 
     def add_int(subject, prop, key):
         value = metrics.get(key)
@@ -1034,7 +1069,10 @@ def create_void_metadata(dataset_uri, metrics):
     return g
 
 
-def create_data_cube(dataset_uri, metrics):
+def create_data_cube(dataset_uri, metrics, profile_uri=None, created=None):
+    # Dimensions, measures and structures are shared by all runs; data sets and
+    # observations belong to one run, so cubes of several runs can be merged.
+    run_base = f"{profile_uri}/" if profile_uri is not None else DATA_CUBE_BASE
    
     g = Graph()
     g.bind("qb", QB)
@@ -1107,12 +1145,13 @@ def create_data_cube(dataset_uri, metrics):
         "hierarchy": ("hierarchy", "Hierarchy and Vocabulary Metrics", ["metric_type"], count_measure),
         "vocabulary_network": ("vocabularyNetwork", "Inter-Vocabulary Network Metrics", ["vocabulary", "metric_type"], value_measure),
     }
-    created = Literal(datetime.now().isoformat(), datatype=XSD.dateTime)
+    if created is None:
+        created = Literal(datetime.now().isoformat(), datatype=XSD.dateTime)
     datasets = {}
     cube_measure = {}
     cube_dims = {}
     for key, (suffix, label, dim_keys, measure_uri) in cube_defs.items():
-        cube_ds = URIRef(f"{DATA_CUBE_BASE}dataset/{suffix}")
+        cube_ds = URIRef(f"{run_base}dataset/{suffix}")
         dsd = URIRef(f"{DATA_CUBE_BASE}dsd/{suffix}")
         g.add((dsd, RDF.type, QB.DataStructureDefinition))
         for order, dim_key in enumerate(dim_keys, start=1):
@@ -1152,7 +1191,7 @@ def create_data_cube(dataset_uri, metrics):
         if missing:
             raise ValueError(f"Observation in {cube_key} is missing dimensions {missing}")
         obs_counter += 1
-        obs_uri = URIRef(f"{DATA_CUBE_BASE}observation/{obs_counter}")
+        obs_uri = URIRef(f"{run_base}observation/{obs_counter}")
         g.add((obs_uri, RDF.type, QB.Observation))
         g.add((obs_uri, QB.dataSet, datasets[cube_key]))
         for dim_key, value in dims.items():
@@ -1263,9 +1302,17 @@ def main():
             return
 
         
+        now = datetime.now().replace(microsecond=0)
+        created = Literal(now.isoformat(), datatype=XSD.dateTime)
+        dataset_uri = dataset_identity(FUSEKI_QUERY_URL, SELECTED_GRAPHS)
+        profile_uri = URIRef(f"{BASE}profile/{dataset_uri.rsplit('/', 1)[-1]}/"
+                             f"{now.strftime('%Y%m%dT%H%M%S')}")
+
         with open("metrics.json", "w", encoding="utf-8") as f:
             json.dump({"endpoint": FUSEKI_QUERY_URL, "max_memory_mb": MAX_MEMORY_MB,
-                       "selected_graphs": SELECTED_GRAPHS, "metrics": metrics},
+                       "selected_graphs": SELECTED_GRAPHS, "dataset_uri": str(dataset_uri),
+                       "profile_uri": str(profile_uri), "created": now.isoformat(),
+                       "metrics": metrics},
                       f, indent=2, default=lambda o: sorted(o) if isinstance(o, set) else str(o))
 
     
@@ -1273,10 +1320,11 @@ def main():
 
        
         print("\nMetadata")
-        dataset_uri = URIRef("http://example.org/dataset")
-        void_graph = create_void_metadata(dataset_uri, metrics)
+        void_graph = create_void_metadata(dataset_uri, metrics, profile_uri=profile_uri,
+                                          endpoint=FUSEKI_QUERY_URL, created=created)
         void_graph.serialize("void.ttl", format="turtle")
-        cube_graph = create_data_cube(dataset_uri, metrics)
+        cube_graph = create_data_cube(dataset_uri, metrics, profile_uri=profile_uri,
+                                      created=created)
         cube_graph.serialize("cube.ttl", format="turtle")
 
         

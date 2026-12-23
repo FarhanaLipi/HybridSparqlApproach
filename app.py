@@ -39,6 +39,85 @@ def short(iri: str) -> str:
     return iri
 
 
+# Usual prefixes, so network labels read "foaf" rather than "0.1".
+PREFIXES = {
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#": "rdf",
+    "http://www.w3.org/2000/01/rdf-schema#": "rdfs",
+    "http://www.w3.org/2002/07/owl#": "owl",
+    "http://www.w3.org/2001/XMLSchema#": "xsd",
+    "http://www.w3.org/2004/02/skos/core#": "skos",
+    "http://xmlns.com/foaf/0.1/": "foaf",
+    "http://purl.org/dc/terms/": "dcterms",
+    "http://purl.org/dc/elements/1.1/": "dc",
+    "http://schema.org/": "schema",
+    "https://schema.org/": "schema",
+    "http://dbpedia.org/ontology/": "dbo",
+    "http://dbpedia.org/property/": "dbp",
+    "http://www.w3.org/ns/dcat#": "dcat",
+    "http://www.w3.org/ns/adms#": "adms",
+    "http://www.w3.org/2006/vcard/ns#": "vcard",
+    "http://www.w3.org/ns/prov#": "prov",
+    "http://rdfs.org/ns/void#": "void",
+    "http://purl.org/linked-data/cube#": "qb",
+    "http://www.w3.org/2003/01/geo/wgs84_pos#": "geo",
+    "http://www.w3.org/ns/org#": "org",
+}
+
+
+def vocab_label(ns: str) -> str:
+    if ns in PREFIXES:
+        return PREFIXES[ns]
+    parts = [p for p in ns.replace("#", "/").split("/")
+             if p and not p.replace(".", "").isdigit() and p not in ("http:", "https:")]
+    if len(parts) >= 2 and parts[-1] in ("ns", "ontology", "terms", "vocab", "schema", "core"):
+        host = parts[0].split(".")
+        site = host[-2] if len(host) >= 2 else host[0]       # data.nobelprize.org -> nobelprize
+        return f"{site}:{parts[-1]}"
+    return parts[-1] if parts else ns
+
+
+def vocabulary_network_chart(network: dict):
+    """Draw the co-usage network: node size = subjects, colour = betweenness."""
+    import networkx as nx
+    edges = network.get("edges") or []
+    sizes = network.get("subjects_per_vocabulary") or {}
+    if not edges:
+        return None
+    keep = set(sorted(sizes, key=lambda v: -sizes[v])[:40])   # stay readable on big datasets
+    G = nx.Graph()
+    G.add_nodes_from(keep)
+    G.add_edges_from((e["source"], e["target"], {"subjects": e["subjects"]}) for e in edges
+                     if e["source"] in keep and e["target"] in keep)
+    pos = nx.spring_layout(G, seed=7)
+    cent = network.get("centralities") or {}
+    nodes = pd.DataFrame([{"vocabulary": v, "label": vocab_label(v), "x": x, "y": y,
+                           "subjects": sizes.get(v, 0),
+                           "closeness": round(cent.get("closeness", {}).get(v, 0.0), 3),
+                           "betweenness": round(cent.get("betweenness", {}).get(v, 0.0), 3)}
+                          for v, (x, y) in pos.items()])
+    links = pd.DataFrame([{"x": pos[a][0], "y": pos[a][1], "x2": pos[b][0], "y2": pos[b][1],
+                           "pair": f"{vocab_label(a)} – {vocab_label(b)}", "subjects": d["subjects"]}
+                          for a, b, d in G.edges(data=True)])
+    axis = alt.Axis(title=None, labels=False, ticks=False, domain=False, grid=False)
+    x = alt.X("x:Q", axis=axis)
+    y = alt.Y("y:Q", axis=axis)
+    edge_layer = alt.Chart(links).mark_rule(color=REFERENCE, opacity=0.35).encode(
+        x=x, y=y, x2="x2:Q", y2="y2:Q",
+        strokeWidth=alt.StrokeWidth("subjects:Q", scale=alt.Scale(type="log", range=[0.5, 4]),
+                                    legend=None),
+        tooltip=[alt.Tooltip("pair:N", title="link"),
+                 alt.Tooltip("subjects:Q", title="shared subjects", format=",")])
+    node_layer = alt.Chart(nodes).mark_circle(stroke="white", strokeWidth=1, opacity=1).encode(
+        x=x, y=y,
+        size=alt.Size("subjects:Q", scale=alt.Scale(type="sqrt", range=[60, 1200]), legend=None),
+        color=alt.Color("betweenness:Q", scale=alt.Scale(scheme="blues", domainMin=0),
+                        legend=alt.Legend(title="betweenness")),
+        tooltip=["vocabulary:N", alt.Tooltip("subjects:Q", format=","), "closeness:Q",
+                 "betweenness:Q"])
+    text_layer = alt.Chart(nodes).mark_text(dy=-24, fontSize=12).encode(x=x, y=y, text="label:N")
+    return (edge_layer + node_layer + text_layer).properties(height=460).configure_view(strokeWidth=0)
+
+
 def fmt(value) -> str:
     if value is None:
         return "–"
@@ -171,6 +250,11 @@ def show_results(run_dir: Path):
             col.download_button(label, path.read_bytes(), file_name=name, mime=mime,
                                 use_container_width=True)
 
+    if m.get("complete") is False:
+        st.warning(f"Incomplete run: {m.get('processed_triples', 0):,} of "
+                   f"{m.get('total_triples', 0):,} triples were processed in batches. "
+                   "Class, property, link and vocabulary results may be too low.")
+
     tiles = [("Triples", m.get("total_triples")), ("Subjects", m.get("unique_subjects")),
              ("Objects", m.get("unique_objects")), ("Properties", m.get("unique_predicates")),
              ("Classes", m.get("distinct_classes")), ("Literals", m.get("total_literals")),
@@ -217,7 +301,12 @@ def show_results(run_dir: Path):
                               "betweenness": pd.Series(cent.get("betweenness", {}))}).fillna(0)
         if not table.empty:
             if network.get("edges"):
-                st.caption("Two vocabularies are linked when they describe the same subject.")
+                st.caption("Two vocabularies are linked when they describe the same subject. "
+                           "Circle size: subjects described with the vocabulary; "
+                           "darker: higher betweenness; thicker line: more shared subjects.")
+                chart = vocabulary_network_chart(network)
+                if chart is not None:
+                    st.altair_chart(chart, use_container_width=True)
             st.dataframe(table.sort_values("betweenness", ascending=False).round(4),
                          use_container_width=True)
         if m.get("vocabularies"):

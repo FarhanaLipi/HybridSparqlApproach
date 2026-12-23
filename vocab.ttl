@@ -1,0 +1,109 @@
+@prefix myvoid:  <https://w3id.org/hybridsparql/vocab#> .
+@prefix void:    <http://rdfs.org/ns/void#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+# Terms that the Hybrid SPARQL profiler adds to VoID descriptions.
+
+<https://w3id.org/hybridsparql/vocab>
+    a owl:Ontology ;
+    dcterms:title "Hybrid SPARQL profiler: VoID extensions"@en ;
+    dcterms:description "Dataset statistics produced by the Hybrid SPARQL profiler that VoID does not define."@en ;
+    rdfs:seeAlso <https://github.com/FarhanaLipi/HybridSparqlApproach> .
+
+# ---- Dataset statistics (domain void:Dataset, value xsd:integer) ----
+
+myvoid:literals a owl:DatatypeProperty ;
+    rdfs:label "literals"@en ;
+    rdfs:comment "Number of triples whose object is a literal."@en ;
+    rdfs:domain void:Dataset ; rdfs:range xsd:integer .
+
+myvoid:blankNodeCount a owl:DatatypeProperty ;
+    rdfs:label "blank node count"@en ;
+    rdfs:comment "Number of distinct blank nodes."@en ;
+    rdfs:domain void:Dataset ; rdfs:range xsd:integer .
+
+myvoid:distinctVocabularies a owl:DatatypeProperty ;
+    rdfs:label "distinct vocabularies"@en ;
+    rdfs:comment "Number of distinct namespaces of the properties and classes used."@en ;
+    rdfs:domain void:Dataset ; rdfs:range xsd:integer .
+
+myvoid:classHierarchyDepth a owl:DatatypeProperty ;
+    rdfs:label "class hierarchy depth"@en ;
+    rdfs:comment "Length of the longest rdfs:subClassOf chain."@en ;
+    rdfs:domain void:Dataset ; rdfs:range xsd:integer .
+
+myvoid:propertyHierarchyDepth a owl:DatatypeProperty ;
+    rdfs:label "property hierarchy depth"@en ;
+    rdfs:comment "Length of the longest rdfs:subPropertyOf chain."@en ;
+    rdfs:domain void:Dataset ; rdfs:range xsd:integer .
+
+myvoid:conceptHierarchyDepth a owl:DatatypeProperty ;
+    rdfs:label "concept hierarchy depth"@en ;
+    rdfs:comment "Length of the longest skos:broader chain."@en ;
+    rdfs:domain void:Dataset ; rdfs:range xsd:integer .
+
+myvoid:internalLinks a owl:DatatypeProperty ;
+    rdfs:label "internal links"@en ;
+    rdfs:comment "Number of non-rdf:type triples whose IRI subject and IRI object share a host."@en ;
+    rdfs:domain void:Dataset ; rdfs:range xsd:integer .
+
+myvoid:externalLinks a owl:DatatypeProperty ;
+    rdfs:label "external links"@en ;
+    rdfs:comment "Number of non-rdf:type triples whose IRI subject and IRI object have different hosts."@en ;
+    rdfs:domain void:Dataset ; rdfs:range xsd:integer .
+
+myvoid:totalOutDegree a owl:DatatypeProperty ;
+    rdfs:label "total out-degree"@en ;
+    rdfs:comment "Number of triples whose subject is an IRI."@en ;
+    rdfs:domain void:Dataset ; rdfs:range xsd:integer .
+
+myvoid:totalInDegree a owl:DatatypeProperty ;
+    rdfs:label "total in-degree"@en ;
+    rdfs:comment "Number of triples whose object is an IRI."@en ;
+    rdfs:domain void:Dataset ; rdfs:range xsd:integer .
+
+myvoid:classUsageCount a owl:DatatypeProperty ;
+    rdfs:label "class usage count"@en ;
+    rdfs:comment "Number of rdf:type triples with the class of a class partition."@en ;
+    rdfs:domain void:Dataset ; rdfs:range xsd:integer .
+
+# ---- Vocabulary co-usage network ----
+
+myvoid:VocabularyCentrality a owl:Class ;
+    rdfs:label "vocabulary centrality"@en ;
+    rdfs:comment "Centrality of one vocabulary in the co-usage network, where two vocabularies are linked when they describe the same subject."@en .
+
+myvoid:vocabularyCentralityObservation a owl:ObjectProperty ;
+    rdfs:label "vocabulary centrality observation"@en ;
+    rdfs:domain void:Dataset ; rdfs:range myvoid:VocabularyCentrality .
+
+myvoid:vocabulary a owl:ObjectProperty ;
+    rdfs:label "vocabulary"@en ;
+    rdfs:comment "The vocabulary (namespace) the centrality values refer to."@en ;
+    rdfs:domain myvoid:VocabularyCentrality .
+
+myvoid:closenessCentrality a owl:DatatypeProperty ;
+    rdfs:label "closeness centrality"@en ;
+    rdfs:comment "Closeness centrality (unweighted shortest paths, Wasserman-Faust correction)."@en ;
+    rdfs:domain myvoid:VocabularyCentrality ; rdfs:range xsd:decimal .
+
+myvoid:betweennessCentrality a owl:DatatypeProperty ;
+    rdfs:label "betweenness centrality"@en ;
+    rdfs:comment "Normalised betweenness centrality (unweighted shortest paths)."@en ;
+    rdfs:domain myvoid:VocabularyCentrality ; rdfs:range xsd:decimal .
+
+# ---- Profile record (domain void:DatasetDescription) ----
+
+myvoid:processedTriples a owl:DatatypeProperty ;
+    rdfs:label "processed triples"@en ;
+    rdfs:comment "Number of triples the client processed in batches."@en ;
+    rdfs:domain void:DatasetDescription ; rdfs:range xsd:integer .
+
+myvoid:complete a owl:DatatypeProperty ;
+    rdfs:label "complete"@en ;
+    rdfs:comment "True when the processed triples equal the server-side total."@en ;
+    rdfs:domain void:DatasetDescription ; rdfs:range xsd:boolean .
